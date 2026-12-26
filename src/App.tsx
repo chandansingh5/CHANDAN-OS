@@ -73,37 +73,6 @@ function Navigation({
 
   return (
     <>
-      <header className="menubar">
-        <a className="brand" href="#home" aria-label="CHANDAN.OS home">
-          <span className="brand-mark" aria-hidden="true">⌘</span>
-          <span>CHANDAN.OS</span>
-        </a>
-        <span className="menubar-context">Personal engineering workspace</span>
-        <div className="menubar-actions">
-          <span className="current-location">{pageMeta[page].title}</span>
-          <button
-            className="theme-toggle"
-            type="button"
-            onClick={onThemeToggle}
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-            title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-          >
-            <span aria-hidden="true">{theme === "dark" ? "☼" : "◐"}</span>
-            <span className="theme-label">{theme === "dark" ? "Light" : "Dark"}</span>
-          </button>
-          <button
-            className="mobile-menu-toggle"
-            type="button"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            <span aria-hidden="true">{menuOpen ? "×" : "☰"}</span>
-            <span className="sr-only">{menuOpen ? "Close menu" : "Open menu"}</span>
-          </button>
-        </div>
-      </header>
-
       <aside className="sidebar" aria-label="Main navigation">
         <nav>
           {navigation.map((item) => (
@@ -119,7 +88,40 @@ function Navigation({
             </a>
           ))}
         </nav>
+        <button
+          className="theme-toggle sidebar-theme-toggle"
+          type="button"
+          onClick={onThemeToggle}
+          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+        >
+          <span aria-hidden="true">{theme === "dark" ? "☼" : "◐"}</span>
+          <span className="theme-label">{theme === "dark" ? "Light" : "Dark"}</span>
+        </button>
       </aside>
+
+      <div className="mobile-controls">
+        <button
+          className="theme-toggle"
+          type="button"
+          onClick={onThemeToggle}
+          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+        >
+          <span aria-hidden="true">{theme === "dark" ? "☼" : "◐"}</span>
+          <span className="theme-label">{theme === "dark" ? "Light" : "Dark"}</span>
+        </button>
+          <button
+            className="mobile-menu-toggle"
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span aria-hidden="true">{menuOpen ? "×" : "☰"}</span>
+            <span className="sr-only">{menuOpen ? "Close menu" : "Open menu"}</span>
+          </button>
+      </div>
 
       {menuOpen && (
         <nav className="mobile-navigation" id="mobile-navigation" aria-label="Mobile navigation">
