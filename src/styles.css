@@ -3581,10 +3581,14 @@ html { scroll-padding-top: 70px; scroll-snap-type: y proximity; }
 .theme-dark .home-dashboard .project-folder { background: rgba(54,82,102,.55); border-color: rgba(200,226,241,.22); }
 .project-folder .window-title, .theme-light .project-folder .window-title { color: #fff; }
 .project-folder .panel-caption { color: #e0ebf2; }
-.project-folder .product-shortcuts { gap: 10px 6px; }
-.project-folder .product-shortcut { min-width: 0; min-height: 92px; justify-content: flex-start; gap: 7px; padding: 7px 4px; border: 0; background: transparent; }
-.project-folder .product-shortcut:hover { background: rgba(255,255,255,.2); }
-.project-folder .product-shortcut strong { display: -webkit-box; width: 100%; min-height: 24px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: anywhere; text-overflow: clip; line-height: 1.25; font-size: 9px; color: #fff; text-shadow: 0 1px 3px rgba(15,30,45,.6); }
+.project-folder .product-shortcuts { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 101px; gap: 7px; margin-top: 8px; }
+.project-folder .product-shortcut { min-width: 0; min-height: 0; justify-content: center; gap: 3px; padding: 6px 4px; border: 1px solid rgba(255,255,255,.48); border-radius: 8px; background: rgba(240,247,252,.67); box-shadow: 0 4px 10px rgba(25,43,60,.13), inset 0 1px 0 rgba(255,255,255,.65); }
+.project-folder .product-shortcut:hover { background: rgba(255,255,255,.86); }
+.project-folder .product-mark { width: 35px; height: 35px; border-radius: 8px; }
+.project-folder .product-shortcut strong { display: -webkit-box; width: 100%; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: anywhere; text-overflow: clip; line-height: 1.12; font-size: 9px; color: #172d40; text-shadow: none; }
+.project-folder .product-shortcut small { display: block; max-width: 100%; color: #465b6b; font-size: 8px; line-height: 1.15; white-space: nowrap; }
+.project-folder .product-shortcut-more .more-mark { color: #fff; background: #8b6dc4; }
+.theme-dark .project-folder .product-shortcut { background: rgba(218,232,241,.83); }
 @media (min-width: 901px) {
   .capability-section { position: relative; isolation: isolate; }
   .capability-section::before { position: absolute; z-index: -1; inset: -46px -12px -43px; content: ""; background: linear-gradient(90deg, transparent, rgba(52,82,106,.28) 35%, rgba(24,55,71,.5) 82%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 32%, #000 68%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 32%, #000 68%, transparent); pointer-events: none; }

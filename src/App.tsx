@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { Home, Code2, Layers3, Sparkles, Cpu, UserRound, Mail, Zap, Rocket, ChartNoAxesColumnIncreasing, ScanLine, Smartphone, ReceiptText, Plane, Bot, ShieldCheck, Bug, CalendarClock, ArrowRight } from "lucide-react";
+import { Home, Code2, Layers3, Sparkles, Cpu, UserRound, Mail, Zap, Rocket, ChartNoAxesColumnIncreasing, ScanLine, Smartphone, ReceiptText, Plane, Bot, ShieldCheck, Bug, CalendarClock, ArrowRight, Plus } from "lucide-react";
 import {
   aiProjects,
   awards,
@@ -26,6 +26,13 @@ const productArtwork: Record<string, string> = {
   "Jio Learning": "jio-logo.png",
   "Hubble for Smart Nursery": "hubble-nursery.jpg",
   "EBSCO LearningExpress": "learningexpress.jpg",
+};
+const productShortcutInfo: Record<string, { name: string; category: string }> = {
+  Paytm: { name: "Paytm", category: "Fintech · iOS" },
+  "The Economic Times": { name: "The Economic Times", category: "News · iOS" },
+  "Jio Learning": { name: "Jio Learning", category: "Education · iOS" },
+  "Hubble for Smart Nursery": { name: "Hubble", category: "Smart Nursery · iOS" },
+  OnStation: { name: "OnStation", category: "Lifestyle · iOS" },
 };
 
 function ProductMark({ name, mark, large = false }: { name: string; mark: string; large?: boolean }) {
@@ -364,14 +371,18 @@ function HomePage({ onSelectAi }: { onSelectAi: (index: number) => void }) {
 
         <div className="glass-panel dashboard-panel project-folder">
           <div className="window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>Projects.app</h2></div>
-          <p className="panel-caption">iOS products listed in the resume</p>
           <div className="product-shortcuts">
-            {products.slice(0, 6).map((product) => (
+            {products.slice(0, 5).map((product) => (
               <a className="product-shortcut" href="#projects" key={product.name}>
                 <ProductMark name={product.name} mark={product.mark} />
-                <strong>{product.name}</strong>
+                <strong>{productShortcutInfo[product.name]?.name ?? product.name}</strong>
+                <small>{productShortcutInfo[product.name]?.category ?? product.category}</small>
               </a>
             ))}
+            <a className="product-shortcut product-shortcut-more" href="#projects" aria-label={`View ${products.length - 5} more products`}>
+              <span className="product-mark more-mark"><Plus size={20} aria-hidden="true" /></span>
+              <strong>More</strong><small>{products.length - 5} products</small>
+            </a>
           </div>
         </div>
 
