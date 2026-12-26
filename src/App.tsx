@@ -187,7 +187,7 @@ function ResumeLink({ className = "button button-secondary" }: { className?: str
   );
 }
 
-function EngineeringSphere() {
+export function EngineeringSphere() {
   const [rotation, setRotation] = useState({ x: 0, y: 0 });
   const links = [
     { label: "iOS development", icon: "</>", page: "experience" },
@@ -253,7 +253,7 @@ function HomePage() {
               <br />
               <span>Chandan Kumar.</span>
             </h1>
-            <p className="role-line">Senior Tech Lead <i /> iOS Engineer <i /> Engineering Leader</p>
+            <p className="role-line">Senior Tech Lead, iOS at Paytm <i /> Engineering Leader</p>
             <p className="hero-description">
               12+ years building scalable iOS applications, leading engineering teams, and delivering reliable mobile products and AI-powered engineering solutions.
             </p>
@@ -264,7 +264,7 @@ function HomePage() {
               <ResumeLink />
             </div>
           </div>
-          <EngineeringSphere />
+          <img className="hero-portrait" src={`${import.meta.env.BASE_URL}portrait.png`} alt="Illustration of Chandan Kumar" />
         </div>
 
         <div className="glass-panel featured-panel">
@@ -309,17 +309,14 @@ function HomePage() {
       </section>
 
       <section className="capability-section" aria-labelledby="capability-title">
-        <div className="section-heading">
-          <h2 id="capability-title">Engineering, end to end</h2>
-          <span>Product thinking meets reliable systems</span>
-        </div>
+        <h2 id="capability-title" className="sr-only">Explore engineering capabilities</h2>
         <div className="capability-track">
           {capabilityCards.map((card, index) => (
-            <div className={`capability-card tone-${card.tone}`} key={card.title}>
+            <a className={`capability-card tone-${card.tone}`} key={card.title} href={index === 2 || index === 4 ? "#ai-lab" : index === 1 ? "#innovation" : "#experience"}>
               <span className="capability-icon" aria-hidden="true">{card.icon}</span>
               <strong>{card.title}</strong>
               {index < capabilityCards.length - 1 && <span className="capability-connector" aria-hidden="true" />}
-            </div>
+            </a>
           ))}
         </div>
       </section>
@@ -352,18 +349,15 @@ function HomePage() {
           </div>
         </div>
 
-        <div className="glass-panel dashboard-panel career-snapshot">
-          <div className="window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>Career snapshot</h2></div>
-          <p className="panel-caption">A dozen years across mobile products</p>
-          <div className="snapshot-list">
-            {experience.slice(0, 4).map((role) => (
-              <div className="snapshot-item" key={role.company}>
-                <span className="snapshot-dot" />
-                <span><strong>{role.company}</strong><small>{role.period}</small></span>
-              </div>
+        <div className="glass-panel dashboard-panel delivery-panel">
+          <div className="window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>Delivery workflow</h2></div>
+          <p className="panel-caption">From requirements to release</p>
+          <div className="delivery-steps">
+            {[['PLAN', 'Jira analysis and technical design'], ['BUILD', 'Implementation and code review'], ['TEST', 'Automated testing and quality checks'], ['RELEASE', 'TestFlight delivery and QA']].map(([label, detail]) => (
+              <div className="delivery-step" key={label}><span className="snapshot-dot" /><strong>{label}</strong><span>{detail}</span></div>
             ))}
           </div>
-          <a className="text-link" href="#experience">Explore experience <span aria-hidden="true">→</span></a>
+          <a className="text-link" href="#ai-lab">Explore AI workflows <span aria-hidden="true">→</span></a>
         </div>
       </section>
     </>
@@ -374,13 +368,36 @@ function ExperiencePage() {
   return (
     <>
       <PageTitle
-        eyebrow="Professional journey"
-        title="Experience & impact"
-        subtitle="12+ years of building scalable iOS applications, leading teams and delivering mobile and AI engineering work."
+        eyebrow="Career architecture"
+        title="Experience"
+        subtitle="A journey across mobile products, platform engineering and technical leadership."
       >
         <ResumeLink />
       </PageTitle>
-
+      <div className="experience-overview">
+      <section className="career-section">
+        <div className="career-map">
+          {experience.map((role, index) => (
+            <details className="career-node" key={role.company}>
+              <summary>
+                <span className="career-node-copy"><strong>{role.title}</strong><span>{role.company}</span><small>{role.period} · {role.location}</small></span>
+                <span className="company-brand">{role.mark}</span>
+                <span className={`career-point career-point-${index % 3}`} aria-hidden="true" />
+              </summary>
+              <div className="career-node-detail"><p>{role.summary}</p>{role.highlights && <ul className="highlight-list">{role.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>}</div>
+            </details>
+          ))}
+        </div>
+      </section>
+      <aside className="career-overview glass-panel">
+        <span className="eyebrow">Career at a glance</span>
+        <div><strong>12+</strong><span>Years in engineering</span></div>
+        <div><strong>500M+</strong><span>Paytm platform scale</span></div>
+        <div><strong>10</strong><span>Engineers led</span></div>
+        <div><strong>20%</strong><span>Faster load time</span></div>
+        <a className="text-link" href="#resume">View full profile →</a>
+      </aside>
+      </div>
       <section className="experience-feature glass-panel">
         <div className="experience-feature-head">
           <div className="company-brand brand-paytm">paytm</div>
@@ -404,29 +421,6 @@ function ExperiencePage() {
             {experience[0].highlights?.map((highlight) => <li key={highlight}>{highlight}</li>)}
           </ul>
         </details>
-      </section>
-
-      <section className="career-section">
-        <SectionHeading title="Career timeline" note="Earlier roles · most recent first" />
-        <div className="timeline">
-          {experience.slice(1).map((role) => (
-            <details className="timeline-card glass-panel" key={role.company}>
-              <summary>
-                <span className="company-brand">{role.mark}</span>
-                <span className="timeline-title">
-                  <strong>{role.company}</strong>
-                  <span>{role.title} <i /> {role.period}</span>
-                </span>
-                <span className="timeline-location">{role.location}</span>
-                <span className="disclosure" aria-hidden="true">⌄</span>
-              </summary>
-              <div className="timeline-content">
-                <p>{role.summary}</p>
-                {role.highlights && <ul className="highlight-list">{role.highlights.map((item) => <li key={item}>{item}</li>)}</ul>}
-              </div>
-            </details>
-          ))}
-        </div>
       </section>
 
       <section className="award-strip glass-panel">
@@ -473,14 +467,7 @@ function ProjectsPage() {
             <p>{product.description}</p>
             <div className="contribution"><strong>My contribution</strong><p>{product.contribution}</p></div>
             <div className="tag-row">{product.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-            <div className="asset-placeholder">
-              <span className="placeholder-icon" aria-hidden="true">▧</span>
-              <span><strong>Product screenshots not supplied</strong><small>Product artwork can be added when available.</small></span>
-            </div>
-            <div className="project-links">
-              <span className="placeholder-link" aria-disabled="true">Official link not supplied</span>
-              <span className="placeholder-link" aria-disabled="true">App Store link not verified</span>
-            </div>
+            <span className="project-device" aria-hidden="true"><span>{product.mark}</span><i /><i /><i /></span>
           </article>
         ))}
       </div>
@@ -501,7 +488,7 @@ function InnovationPage() {
       >
         <div className="project-count"><strong>05</strong><span>innovations</span></div>
       </PageTitle>
-      <div className="innovation-layout">
+      <div className="innovation-layout reference-innovation">
         <div className="innovation-list" role="tablist" aria-label="Select an innovation">
           {innovations.map((item, index) => (
             <button
@@ -567,7 +554,7 @@ function AILabPage() {
           <span><strong>30%</strong> quality improvement*</span>
         </div>
       </PageTitle>
-      <div className="ai-workspace">
+      <div className="ai-workspace reference-ai-workspace">
         <div className="ai-project-grid">
           {aiProjects.map((item, index) => (
             <button
@@ -613,6 +600,7 @@ function ResumePage() {
   return (
     <>
       <div className="resume-hero">
+        <img className="resume-avatar" src={`${import.meta.env.BASE_URL}portrait.png`} alt="Illustration of Chandan Kumar" />
         <div>
           <p className="eyebrow">Executive profile</p>
           <h1>Chandan Kumar</h1>
@@ -685,7 +673,7 @@ function ContactPage() {
     const message = String(formData.get("message") ?? "").trim();
     const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
     const body = encodeURIComponent(`${message}\n\nFrom: ${name}\nReply to: ${email}`);
-    window.location.href = `mailto:chandansinghit13@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:chandansingh.it13@gmail.com?subject=${subject}&body=${body}`;
     setSent(true);
   }
 
@@ -702,10 +690,10 @@ function ContactPage() {
           <h2>Start a conversation.</h2>
           <p>Reach out directly or use the form to open a message in your email application.</p>
           <div className="contact-methods">
-            <a href="mailto:chandansinghit13@gmail.com"><span aria-hidden="true">✉</span><span><small>Email</small><strong>chandansinghit13@gmail.com</strong></span></a>
+            <a href="mailto:chandansingh.it13@gmail.com"><span aria-hidden="true">✉</span><span><small>Email</small><strong>chandansingh.it13@gmail.com</strong></span></a>
             <a href="tel:+918210028921"><span aria-hidden="true">⌕</span><span><small>Phone</small><strong>+91 8210028921</strong></span></a>
             <div><span aria-hidden="true">⌖</span><span><small>Location</small><strong>Noida, India</strong></span></div>
-            <div className="contact-unverified"><span aria-hidden="true">in</span><span><small>LinkedIn</small><strong>Profile URL not supplied</strong></span></div>
+            <a href="https://www.linkedin.com/in/chandankumarios/"><span aria-hidden="true">in</span><span><small>LinkedIn</small><strong>chandankumarios</strong></span></a>
             <div className="contact-unverified"><span aria-hidden="true">⌘</span><span><small>GitHub</small><strong>Profile URL not supplied</strong></span></div>
           </div>
         </section>
@@ -720,7 +708,7 @@ function ContactPage() {
           <label htmlFor="contact-message">Message</label>
           <textarea id="contact-message" name="message" rows={5} required maxLength={3000} />
           <button className="button button-primary" type="submit">Open email draft <span aria-hidden="true">→</span></button>
-          {sent && <p className="form-status" role="status">Your email app should open with this message. If it didn’t, email chandansinghit13@gmail.com directly.</p>}
+          {sent && <p className="form-status" role="status">Your email app should open with this message. If it didn’t, email chandansingh.it13@gmail.com directly.</p>}
         </form>
       </div>
     </>
