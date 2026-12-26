@@ -391,7 +391,7 @@ function HomePage({ onSelectAi }: { onSelectAi: (index: number) => void }) {
           <div className="pipeline-heading"><strong>Release Pipeline · Engineering</strong><span>Example workflow</span></div>
           <p className="pipeline-branch">⌘ Jira → Code → TestFlight</p>
           <div className="delivery-steps">
-            {[['PLAN', 'Requirements and technical design'], ['BUILD', 'Implementation and code review'], ['TEST', 'Automated testing and quality checks'], ['DEPLOY', 'TestFlight delivery to QA'], ['RELEASE', 'App Store release']].map(([label, detail]) => (
+            {[['BUILD', 'Implementation and build'], ['TESTS', 'Unit and UI testing'], ['SECURITY', 'Static analysis and code review'], ['DEPLOY', 'TestFlight delivery to QA'], ['RELEASE', 'App Store release']].map(([label, detail]) => (
               <div className="delivery-step" key={label}><span className="snapshot-dot" /><strong>{label}</strong><span>{detail}</span></div>
             ))}
           </div>

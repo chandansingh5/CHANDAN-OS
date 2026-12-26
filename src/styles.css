@@ -3536,10 +3536,10 @@ h3 {
 .delivery-panel .delivery-step > span:last-child { color: #dfecf1; }
 .delivery-panel .text-link { color: #8be9d1; }
 .ai-home-panel { display: flex; flex-direction: column; }
-.ai-home-content { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); align-items: center; gap: 8px; flex: 1; margin-top: 8px; }
+.ai-home-content { display: grid; width: 100%; min-width: 0; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); align-items: center; gap: 8px; flex: 1; margin-top: 8px; }
 .ai-crystal { display: block; width: 100%; max-height: 190px; object-fit: contain; }
 .ai-home-content .mini-project-list { min-width: 0; gap: 6px; }
-.ai-home-content .mini-project { min-height: 42px; gap: 6px; padding: 5px 6px; border: 1px solid rgba(255,255,255,.65); border-radius: 8px; background: rgba(236,246,253,.68); box-shadow: 0 4px 9px rgba(32,55,75,.1), inset 0 1px 0 rgba(255,255,255,.8); color: #17334a; }
+.ai-home-content .mini-project { min-width: 0; width: 100%; min-height: 42px; gap: 6px; padding: 5px 6px; border: 1px solid rgba(255,255,255,.65); border-radius: 8px; background: rgba(236,246,253,.68); box-shadow: 0 4px 9px rgba(32,55,75,.1), inset 0 1px 0 rgba(255,255,255,.8); color: #17334a; }
 .ai-home-content .mini-project:hover { background: rgba(255,255,255,.9); }
 .ai-home-content .mini-project strong { color: #172c40; font-size: 9px; }
 .ai-home-content .mini-project small { color: #50687a; font-size: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -3589,6 +3589,36 @@ html { scroll-padding-top: 70px; scroll-snap-type: y proximity; }
 .project-folder .product-shortcut small { display: block; max-width: 100%; color: #465b6b; font-size: 8px; line-height: 1.15; white-space: nowrap; }
 .project-folder .product-shortcut-more .more-mark { color: #fff; background: #8b6dc4; }
 .theme-dark .project-folder .product-shortcut { background: rgba(218,232,241,.83); }
+
+/* Home dashboard windows follow the proportions of the portfolio reference. */
+.home-dashboard .dashboard-panel { padding: 15px; border-radius: 14px; }
+.home-dashboard .window-title { min-height: 26px; gap: 9px; }
+.home-dashboard .window-title h2 { font-size: 13px; }
+.home-dashboard .window-dots i { width: 9px; height: 9px; }
+.ai-home-content { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 6px; }
+.ai-crystal { width: 110%; max-width: none; max-height: 210px; margin-left: -5%; }
+.ai-home-content .mini-project-list { gap: 7px; }
+.ai-home-content .mini-project { min-height: 46px; }
+.ai-home-content .mini-project strong { font-size: 10px; }
+.ai-home-content .mini-project small { font-size: 9px; }
+.ai-home-content .mini-project-icon { width: 30px; height: 30px; }
+.project-folder .product-shortcuts { grid-auto-rows: 108px; gap: 8px; }
+.project-folder .product-mark { width: 41px; height: 41px; }
+.project-folder .product-shortcut strong { font-size: 10px; }
+.project-folder .product-shortcut small { font-size: 9px; }
+.pipeline-heading { font-size: 11px; }
+.pipeline-branch, .pipeline-heading span { font-size: 9px; }
+.delivery-panel .delivery-steps { gap: 5px; }
+.delivery-panel .delivery-step { min-height: 27px; grid-template-columns: 7px 62px minmax(0,1fr); font-size: 10px; }
+@media (min-width: 901px) {
+  .home-dashboard { align-items: stretch; gap: 16px; }
+  .home-dashboard > .ai-home-panel { transform: rotate(-1deg); }
+  .home-dashboard > .delivery-panel { transform: rotate(.6deg); }
+}
+@media (max-width: 620px) {
+  .ai-crystal { width: 100%; max-height: 155px; margin: 0; }
+  .delivery-panel .delivery-step { grid-template-columns: 7px 62px minmax(0,1fr); }
+}
 @media (min-width: 901px) {
   .capability-section { position: relative; isolation: isolate; }
   .capability-section::before { position: absolute; z-index: -1; inset: -46px -12px -43px; content: ""; background: linear-gradient(90deg, transparent, rgba(52,82,106,.28) 35%, rgba(24,55,71,.5) 82%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 32%, #000 68%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 32%, #000 68%, transparent); pointer-events: none; }
