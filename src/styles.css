@@ -3536,6 +3536,22 @@ h3 {
 .delivery-panel .delivery-step > span:last-child { color: #dfecf1; }
 .delivery-panel .text-link { color: #8be9d1; }
 
+/* Each portfolio section remains naturally scrollable, including long sections. */
+html { scroll-padding-top: 70px; scroll-snap-type: y proximity; }
+.portfolio-section { min-height: calc(100svh - 70px); padding-bottom: 52px; scroll-snap-align: start; }
+.pipeline-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: 10px; }
+.pipeline-heading strong { color: #f2f8fb; }
+.pipeline-heading span { color: #89d8b5; font-size: 9px; white-space: nowrap; }
+.pipeline-branch { margin: 2px 0 8px; color: #9cb4c3; font-size: 9px; }
+.delivery-panel .delivery-steps { position: relative; gap: 5px; margin: 0 0 9px; padding-left: 9px; }
+.delivery-panel .delivery-steps::before { position: absolute; top: 8px; bottom: 8px; left: 2px; width: 1px; background: rgba(99,223,166,.55); content: ""; }
+.delivery-panel .delivery-step { position: relative; grid-template-columns: 7px 55px minmax(0,1fr); gap: 5px; padding: 5px 7px; }
+.delivery-panel .delivery-step::before { position: absolute; top: 50%; left: -8px; width: 7px; height: 1px; background: rgba(99,223,166,.55); content: ""; }
+@media (max-width: 620px) {
+  html { scroll-padding-top: 56px; scroll-snap-type: none; }
+  .portfolio-section { min-height: calc(100svh - 56px); padding-bottom: 34px; }
+}
+
 /* A quiet menu bar and translucent app-folder treatment. */
 .menubar-info { display: flex; align-items: center; gap: 14px; margin-left: auto; }
 .menubar-location { margin-left: 0; }
@@ -3543,12 +3559,14 @@ h3 {
 .menubar-linkedin:hover { background: rgba(35,110,165,.12); }
 .menubar-linkedin span { display: grid; width: 19px; height: 19px; place-items: center; border-radius: 3px; color: #fff; background: #286b9b; font: 700 13px/1 Arial, sans-serif; }
 .theme-dark .menubar-linkedin { color: #b8dff5; }
-.home-dashboard .project-folder { background: rgba(213,230,241,.42); border-color: rgba(240,249,255,.55); backdrop-filter: blur(22px) saturate(1.3); box-shadow: 0 15px 35px rgba(22,48,68,.14), inset 0 1px 0 rgba(255,255,255,.7); }
+.home-dashboard .project-folder { color: #fff; background: rgba(77,91,106,.48); border-color: rgba(240,249,255,.36); backdrop-filter: blur(28px) saturate(1.35); -webkit-backdrop-filter: blur(28px) saturate(1.35); box-shadow: 0 15px 35px rgba(22,48,68,.2), inset 0 1px 0 rgba(255,255,255,.42); }
 .theme-dark .home-dashboard .project-folder { background: rgba(54,82,102,.55); border-color: rgba(200,226,241,.22); }
+.project-folder .window-title, .theme-light .project-folder .window-title { color: #fff; }
+.project-folder .panel-caption { color: #e0ebf2; }
 .project-folder .product-shortcuts { gap: 10px 6px; }
 .project-folder .product-shortcut { min-width: 0; min-height: 92px; justify-content: flex-start; gap: 7px; padding: 7px 4px; border: 0; background: transparent; }
 .project-folder .product-shortcut:hover { background: rgba(255,255,255,.2); }
-.project-folder .product-shortcut strong { display: -webkit-box; width: 100%; min-height: 24px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: anywhere; text-overflow: clip; line-height: 1.25; font-size: 9px; }
+.project-folder .product-shortcut strong { display: -webkit-box; width: 100%; min-height: 24px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: anywhere; text-overflow: clip; line-height: 1.25; font-size: 9px; color: #fff; text-shadow: 0 1px 3px rgba(15,30,45,.6); }
 @media (min-width: 901px) {
   .capability-section { position: relative; isolation: isolate; }
   .capability-section::before { position: absolute; z-index: -1; inset: -46px -12px -43px; content: ""; background: linear-gradient(90deg, transparent, rgba(52,82,106,.28) 35%, rgba(24,55,71,.5) 82%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 32%, #000 68%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 32%, #000 68%, transparent); pointer-events: none; }

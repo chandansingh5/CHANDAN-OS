@@ -371,9 +371,10 @@ function HomePage() {
 
         <div className="glass-panel dashboard-panel delivery-panel">
           <div className="window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>Release pipeline</h2><span className="pipeline-label">ILLUSTRATIVE</span></div>
-          <p className="panel-caption">Engineering delivery workflow</p>
+          <div className="pipeline-heading"><strong>Release Pipeline · Engineering</strong><span>Example workflow</span></div>
+          <p className="pipeline-branch">⌘ Jira → Code → TestFlight</p>
           <div className="delivery-steps">
-            {[['PLAN', 'Jira analysis and technical design'], ['BUILD', 'Implementation and code review'], ['TEST', 'Automated testing and quality checks'], ['RELEASE', 'TestFlight delivery and QA']].map(([label, detail]) => (
+            {[['PLAN', 'Requirements and technical design'], ['BUILD', 'Implementation and code review'], ['TEST', 'Automated testing and quality checks'], ['DEPLOY', 'TestFlight delivery to QA'], ['RELEASE', 'App Store release']].map(([label, detail]) => (
               <div className="delivery-step" key={label}><span className="snapshot-dot" /><strong>{label}</strong><span>{detail}</span></div>
             ))}
           </div>
@@ -740,9 +741,29 @@ function App() {
   const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
-    const syncPage = () => setPage(getPageFromHash());
+    let frame = 0;
+    const syncPage = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const threshold = Math.min(window.innerHeight * 0.35, 220);
+        let current: PageId = "home";
+        for (const item of navigation) {
+          const section = document.getElementById(item.id);
+          if (section && section.getBoundingClientRect().top <= threshold) current = item.id;
+        }
+        setPage(current);
+      });
+    };
+    window.addEventListener("scroll", syncPage, { passive: true });
     window.addEventListener("hashchange", syncPage);
-    return () => window.removeEventListener("hashchange", syncPage);
+    const initial = getPageFromHash();
+    if (initial !== "home") requestAnimationFrame(() => document.getElementById(initial)?.scrollIntoView({ behavior: "instant" }));
+    syncPage();
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", syncPage);
+      window.removeEventListener("hashchange", syncPage);
+    };
   }, []);
 
   useEffect(() => {
@@ -768,8 +789,8 @@ function App() {
         <a className="menubar-brand" href="#home">CHANDAN.OS</a>
         <div className="menubar-info"><span className="menubar-location">Noida, India</span><a className="menubar-linkedin" href="https://www.linkedin.com/in/chandankumarios/" target="_blank" rel="noopener noreferrer" aria-label="Chandan Kumar on LinkedIn" title="LinkedIn"><span aria-hidden="true">in</span></a></div>
       </header>
-      <main className="main-content" id="main-content" tabIndex={-1} key={page}>
-        <div className="page-content">{content[page]}</div>
+      <main className="main-content" id="main-content" tabIndex={-1}>
+        {navigation.map((item) => <section className="page-content portfolio-section" id={item.id} key={item.id} aria-label={item.label}>{content[item.id]}</section>)}
         <footer className="site-footer">
           <span>CHANDAN.OS <i /> Built around mobile engineering & AI</span>
           <a href="#contact">Get in touch <span aria-hidden="true">→</span></a>
