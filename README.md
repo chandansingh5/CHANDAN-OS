@@ -1,6 +1,6 @@
 # CHANDAN.OS
 
-A responsive engineering portfolio built with React, TypeScript and Vite. Its current visual direction follows the latest supplied screenshot: a macOS-inspired translucent rail, frosted content panels and a midnight-blue backdrop. The six approved page references inform the portfolio structure and individual page layouts.
+A responsive engineering portfolio built with React, TypeScript and Vite. Its default visual direction follows the supplied liquid-glass reference: a light spatial desktop bar, translucent navigation rail, frosted panels and soft ambient color. The homepage features a lightweight CSS engineering sphere with mouse-responsive depth and links orbiting to portfolio sections; it avoids a WebGL dependency and respects reduced-motion preferences. A midnight-glass theme remains available from the navigation rail.
 
 ## Development
 

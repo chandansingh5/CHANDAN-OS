@@ -187,6 +187,59 @@ function ResumeLink({ className = "button button-secondary" }: { className?: str
   );
 }
 
+function EngineeringSphere() {
+  const [rotation, setRotation] = useState({ x: 0, y: 0 });
+  const links = [
+    { label: "iOS development", icon: "</>", page: "experience" },
+    { label: "Architecture", icon: "▱", page: "innovation" },
+    { label: "AI & agents", icon: "AI", page: "ai-lab" },
+    { label: "Performance", icon: "ϟ", page: "experience" },
+    { label: "Automation", icon: "↗", page: "ai-lab" },
+    { label: "Projects", icon: "▥", page: "projects" },
+  ];
+
+  return (
+    <div
+      className="engineering-sphere"
+      role="group"
+      aria-label="Explore engineering portfolio sections"
+      onPointerMove={(event) => {
+        const bounds = event.currentTarget.getBoundingClientRect();
+        setRotation({
+          x: ((event.clientY - bounds.top) / bounds.height - 0.5) * -18,
+          y: ((event.clientX - bounds.left) / bounds.width - 0.5) * 22,
+        });
+      }}
+      onPointerLeave={() => setRotation({ x: 0, y: 0 })}
+    >
+      <div
+        className="sphere-globe"
+        style={{ transform: `rotateX(${rotation.x}deg) rotateY(${rotation.y}deg)` }}
+        aria-hidden="true"
+      >
+        <span className="sphere-shine" />
+        <span className="sphere-latitude" />
+        <span className="sphere-longitude" />
+        <span className="sphere-core">CK</span>
+      </div>
+      <div className="sphere-orbit">
+        {links.map((link, index) => (
+          <a
+            className={`sphere-node sphere-node-${index + 1}`}
+            href={`#${link.page}`}
+            key={link.label}
+            aria-label={link.label}
+            title={link.label}
+          >
+            {link.icon}
+          </a>
+        ))}
+      </div>
+      <span className="sphere-caption">Interactive engineering map</span>
+    </div>
+  );
+}
+
 function HomePage() {
   return (
     <>
@@ -211,13 +264,7 @@ function HomePage() {
               <ResumeLink />
             </div>
           </div>
-          <div className="hero-orbit" aria-hidden="true">
-            <div className="orbit-ring orbit-ring-one" />
-            <div className="orbit-ring orbit-ring-two" />
-            <div className="orbit-core">CK</div>
-            <span className="orbit-label orbit-label-top">iOS</span>
-            <span className="orbit-label orbit-label-bottom">AI</span>
-          </div>
+          <EngineeringSphere />
         </div>
 
         <div className="glass-panel featured-panel">
@@ -249,10 +296,13 @@ function HomePage() {
           </div>
           <div className="featured-metrics">
             {homeMetrics.map((metric) => (
-              <div className={`metric-chip tone-${metric.tone}`} key={metric.label}>
-                <strong>{metric.value}</strong>
-                <span>{metric.label}</span>
-              </div>
+              <details className={`metric-chip tone-${metric.tone}`} key={metric.label}>
+                <summary>
+                  <strong>{metric.value}</strong>
+                  <span>{metric.label}</span>
+                </summary>
+                <span className="metric-detail">{metric.detail}</span>
+              </details>
             ))}
           </div>
         </div>
@@ -679,7 +729,7 @@ function ContactPage() {
 
 function App() {
   const [page, setPage] = useState<PageId>(() => getPageFromHash());
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
     const syncPage = () => setPage(getPageFromHash());
@@ -706,6 +756,15 @@ function App() {
   return (
     <div className={`app-shell theme-${theme}`}>
       <Navigation page={page} theme={theme} onThemeToggle={() => setTheme((value) => value === "dark" ? "light" : "dark")} />
+      <header className="desktop-menubar">
+        <a className="menubar-brand" href="#home">CHANDAN.OS</a>
+        <nav aria-label="Quick navigation">
+          {navigation.filter((item) => ["experience", "projects", "ai-lab", "resume", "contact"].includes(item.id)).map((item) => (
+            <a className={page === item.id ? "is-active" : ""} href={`#${item.id}`} key={item.id}>{item.label}</a>
+          ))}
+        </nav>
+        <span className="menubar-location">Noida, India</span>
+      </header>
       <main className="main-content" id="main-content" tabIndex={-1} key={page}>
         <div className="page-content">{content[page]}</div>
         <footer className="site-footer">

@@ -18,10 +18,30 @@ export const navigation: { id: PageId; label: string; icon: string }[] = [
 ];
 
 export const homeMetrics = [
-  { value: "12+", label: "Years experience", tone: "blue" },
-  { value: "500M+", label: "Paytm platform scale", tone: "violet" },
-  { value: "20%", label: "Faster load time", tone: "rose" },
-  { value: "25%", label: "Better scroll performance", tone: "amber" },
+  {
+    value: "12+",
+    label: "Years experience",
+    detail: "Career experience across iOS product engineering, architecture and team leadership.",
+    tone: "blue",
+  },
+  {
+    value: "500M+",
+    label: "Paytm platform scale",
+    detail: "Platform scale cited in the resume; it is not attributed to an individual feature.",
+    tone: "violet",
+  },
+  {
+    value: "20%",
+    label: "Faster load time",
+    detail: "Reported result from the Paytm Home & Search revamp.",
+    tone: "rose",
+  },
+  {
+    value: "25%",
+    label: "Better scroll performance",
+    detail: "Reported scroll-performance improvement from the Paytm Home & Search revamp.",
+    tone: "amber",
+  },
 ];
 
 export const capabilityCards = [
