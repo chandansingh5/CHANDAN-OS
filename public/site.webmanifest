@@ -1,0 +1,17 @@
+{
+  "name": "CHANDAN.OS — Chandan Kumar",
+  "short_name": "CHANDAN.OS",
+  "start_url": "/CHANDAN-OS/",
+  "scope": "/CHANDAN-OS/",
+  "display": "standalone",
+  "background_color": "#071426",
+  "theme_color": "#071426",
+  "icons": [
+    {
+      "src": "/CHANDAN-OS/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

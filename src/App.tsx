@@ -1,0 +1,719 @@
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import {
+  aiProjects,
+  awards,
+  capabilityCards,
+  experience,
+  homeMetrics,
+  innovations,
+  navigation,
+  professionalSummary,
+  productCategories,
+  products,
+  skills,
+  type PageId,
+} from "./data";
+
+type Theme = "dark" | "light";
+
+const pageMeta: Record<PageId, { title: string; description: string }> = {
+  home: {
+    title: "Home",
+    description:
+      "Senior iOS Tech Lead building scalable mobile products and AI-powered engineering workflows.",
+  },
+  experience: {
+    title: "Experience",
+    description:
+      "Career history, engineering leadership and verified impact across iOS engineering roles.",
+  },
+  projects: {
+    title: "iOS Projects",
+    description:
+      "A portfolio of iOS products listed in Chandan Kumar’s supplied resume.",
+  },
+  innovation: {
+    title: "Innovation Spotlight",
+    description:
+      "Selected iOS platform integrations, SDK modernization and engineering solutions.",
+  },
+  "ai-lab": {
+    title: "AI Lab",
+    description:
+      "AI-assisted engineering workflows, crash investigation and LLM-agent experience.",
+  },
+  resume: {
+    title: "Resume",
+    description:
+      "Professional profile, career timeline, skills, education, certification and awards.",
+  },
+  contact: {
+    title: "Contact",
+    description: "Contact Chandan Kumar about iOS engineering and AI engineering work.",
+  },
+};
+
+function getPageFromHash(): PageId {
+  const hash = window.location.hash.slice(1) as PageId;
+  return navigation.some((item) => item.id === hash) ? hash : "home";
+}
+
+function Navigation({
+  page,
+  theme,
+  onThemeToggle,
+}: {
+  page: PageId;
+  theme: Theme;
+  onThemeToggle: () => void;
+}) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => setMenuOpen(false), [page]);
+
+  return (
+    <>
+      <header className="menubar">
+        <a className="brand" href="#home" aria-label="CHANDAN.OS home">
+          <span className="brand-mark" aria-hidden="true">⌘</span>
+          <span>CHANDAN.OS</span>
+        </a>
+        <span className="menubar-context">Personal engineering workspace</span>
+        <div className="menubar-actions">
+          <span className="current-location">{pageMeta[page].title}</span>
+          <button
+            className="theme-toggle"
+            type="button"
+            onClick={onThemeToggle}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+            title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          >
+            <span aria-hidden="true">{theme === "dark" ? "☼" : "◐"}</span>
+            <span className="theme-label">{theme === "dark" ? "Light" : "Dark"}</span>
+          </button>
+          <button
+            className="mobile-menu-toggle"
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span aria-hidden="true">{menuOpen ? "×" : "☰"}</span>
+            <span className="sr-only">{menuOpen ? "Close menu" : "Open menu"}</span>
+          </button>
+        </div>
+      </header>
+
+      <aside className="sidebar" aria-label="Main navigation">
+        <nav>
+          {navigation.map((item) => (
+            <a
+              className={`side-link ${page === item.id ? "is-active" : ""}`}
+              href={`#${item.id}`}
+              key={item.id}
+              aria-current={page === item.id ? "page" : undefined}
+              title={item.label}
+            >
+              <span className="side-icon" aria-hidden="true">{item.icon}</span>
+              <span>{item.label}</span>
+            </a>
+          ))}
+        </nav>
+      </aside>
+
+      {menuOpen && (
+        <nav className="mobile-navigation" id="mobile-navigation" aria-label="Mobile navigation">
+          {navigation.map((item) => (
+            <a
+              className={page === item.id ? "is-active" : ""}
+              href={`#${item.id}`}
+              key={item.id}
+              aria-current={page === item.id ? "page" : undefined}
+            >
+              <span aria-hidden="true">{item.icon}</span>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      )}
+    </>
+  );
+}
+
+function PageTitle({
+  eyebrow,
+  title,
+  subtitle,
+  children,
+}: {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  children?: ReactNode;
+}) {
+  return (
+    <div className="page-title">
+      <div>
+        <p className="eyebrow">{eyebrow}</p>
+        <h1>{title}</h1>
+        <p className="page-subtitle">{subtitle}</p>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function SectionHeading({ title, note }: { title: string; note?: string }) {
+  return (
+    <div className="section-heading">
+      <h2>{title}</h2>
+      {note && <span>{note}</span>}
+    </div>
+  );
+}
+
+function ResumeLink({ className = "button button-secondary" }: { className?: string }) {
+  return (
+    <a
+      className={className}
+      href={`${import.meta.env.BASE_URL}resume.pdf`}
+      download="Chandan_Kumar_ATS_Resume.pdf"
+    >
+      <span aria-hidden="true">↓</span>
+      Download resume
+    </a>
+  );
+}
+
+function HomePage() {
+  return (
+    <>
+      <section className="home-hero">
+        <div className="glass-panel intro-panel">
+          <p className="wordmark">C H A N D A N . O S</p>
+          <div className="intro-copy">
+            <p className="eyebrow">iOS engineering · AI systems · team leadership</p>
+            <h1>
+              Hi, I’m
+              <br />
+              <span>Chandan Kumar.</span>
+            </h1>
+            <p className="role-line">Senior Tech Lead <i /> iOS Engineer <i /> Engineering Leader</p>
+            <p className="hero-description">
+              12+ years building scalable iOS applications, leading engineering teams, and delivering reliable mobile products and AI-powered engineering solutions.
+            </p>
+            <div className="button-row">
+              <a className="button button-primary" href="#experience">
+                View experience <span aria-hidden="true">→</span>
+              </a>
+              <ResumeLink />
+            </div>
+          </div>
+          <div className="hero-orbit" aria-hidden="true">
+            <div className="orbit-ring orbit-ring-one" />
+            <div className="orbit-ring orbit-ring-two" />
+            <div className="orbit-core">CK</div>
+            <span className="orbit-label orbit-label-top">iOS</span>
+            <span className="orbit-label orbit-label-bottom">AI</span>
+          </div>
+        </div>
+
+        <div className="glass-panel featured-panel">
+          <div className="featured-copy">
+            <span className="status-pill"><i /> Featured platform</span>
+            <p className="eyebrow">Scale, reliability & product engineering</p>
+            <h2>Paytm</h2>
+            <p>
+              Building high-scale mobile experiences for a platform serving 500M+ users.
+            </p>
+            <div className="tag-row">
+              <span>iOS</span><span>Architecture</span><span>Performance</span><span>AI engineering</span>
+            </div>
+          </div>
+          <div className="phone-stage" aria-label="Illustrative Paytm mobile interface">
+            <div className="phone-device">
+              <div className="phone-speaker" />
+              <div className="phone-logo">paytm</div>
+              <p className="phone-heading">Mobile experiences<br />built for scale</p>
+              <div className="phone-actions">
+                <span>Scan & Pay</span><span>Recharge</span><span>Bills</span>
+              </div>
+              <div className="phone-card">
+                <span>Everyday payments</span>
+                <strong>Simple. Secure. Reliable.</strong>
+                <div className="phone-card-art" />
+              </div>
+            </div>
+          </div>
+          <div className="featured-metrics">
+            {homeMetrics.map((metric) => (
+              <div className={`metric-chip tone-${metric.tone}`} key={metric.label}>
+                <strong>{metric.value}</strong>
+                <span>{metric.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="capability-section" aria-labelledby="capability-title">
+        <div className="section-heading">
+          <h2 id="capability-title">Engineering, end to end</h2>
+          <span>Product thinking meets reliable systems</span>
+        </div>
+        <div className="capability-track">
+          {capabilityCards.map((card, index) => (
+            <div className={`capability-card tone-${card.tone}`} key={card.title}>
+              <span className="capability-icon" aria-hidden="true">{card.icon}</span>
+              <strong>{card.title}</strong>
+              {index < capabilityCards.length - 1 && <span className="capability-connector" aria-hidden="true" />}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="home-dashboard">
+        <div className="glass-panel dashboard-panel">
+          <div className="window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>AI Lab.app</h2></div>
+          <p className="panel-caption">Applied AI for engineering work</p>
+          <div className="mini-project-list">
+            {aiProjects.slice(0, 4).map((project) => (
+              <a className="mini-project" href="#ai-lab" key={project.title}>
+                <span className="mini-project-icon" aria-hidden="true">{project.icon}</span>
+                <span><strong>{project.title}</strong><small>{project.tag}</small></span>
+                <span aria-hidden="true">→</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div className="glass-panel dashboard-panel">
+          <div className="window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>Projects.app</h2></div>
+          <p className="panel-caption">iOS products listed in the resume</p>
+          <div className="product-shortcuts">
+            {products.slice(0, 6).map((product) => (
+              <a className="product-shortcut" href="#projects" key={product.name}>
+                <span className="product-mark">{product.mark}</span>
+                <strong>{product.name}</strong>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div className="glass-panel dashboard-panel career-snapshot">
+          <div className="window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>Career snapshot</h2></div>
+          <p className="panel-caption">A dozen years across mobile products</p>
+          <div className="snapshot-list">
+            {experience.slice(0, 4).map((role) => (
+              <div className="snapshot-item" key={role.company}>
+                <span className="snapshot-dot" />
+                <span><strong>{role.company}</strong><small>{role.period}</small></span>
+              </div>
+            ))}
+          </div>
+          <a className="text-link" href="#experience">Explore experience <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function ExperiencePage() {
+  return (
+    <>
+      <PageTitle
+        eyebrow="Professional journey"
+        title="Experience & impact"
+        subtitle="12+ years of building scalable iOS applications, leading teams and delivering mobile and AI engineering work."
+      >
+        <ResumeLink />
+      </PageTitle>
+
+      <section className="experience-feature glass-panel">
+        <div className="experience-feature-head">
+          <div className="company-brand brand-paytm">paytm</div>
+          <div>
+            <span className="status-pill"><i /> Current role</span>
+            <h2>Paytm <span>· Senior Tech Lead</span></h2>
+            <p>Noida <span className="separator">/</span> January 2022 – Present</p>
+          </div>
+          <div className="team-badge"><strong>10</strong><span>engineers led</span></div>
+        </div>
+        <p className="experience-summary">{experience[0].summary}</p>
+        <div className="impact-grid">
+          <div><strong>20%</strong><span>faster load time</span></div>
+          <div><strong>25%</strong><span>better scroll performance</span></div>
+          <div><strong>60%</strong><span>less engineering effort</span></div>
+          <div><strong>30% → 80%</strong><span>unit-test coverage</span></div>
+        </div>
+        <details className="details-block" open>
+          <summary>Technical ownership & selected work</summary>
+          <ul className="highlight-list">
+            {experience[0].highlights?.map((highlight) => <li key={highlight}>{highlight}</li>)}
+          </ul>
+        </details>
+      </section>
+
+      <section className="career-section">
+        <SectionHeading title="Career timeline" note="Earlier roles · most recent first" />
+        <div className="timeline">
+          {experience.slice(1).map((role) => (
+            <details className="timeline-card glass-panel" key={role.company}>
+              <summary>
+                <span className="company-brand">{role.mark}</span>
+                <span className="timeline-title">
+                  <strong>{role.company}</strong>
+                  <span>{role.title} <i /> {role.period}</span>
+                </span>
+                <span className="timeline-location">{role.location}</span>
+                <span className="disclosure" aria-hidden="true">⌄</span>
+              </summary>
+              <div className="timeline-content">
+                <p>{role.summary}</p>
+                {role.highlights && <ul className="highlight-list">{role.highlights.map((item) => <li key={item}>{item}</li>)}</ul>}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className="award-strip glass-panel">
+        <SectionHeading title="Recognition" />
+        <div className="award-list">{awards.map((award) => <span className="award-chip" key={award}>✦ {award}</span>)}</div>
+      </section>
+    </>
+  );
+}
+
+function ProjectsPage() {
+  const [category, setCategory] = useState("All");
+  const visibleProducts = category === "All" ? products : products.filter((item) => item.category === category);
+
+  return (
+    <>
+      <PageTitle
+        eyebrow="iOS products only"
+        title="Projects"
+        subtitle="Consumer products and applications across payments, media, learning, parenting and lifestyle."
+      >
+        <div className="project-count"><strong>08</strong><span>products listed</span></div>
+      </PageTitle>
+      <div className="filter-bar" role="group" aria-label="Filter projects by category">
+        {productCategories.map((item) => (
+          <button
+            className={category === item ? "filter-button is-selected" : "filter-button"}
+            type="button"
+            aria-pressed={category === item}
+            key={item}
+            onClick={() => setCategory(item)}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+      <div className="project-grid">
+        {visibleProducts.map((product) => (
+          <article className="project-card glass-panel" key={product.name}>
+            <div className="project-card-head">
+              <span className="product-mark large">{product.mark}</span>
+              <div><span className="category-label">{product.category}</span><h2>{product.name}</h2></div>
+            </div>
+            <p>{product.description}</p>
+            <div className="contribution"><strong>My contribution</strong><p>{product.contribution}</p></div>
+            <div className="tag-row">{product.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+            <div className="asset-placeholder">
+              <span className="placeholder-icon" aria-hidden="true">▧</span>
+              <span><strong>Product screenshots not supplied</strong><small>Product artwork can be added when available.</small></span>
+            </div>
+            <div className="project-links">
+              <span className="placeholder-link" aria-disabled="true">Official link not supplied</span>
+              <span className="placeholder-link" aria-disabled="true">App Store link not verified</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </>
+  );
+}
+
+function InnovationPage() {
+  const [selected, setSelected] = useState(0);
+  const innovation = innovations[selected];
+
+  return (
+    <>
+      <PageTitle
+        eyebrow="iOS platform work"
+        title="Innovation spotlight"
+        subtitle="Selected Apple platform integrations and reusable engineering solutions, presented from the supplied resume."
+      >
+        <div className="project-count"><strong>05</strong><span>innovations</span></div>
+      </PageTitle>
+      <div className="innovation-layout">
+        <div className="innovation-list" role="tablist" aria-label="Select an innovation">
+          {innovations.map((item, index) => (
+            <button
+              className={`innovation-choice glass-panel ${selected === index ? "is-selected" : ""}`}
+              id={`innovation-tab-${index}`}
+              type="button"
+              role="tab"
+              aria-selected={selected === index}
+              aria-controls="innovation-detail"
+              key={item.title}
+              onClick={() => setSelected(index)}
+            >
+              <span className="innovation-icon" aria-hidden="true">{item.icon}</span>
+              <span><strong>{item.title}</strong><small>{item.overview}</small></span>
+              <span className="choice-arrow" aria-hidden="true">→</span>
+            </button>
+          ))}
+        </div>
+        <section
+          className="innovation-detail glass-panel"
+          id="innovation-detail"
+          role="tabpanel"
+          aria-labelledby={`innovation-tab-${selected}`}
+          key={innovation.title}
+        >
+          <span className="status-pill"><i /> {innovation.tag}</span>
+          <h2>{innovation.title}</h2>
+          <p className="detail-lead">{innovation.overview}</p>
+          <div className="detail-grid">
+            <div className="detail-card"><h3>Overview</h3><p>{innovation.overview}</p></div>
+            <div className="detail-card"><h3>Problem</h3><p>{innovation.problem}</p></div>
+            <div className="detail-card"><h3>Solution</h3><p>{innovation.solution}</p></div>
+            <div className="detail-card">
+              <h3>Architecture</h3>
+              <div className="architecture-flow">{innovation.architecture.map((step, index) => <span key={step}>{index > 0 && <b aria-hidden="true">→</b>}{step}</span>)}</div>
+            </div>
+            <div className="detail-card"><h3>My contribution</h3><p>{innovation.contribution}</p></div>
+            <div className="detail-card"><h3>Impact</h3><p>{innovation.impact}</p></div>
+          </div>
+          <div className="detail-footer">
+            <div><h3>Technologies</h3><div className="tag-row">{innovation.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div></div>
+            <div className="demo-placeholder"><span aria-hidden="true">▧</span><p>{innovation.demo}</p></div>
+          </div>
+        </section>
+      </div>
+    </>
+  );
+}
+
+function AILabPage() {
+  const [selected, setSelected] = useState(0);
+  const project = aiProjects[selected];
+
+  return (
+    <>
+      <PageTitle
+        eyebrow="Applied AI engineering"
+        title="AI Lab"
+        subtitle="Agent workflows, engineering tools and reliability systems that make mobile product delivery more effective."
+      >
+        <div className="ai-summary-stats">
+          <span><strong>60%</strong> effort reduction*</span>
+          <span><strong>30%</strong> quality improvement*</span>
+        </div>
+      </PageTitle>
+      <div className="ai-workspace">
+        <div className="ai-project-grid">
+          {aiProjects.map((item, index) => (
+            <button
+              className={`ai-project-card glass-panel ${selected === index ? "is-selected" : ""}`}
+              type="button"
+              aria-pressed={selected === index}
+              key={item.title}
+              onClick={() => setSelected(index)}
+            >
+              <span className="ai-project-top"><span className="ai-project-icon" aria-hidden="true">{item.icon}</span><span className="category-label">{item.tag}</span></span>
+              <strong>{item.title}</strong>
+              <span className="ai-project-summary">{item.summary}</span>
+              <span className="impact-label">{item.impact}</span>
+            </button>
+          ))}
+        </div>
+        <section className="ai-detail glass-panel" aria-live="polite" key={project.title}>
+          <div className="window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><span>Selected workflow</span><span className="detail-status">DETAIL VIEW</span></div>
+          <span className="eyebrow">{project.tag}</span>
+          <h2>{project.title}</h2>
+          <p className="detail-lead">{project.details}</p>
+          {project.flow && (
+            <div className="workflow-flow" aria-label={`${project.title} process`}>
+              {project.flow.map((step, index) => (
+                <span className="workflow-step" key={step}>
+                  <b>{String(index + 1).padStart(2, "0")}</b>
+                  {step}
+                  {index < project.flow!.length - 1 && <i aria-hidden="true">→</i>}
+                </span>
+              ))}
+            </div>
+          )}
+          <div className="ai-detail-impact"><span>Reported impact</span><strong>{project.impact}</strong></div>
+          <div className="technology-list"><h3>Technologies & concepts</h3><div className="tag-row">{project.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div></div>
+          <p className="evidence-note">*Impact figures are from the supplied resume. Features without implementation evidence are explicitly marked.</p>
+        </section>
+      </div>
+    </>
+  );
+}
+
+function ResumePage() {
+  return (
+    <>
+      <div className="resume-hero">
+        <div>
+          <p className="eyebrow">Executive profile</p>
+          <h1>Chandan Kumar</h1>
+          <p className="resume-role">Senior Tech Lead @ Paytm <i /> iOS + AI Engineering</p>
+          <p className="resume-summary">{professionalSummary}</p>
+          <div className="button-row"><ResumeLink className="button button-primary" /><a className="button button-secondary" href="#contact">Contact</a></div>
+        </div>
+        <div className="resume-stat-grid">
+          <div><strong>12+</strong><span>years experience</span></div>
+          <div><strong>500M+</strong><span>Paytm platform scale</span></div>
+          <div><strong>10</strong><span>engineers led</span></div>
+        </div>
+      </div>
+
+      <div className="resume-layout">
+        <div className="resume-column">
+          <section className="resume-section glass-panel">
+            <SectionHeading title="Core skills" />
+            {skills.map((group) => (
+              <div className="skill-group" key={group.category}>
+                <h3>{group.category}</h3>
+                <div className="tag-row">{group.items.map((skill) => <span key={skill}>{skill}</span>)}</div>
+              </div>
+            ))}
+          </section>
+          <section className="resume-section glass-panel">
+            <SectionHeading title="Education" />
+            <h3>Bachelor of Technology in Information Technology</h3>
+            <p>Rajasthan Technical University, Kota <i /> 2013</p>
+          </section>
+          <section className="resume-section glass-panel">
+            <SectionHeading title="Certification" />
+            <h3>Developing Generative AI Applications on AWS</h3>
+            <p>Amazon Web Services (AWS) <i /> December 2025</p>
+          </section>
+        </div>
+        <div className="resume-column">
+          <section className="resume-section glass-panel">
+            <SectionHeading title="Career timeline" note="Latest resume" />
+            <div className="resume-timeline">
+              {experience.map((role) => (
+                <div className="resume-timeline-item" key={role.company}>
+                  <span className="timeline-marker" />
+                  <span className="timeline-period">{role.period}</span>
+                  <h3>{role.company}</h3>
+                  <p>{role.title} <i /> {role.location}</p>
+                  <p className="resume-job-summary">{role.summary}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+          <section className="resume-section glass-panel">
+            <SectionHeading title="Awards" />
+            <div className="award-list">{awards.map((award) => <span className="award-chip" key={award}>✦ {award}</span>)}</div>
+          </section>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function ContactPage() {
+  const [sent, setSent] = useState(false);
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const name = String(formData.get("name") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const message = String(formData.get("message") ?? "").trim();
+    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+    const body = encodeURIComponent(`${message}\n\nFrom: ${name}\nReply to: ${email}`);
+    window.location.href = `mailto:chandansinghit13@gmail.com?subject=${subject}&body=${body}`;
+    setSent(true);
+  }
+
+  return (
+    <>
+      <PageTitle
+        eyebrow="Let’s connect"
+        title="Contact"
+        subtitle="For conversations about iOS engineering, technical leadership and AI-powered engineering systems."
+      />
+      <div className="contact-layout">
+        <section className="contact-card glass-panel">
+          <span className="eyebrow">Professional details</span>
+          <h2>Start a conversation.</h2>
+          <p>Reach out directly or use the form to open a message in your email application.</p>
+          <div className="contact-methods">
+            <a href="mailto:chandansinghit13@gmail.com"><span aria-hidden="true">✉</span><span><small>Email</small><strong>chandansinghit13@gmail.com</strong></span></a>
+            <a href="tel:+918210028921"><span aria-hidden="true">⌕</span><span><small>Phone</small><strong>+91 8210028921</strong></span></a>
+            <div><span aria-hidden="true">⌖</span><span><small>Location</small><strong>Noida, India</strong></span></div>
+            <div className="contact-unverified"><span aria-hidden="true">in</span><span><small>LinkedIn</small><strong>Profile URL not supplied</strong></span></div>
+            <div className="contact-unverified"><span aria-hidden="true">⌘</span><span><small>GitHub</small><strong>Profile URL not supplied</strong></span></div>
+          </div>
+        </section>
+        <form className="contact-form glass-panel" onSubmit={handleSubmit}>
+          <span className="eyebrow">Email fallback</span>
+          <h2>Send a message</h2>
+          <p>Your email app will open with the message details filled in. Nothing is submitted to a server.</p>
+          <label htmlFor="contact-name">Name</label>
+          <input autoComplete="name" id="contact-name" name="name" required maxLength={100} />
+          <label htmlFor="contact-email">Email</label>
+          <input autoComplete="email" id="contact-email" name="email" type="email" required maxLength={254} />
+          <label htmlFor="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows={5} required maxLength={3000} />
+          <button className="button button-primary" type="submit">Open email draft <span aria-hidden="true">→</span></button>
+          {sent && <p className="form-status" role="status">Your email app should open with this message. If it didn’t, email chandansinghit13@gmail.com directly.</p>}
+        </form>
+      </div>
+    </>
+  );
+}
+
+function App() {
+  const [page, setPage] = useState<PageId>(() => getPageFromHash());
+  const [theme, setTheme] = useState<Theme>("dark");
+
+  useEffect(() => {
+    const syncPage = () => setPage(getPageFromHash());
+    window.addEventListener("hashchange", syncPage);
+    return () => window.removeEventListener("hashchange", syncPage);
+  }, []);
+
+  useEffect(() => {
+    document.title = `${pageMeta[page].title} — CHANDAN.OS`;
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (description) description.content = pageMeta[page].description;
+  }, [page]);
+
+  const content: Record<PageId, ReactNode> = {
+    home: <HomePage />,
+    experience: <ExperiencePage />,
+    projects: <ProjectsPage />,
+    innovation: <InnovationPage />,
+    "ai-lab": <AILabPage />,
+    resume: <ResumePage />,
+    contact: <ContactPage />,
+  };
+
+  return (
+    <div className={`app-shell theme-${theme}`}>
+      <Navigation page={page} theme={theme} onThemeToggle={() => setTheme((value) => value === "dark" ? "light" : "dark")} />
+      <main className="main-content" id="main-content" tabIndex={-1} key={page}>
+        <div className="page-content">{content[page]}</div>
+        <footer className="site-footer">
+          <span>CHANDAN.OS <i /> Built around mobile engineering & AI</span>
+          <a href="#contact">Get in touch <span aria-hidden="true">→</span></a>
+        </footer>
+      </main>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+    </div>
+  );
+}
+
+export default App;
