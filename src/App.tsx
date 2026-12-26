@@ -471,16 +471,21 @@ function ExperiencePage() {
 
 function ProjectsPage() {
   const [category, setCategory] = useState("All");
+  const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
   const visibleProducts = category === "All" ? products : products.filter((item) => item.category === category);
+  const activeProduct = products.find((item) => item.name === selectedProduct);
+  useEffect(() => {
+    if (selectedProduct) document.getElementById("project-details")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [selectedProduct]);
 
   return (
     <>
       <PageTitle
-        eyebrow="iOS products only"
         title="Projects"
-        subtitle="Consumer products and applications across payments, media, learning, parenting and lifestyle."
+        eyebrow="iOS products"
+        subtitle="iOS products built, led and scaled."
       >
-        <div className="project-count"><strong>08</strong><span>products listed</span></div>
+        <div className="project-overview-counts"><div className="project-count"><strong>{products.length}</strong><span>iOS apps</span></div><div className="project-count"><strong>12+</strong><span>Years experience</span></div></div>
       </PageTitle>
       <div className="filter-bar" role="group" aria-label="Filter projects by category">
         {productCategories.map((item) => (
@@ -489,26 +494,33 @@ function ProjectsPage() {
             type="button"
             aria-pressed={category === item}
             key={item}
-            onClick={() => setCategory(item)}
+            onClick={() => { setCategory(item); setSelectedProduct(null); }}
           >
             {item}
           </button>
         ))}
       </div>
-      <div className="project-grid">
-        {visibleProducts.map((product) => (
-          <article className="project-card glass-panel" key={product.name}>
-            <div className="project-card-head">
-              <ProductMark name={product.name} mark={product.mark} large />
-              <div><span className="category-label">{product.category}</span><h2>{product.name}</h2></div>
-            </div>
-            <p>{product.description}</p>
-            <div className="contribution"><strong>My contribution</strong><p>{product.contribution}</p></div>
-            <div className="tag-row">{product.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-            <span className="project-device" aria-hidden="true"><span>{product.mark}</span><i /><i /><i /></span>
-          </article>
+      <div className={`project-showcase${visibleProducts.some((product) => product.name === "Paytm") ? " has-featured" : ""}`}>
+        {visibleProducts.map((product, index) => product.name === "Paytm" ? (
+          <button className="project-featured" type="button" key={product.name} onClick={() => setSelectedProduct(product.name)} aria-expanded={selectedProduct === product.name}>
+            <span className="project-featured-badge">Featured</span>
+            <span className="project-featured-title">Paytm</span>
+            <span className="project-featured-description">Building high-scale mobile experiences for a platform serving 500M+ users.</span>
+            <span className="project-featured-stats"><span><strong>20%</strong><small>Faster load</small></span><span><strong>25%</strong><small>Better scrolling</small></span><span><strong>500M+</strong><small>Platform scale</small></span></span>
+            <span className="showcase-feature-phone" aria-hidden="true"><span className="showcase-speaker" /><img src={`${import.meta.env.BASE_URL}paytm-logo.svg`} alt="" /><span className="showcase-phone-actions"><ScanLine /><Smartphone /><ReceiptText /><Plane /></span><span className="showcase-phone-banner">Secure payments<br />for everyone</span></span>
+            <span className="project-featured-action">View contribution <ArrowRight size={14} /></span>
+          </button>
+        ) : (
+          <button className={`showcase-product showcase-color-${index % 6}`} type="button" key={product.name} onClick={() => setSelectedProduct(product.name)} aria-expanded={selectedProduct === product.name}>
+            <ProductMark name={product.name} mark={product.mark} large />
+            <strong>{productShortcutInfo[product.name]?.name ?? product.name}</strong>
+            <span className="showcase-category">{product.category}</span>
+            <span className="showcase-phone" aria-hidden="true"><span className="showcase-speaker" /><span>{product.tags[0]}</span><span>{product.tags[1] ?? product.category}</span></span>
+          </button>
         ))}
+        {category === "All" && <a className="showcase-product showcase-ai" href="#ai-lab"><span className="showcase-ai-icon"><Cpu size={30} /></span><strong>Open AI Lab</strong><span aria-hidden="true">→</span></a>}
       </div>
+      {activeProduct && <section className="project-detail-panel glass-panel" id="project-details" aria-live="polite"><div><span className="eyebrow">{activeProduct.category}</span><h2>{activeProduct.name}</h2></div><button className="project-detail-close" type="button" onClick={() => setSelectedProduct(null)} aria-label="Close project details">×</button><p>{activeProduct.description}</p><h3>My contribution</h3><p>{activeProduct.contribution}</p><div className="tag-row">{activeProduct.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></section>}
     </>
   );
 }
