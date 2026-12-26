@@ -18,6 +18,18 @@ import {
 type Theme = "dark" | "light";
 const navigationIcons = { home: Home, experience: Code2, projects: Layers3, innovation: Sparkles, "ai-lab": Cpu, resume: UserRound, contact: Mail };
 const capabilityIcons = [Code2, Layers3, Cpu, Zap, Rocket, ChartNoAxesColumnIncreasing];
+const productArtwork: Record<string, string> = {
+  Paytm: "paytm-logo.svg",
+  "The Economic Times": "economic-times.jpg",
+  "Jio Learning": "jio-logo.png",
+  "Hubble for Smart Nursery": "hubble-nursery.jpg",
+  "EBSCO LearningExpress": "learningexpress.jpg",
+};
+
+function ProductMark({ name, mark, large = false }: { name: string; mark: string; large?: boolean }) {
+  const artwork = productArtwork[name];
+  return <span className={`product-mark${large ? " large" : ""}${artwork ? " has-artwork" : ""}`}>{artwork ? <img src={`${import.meta.env.BASE_URL}${artwork}`} alt="" /> : mark}</span>;
+}
 
 const pageMeta: Record<PageId, { title: string; description: string }> = {
   home: {
@@ -283,7 +295,7 @@ function HomePage() {
               Building a high-scale, reliable and intelligent mobile experience for a platform serving 500M+ users.
             </p>
             <div className="tag-row">
-              <span>iOS</span><span>SwiftUI</span><span>Architecture</span><span>AI</span>
+              <span>iOS</span><span>SwiftUI</span><span>Architecture</span><span>AI</span><span>Apple Intelligence</span>
             </div>
           </div>
           <div className="phone-stage" aria-label="Illustrative Paytm mobile interface">
@@ -323,7 +335,7 @@ function HomePage() {
             <a className={`capability-card tone-${card.tone}`} key={card.title} href={index === 2 || index === 4 ? "#ai-lab" : index === 1 ? "#innovation" : "#experience"}>
               <span className="capability-icon" aria-hidden="true"><Icon size={34} strokeWidth={2.3} /></span>
               <strong>{card.title}</strong>
-              {index < capabilityCards.length - 1 && <span className="capability-connector" aria-hidden="true" />}
+              {index < capabilityCards.length - 1 && <span className="capability-connector" aria-hidden="true"><svg viewBox="0 0 48 32" preserveAspectRatio="none"><path d={index % 2 === 0 ? "M0 8 C20 8 28 24 48 24" : "M0 24 C20 24 28 8 48 8"} /></svg></span>}
             </a>
           ); })}
         </div>
@@ -350,7 +362,7 @@ function HomePage() {
           <div className="product-shortcuts">
             {products.slice(0, 6).map((product) => (
               <a className="product-shortcut" href="#projects" key={product.name}>
-                <span className="product-mark">{product.mark === "paytm" ? <img src={`${import.meta.env.BASE_URL}paytm-logo.svg`} alt="" /> : product.mark}</span>
+                <ProductMark name={product.name} mark={product.mark} />
                 <strong>{product.name}</strong>
               </a>
             ))}
@@ -358,8 +370,8 @@ function HomePage() {
         </div>
 
         <div className="glass-panel dashboard-panel delivery-panel">
-          <div className="window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>Delivery workflow</h2></div>
-          <p className="panel-caption">From requirements to release</p>
+          <div className="window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>Release pipeline</h2><span className="pipeline-label">ILLUSTRATIVE</span></div>
+          <p className="panel-caption">Engineering delivery workflow</p>
           <div className="delivery-steps">
             {[['PLAN', 'Jira analysis and technical design'], ['BUILD', 'Implementation and code review'], ['TEST', 'Automated testing and quality checks'], ['RELEASE', 'TestFlight delivery and QA']].map(([label, detail]) => (
               <div className="delivery-step" key={label}><span className="snapshot-dot" /><strong>{label}</strong><span>{detail}</span></div>
@@ -469,7 +481,7 @@ function ProjectsPage() {
         {visibleProducts.map((product) => (
           <article className="project-card glass-panel" key={product.name}>
             <div className="project-card-head">
-              <span className="product-mark large">{product.mark === "paytm" ? <img src={`${import.meta.env.BASE_URL}paytm-logo.svg`} alt="" /> : product.mark}</span>
+              <ProductMark name={product.name} mark={product.mark} large />
               <div><span className="category-label">{product.category}</span><h2>{product.name}</h2></div>
             </div>
             <p>{product.description}</p>
