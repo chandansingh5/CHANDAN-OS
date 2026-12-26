@@ -20,6 +20,8 @@ The production site builds to `dist/`. Hash-based page navigation supports direc
 - Missing product links, screenshots and social profile URLs are identified as unavailable rather than fabricated.
 - The Contact form creates an email draft using `mailto:`; it does not transmit form data to a server.
 
-## GitHub Pages
+## Live portfolio
 
-`.github/workflows/deploy.yml` builds and deploys `dist/` from `main`. Enable GitHub Pages with **GitHub Actions** as the source in repository settings before using the workflow. No deployment has been triggered by this setup.
+The portfolio is live at [https://chandansingh5.github.io/CHANDAN-OS/](https://chandansingh5.github.io/CHANDAN-OS/).
+
+The GitHub Actions workflow in `.github/workflows/deploy.yml` builds and deploys `dist/` from `main` to GitHub Pages.
