@@ -356,7 +356,7 @@ function HomePage() {
           </div>
         </div>
 
-        <div className="glass-panel dashboard-panel">
+        <div className="glass-panel dashboard-panel project-folder">
           <div className="window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>Projects.app</h2></div>
           <p className="panel-caption">iOS products listed in the resume</p>
           <div className="product-shortcuts">
@@ -766,12 +766,7 @@ function App() {
       <Navigation page={page} theme={theme} onThemeToggle={() => setTheme((value) => value === "dark" ? "light" : "dark")} />
       <header className="desktop-menubar">
         <a className="menubar-brand" href="#home">CHANDAN.OS</a>
-        <nav aria-label="Quick navigation">
-          {navigation.filter((item) => ["experience", "projects", "ai-lab", "resume", "contact"].includes(item.id)).map((item) => (
-            <a className={page === item.id ? "is-active" : ""} href={`#${item.id}`} key={item.id}>{item.label}</a>
-          ))}
-        </nav>
-        <span className="menubar-location">Noida, India</span>
+        <div className="menubar-info"><span className="menubar-location">Noida, India</span><a className="menubar-linkedin" href="https://www.linkedin.com/in/chandankumarios/" target="_blank" rel="noopener noreferrer" aria-label="Chandan Kumar on LinkedIn" title="LinkedIn"><span aria-hidden="true">in</span></a></div>
       </header>
       <main className="main-content" id="main-content" tabIndex={-1} key={page}>
         <div className="page-content">{content[page]}</div>
