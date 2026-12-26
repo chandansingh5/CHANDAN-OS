@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { Home, Code2, Layers3, Sparkles, Cpu, UserRound, Mail, Zap, Rocket, ChartNoAxesColumnIncreasing, ScanLine, Smartphone, ReceiptText, Plane } from "lucide-react";
+import { Home, Code2, Layers3, Sparkles, Cpu, UserRound, Mail, Zap, Rocket, ChartNoAxesColumnIncreasing, ScanLine, Smartphone, ReceiptText, Plane, Bot, ShieldCheck, Bug, CalendarClock, ArrowRight } from "lucide-react";
 import {
   aiProjects,
   awards,
@@ -18,6 +18,8 @@ import {
 type Theme = "dark" | "light";
 const navigationIcons = { home: Home, experience: Code2, projects: Layers3, innovation: Sparkles, "ai-lab": Cpu, resume: UserRound, contact: Mail };
 const capabilityIcons = [Code2, Layers3, Cpu, Zap, Rocket, ChartNoAxesColumnIncreasing];
+const aiShortcutIcons = [Bot, ShieldCheck, Bug, CalendarClock];
+const aiShortcutDescriptions = ["Jira → Code → Test → TestFlight", "AI code review & quality", "Crash investigation & analysis", "Builds, health & releases"];
 const productArtwork: Record<string, string> = {
   Paytm: "paytm-logo.svg",
   "The Economic Times": "economic-times.jpg",
@@ -259,7 +261,7 @@ export function EngineeringSphere() {
   );
 }
 
-function HomePage() {
+function HomePage({ onSelectAi }: { onSelectAi: (index: number) => void }) {
   return (
     <>
       <section className="home-hero">
@@ -342,17 +344,21 @@ function HomePage() {
       </section>
 
       <section className="home-dashboard">
-        <div className="glass-panel dashboard-panel">
+        <div className="glass-panel dashboard-panel ai-home-panel">
           <div className="window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>AI Lab.app</h2></div>
-          <p className="panel-caption">Applied AI for engineering work</p>
-          <div className="mini-project-list">
-            {aiProjects.slice(0, 4).map((project) => (
-              <a className="mini-project" href="#ai-lab" key={project.title}>
-                <span className="mini-project-icon" aria-hidden="true">{project.icon}</span>
-                <span><strong>{project.title}</strong><small>{project.tag}</small></span>
-                <span aria-hidden="true">→</span>
+          <div className="ai-home-content">
+            <img className="ai-crystal" src={`${import.meta.env.BASE_URL}ai-crystal.png`} alt="" />
+            <div className="mini-project-list">
+            {aiProjects.slice(0, 4).map((project, index) => {
+              const Icon = aiShortcutIcons[index];
+              return (
+              <a className="mini-project" href="#ai-lab" key={project.title} onClick={() => onSelectAi(index)}>
+                <span className={`mini-project-icon ai-icon-${index}`} aria-hidden="true"><Icon size={16} /></span>
+                <span><strong>{project.title}</strong><small>{aiShortcutDescriptions[index]}</small></span>
+                <ArrowRight className="mini-project-arrow" size={16} aria-hidden="true" />
               </a>
-            ))}
+            ); })}
+            </div>
           </div>
         </div>
 
@@ -559,8 +565,7 @@ function InnovationPage() {
   );
 }
 
-function AILabPage() {
-  const [selected, setSelected] = useState(0);
+function AILabPage({ selected, setSelected }: { selected: number; setSelected: (index: number) => void }) {
   const project = aiProjects[selected];
 
   return (
@@ -739,6 +744,7 @@ function ContactPage() {
 function App() {
   const [page, setPage] = useState<PageId>(() => getPageFromHash());
   const [theme, setTheme] = useState<Theme>("light");
+  const [selectedAi, setSelectedAi] = useState(0);
 
   useEffect(() => {
     let frame = 0;
@@ -773,11 +779,11 @@ function App() {
   }, [page]);
 
   const content: Record<PageId, ReactNode> = {
-    home: <HomePage />,
+    home: <HomePage onSelectAi={setSelectedAi} />,
     experience: <ExperiencePage />,
     projects: <ProjectsPage />,
     innovation: <InnovationPage />,
-    "ai-lab": <AILabPage />,
+    "ai-lab": <AILabPage selected={selectedAi} setSelected={setSelectedAi} />,
     resume: <ResumePage />,
     contact: <ContactPage />,
   };
