@@ -3329,6 +3329,50 @@ h3 {
   }
 }
 
+/* Reference-inspired navigation, Paytm feature, and capability controls. */
+.side-icon svg { display: block; }
+.theme-light .side-link.is-active { color: #fff; }
+.phone-logo { display: block; width: 76px; height: auto; margin: 0 auto 18px; }
+.phone-actions { gap: 3px; }
+.phone-actions span { display: flex; flex-direction: column; gap: 4px; background: transparent; font-size: 7px; }
+.phone-actions svg { width: 27px; height: 27px; padding: 5px; border-radius: 50%; background: #e1f3fc; color: #299bce; stroke-width: 2; }
+.phone-actions small { font-size: 6px; line-height: 1.15; }
+.phone-card-logo { width: 42px; height: auto; }
+.product-mark:has(img) { background: #f5fbff; }
+.product-mark img { display: block; width: 80%; height: auto; }
+.phone-card strong { position: relative; z-index: 1; }
+.capability-icon svg { display: block; }
+@media (min-width: 901px) {
+  .sidebar nav { justify-content: flex-start; padding-top: 4px; }
+  .side-link { min-height: 66px; border-radius: 12px; }
+  .sidebar-theme-toggle { border: 0; background: transparent; }
+  .featured-copy .status-pill { color: #1a344a; background: rgba(239,248,255,.55); border-color: rgba(255,255,255,.35); }
+  .featured-panel { grid-template-columns: minmax(0, .92fr) minmax(0, 1.13fr) minmax(112px, .62fr); }
+  .featured-copy { padding: 4px 0 0 3px; }
+  .phone-stage { overflow: visible; align-items: stretch; }
+  .phone-device { align-self: end; width: 190px; height: 282px; padding: 36px 12px 12px; transform: rotate(9deg) translateY(39px); }
+  .phone-actions svg { width: 31px; height: 31px; }
+  .phone-card { min-height: 110px; }
+  .featured-metrics { z-index: 4; }
+  .metric-chip { background: rgba(237,246,252,.82); border-color: rgba(255,255,255,.68); box-shadow: 0 4px 12px rgba(5,23,41,.18), inset 0 1px 0 #fff; }
+  .capability-track { gap: 32px; padding: 2px 34px; }
+  .capability-card, .theme-light .capability-card { min-height: 98px; border: 2px solid rgba(234,255,255,.55); border-radius: 17px; box-shadow: inset 0 1px 8px rgba(255,255,255,.85), 0 0 20px rgba(95,207,244,.36), 0 8px 18px rgba(27,58,90,.2); }
+  .capability-card.tone-violet, .capability-card.tone-purple { box-shadow: inset 0 1px 8px rgba(255,255,255,.85), 0 0 20px rgba(191,125,255,.42), 0 8px 18px rgba(27,58,90,.2); }
+  .capability-card.tone-amber { box-shadow: inset 0 1px 8px rgba(255,255,255,.85), 0 0 20px rgba(255,193,104,.42), 0 8px 18px rgba(27,58,90,.2); }
+  .capability-card.tone-green { box-shadow: inset 0 1px 8px rgba(255,255,255,.85), 0 0 20px rgba(89,229,193,.42), 0 8px 18px rgba(27,58,90,.2); }
+  .capability-card .capability-icon { width: 40px; height: 40px; color: #2382c3; }
+  .capability-card.tone-violet .capability-icon, .capability-card.tone-purple .capability-icon { color: #a448d7; }
+  .capability-card.tone-cyan .capability-icon { color: #178ca8; }
+  .capability-card.tone-amber .capability-icon { color: #d58326; }
+  .capability-card.tone-green .capability-icon { color: #159974; }
+  .capability-connector { right: -34px; width: 34px; height: 3px; border-radius: 3px; background: #d9f7ff; box-shadow: 0 0 9px #7ddcff; }
+}
+@media (max-width: 620px) {
+  .phone-logo { width: 58px; margin-bottom: 12px; }
+  .phone-actions svg { width: 22px; height: 22px; padding: 4px; }
+  .phone-actions small { font-size: 5px; }
+}
+
 /* Portfolio workspaces */
 .experience-overview { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 22px; align-items: start; }
 .career-map { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 62px; padding: 12px 24px; }
@@ -3458,6 +3502,15 @@ h3 {
   .intro-panel .intro-copy { width: 100%; }
   .intro-panel .hero-description, .intro-panel .role-line { max-width: 58%; }
   .intro-panel h1 { font-size: 34px; letter-spacing: 0; }
+}
+
+@media (min-width: 901px) {
+  .featured-panel { grid-template-columns: minmax(0, .92fr) minmax(0, 1.13fr) minmax(112px, .62fr); }
+  .phone-stage { overflow: visible; align-items: stretch; }
+  .phone-device { align-self: end; width: 190px; height: 282px; padding: 36px 12px 12px; transform: rotate(9deg) translateY(39px); }
+  .capability-track { gap: 32px; padding: 2px 34px; }
+  .capability-card, .theme-light .capability-card { min-height: 98px; border: 2px solid rgba(234,255,255,.55); border-radius: 17px; box-shadow: inset 0 1px 8px rgba(255,255,255,.85), 0 0 20px rgba(95,207,244,.36), 0 8px 18px rgba(27,58,90,.2); }
+  .capability-connector { right: -34px; width: 34px; height: 3px; border-radius: 3px; background: #d9f7ff; box-shadow: 0 0 9px #7ddcff; }
 }
 
 @media (prefers-reduced-motion: reduce) {

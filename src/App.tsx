@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { Home, Code2, Layers3, Sparkles, Cpu, UserRound, Mail, Zap, Rocket, ChartNoAxesColumnIncreasing, ScanLine, Smartphone, ReceiptText, Plane } from "lucide-react";
 import {
   aiProjects,
   awards,
@@ -15,6 +16,8 @@ import {
 } from "./data";
 
 type Theme = "dark" | "light";
+const navigationIcons = { home: Home, experience: Code2, projects: Layers3, innovation: Sparkles, "ai-lab": Cpu, resume: UserRound, contact: Mail };
+const capabilityIcons = [Code2, Layers3, Cpu, Zap, Rocket, ChartNoAxesColumnIncreasing];
 
 const pageMeta: Record<PageId, { title: string; description: string }> = {
   home: {
@@ -75,7 +78,9 @@ function Navigation({
     <>
       <aside className="sidebar" aria-label="Main navigation">
         <nav>
-          {navigation.map((item) => (
+          {navigation.map((item) => {
+            const Icon = navigationIcons[item.id];
+            return (
             <a
               className={`side-link ${page === item.id ? "is-active" : ""}`}
               href={`#${item.id}`}
@@ -83,10 +88,10 @@ function Navigation({
               aria-current={page === item.id ? "page" : undefined}
               title={item.label}
             >
-              <span className="side-icon" aria-hidden="true">{item.icon}</span>
+              <span className="side-icon" aria-hidden="true"><Icon size={23} strokeWidth={2.1} /></span>
               <span>{item.label}</span>
             </a>
-          ))}
+          ); })}
         </nav>
         <button
           className="theme-toggle sidebar-theme-toggle"
@@ -125,17 +130,19 @@ function Navigation({
 
       {menuOpen && (
         <nav className="mobile-navigation" id="mobile-navigation" aria-label="Mobile navigation">
-          {navigation.map((item) => (
+          {navigation.map((item) => {
+            const Icon = navigationIcons[item.id];
+            return (
             <a
               className={page === item.id ? "is-active" : ""}
               href={`#${item.id}`}
               key={item.id}
               aria-current={page === item.id ? "page" : undefined}
             >
-              <span aria-hidden="true">{item.icon}</span>
+              <span aria-hidden="true"><Icon size={19} /></span>
               {item.label}
             </a>
-          ))}
+          ); })}
         </nav>
       )}
     </>
@@ -269,33 +276,32 @@ function HomePage() {
 
         <div className="glass-panel featured-panel">
           <div className="featured-copy">
-            <span className="status-pill"><i /> Featured platform</span>
+            <span className="status-pill">Featured</span>
             <p className="eyebrow">Scale, reliability & product engineering</p>
             <h2>Paytm</h2>
             <p>
-              Building high-scale mobile experiences for a platform serving 500M+ users.
+              Building a high-scale, reliable and intelligent mobile experience for a platform serving 500M+ users.
             </p>
             <div className="tag-row">
-              <span>iOS</span><span>Architecture</span><span>Performance</span><span>AI engineering</span>
+              <span>iOS</span><span>SwiftUI</span><span>Architecture</span><span>AI</span>
             </div>
           </div>
           <div className="phone-stage" aria-label="Illustrative Paytm mobile interface">
             <div className="phone-device">
               <div className="phone-speaker" />
-              <div className="phone-logo">paytm</div>
-              <p className="phone-heading">Mobile experiences<br />built for scale</p>
+              <img className="phone-logo" src={`${import.meta.env.BASE_URL}paytm-logo.svg`} alt="Paytm" />
               <div className="phone-actions">
-                <span>Scan & Pay</span><span>Recharge</span><span>Bills</span>
+                <span><ScanLine /><small>Scan & Pay</small></span><span><Smartphone /><small>Recharge</small></span><span><ReceiptText /><small>Bills</small></span><span><Plane /><small>Travel</small></span>
               </div>
               <div className="phone-card">
-                <span>Everyday payments</span>
-                <strong>Simple. Secure. Reliable.</strong>
+                <img className="phone-card-logo" src={`${import.meta.env.BASE_URL}paytm-logo.svg`} alt="" />
+                <strong>Secure Payments<br />for Everyone</strong>
                 <div className="phone-card-art" />
               </div>
             </div>
           </div>
           <div className="featured-metrics">
-            {homeMetrics.map((metric) => (
+            {[homeMetrics[1], homeMetrics[2], homeMetrics[3], homeMetrics[0]].map((metric) => (
               <details className={`metric-chip tone-${metric.tone}`} key={metric.label}>
                 <summary>
                   <strong>{metric.value}</strong>
@@ -311,13 +317,15 @@ function HomePage() {
       <section className="capability-section" aria-labelledby="capability-title">
         <h2 id="capability-title" className="sr-only">Explore engineering capabilities</h2>
         <div className="capability-track">
-          {capabilityCards.map((card, index) => (
+          {capabilityCards.map((card, index) => {
+            const Icon = capabilityIcons[index];
+            return (
             <a className={`capability-card tone-${card.tone}`} key={card.title} href={index === 2 || index === 4 ? "#ai-lab" : index === 1 ? "#innovation" : "#experience"}>
-              <span className="capability-icon" aria-hidden="true">{card.icon}</span>
+              <span className="capability-icon" aria-hidden="true"><Icon size={34} strokeWidth={2.3} /></span>
               <strong>{card.title}</strong>
               {index < capabilityCards.length - 1 && <span className="capability-connector" aria-hidden="true" />}
             </a>
-          ))}
+          ); })}
         </div>
       </section>
 
@@ -342,7 +350,7 @@ function HomePage() {
           <div className="product-shortcuts">
             {products.slice(0, 6).map((product) => (
               <a className="product-shortcut" href="#projects" key={product.name}>
-                <span className="product-mark">{product.mark}</span>
+                <span className="product-mark">{product.mark === "paytm" ? <img src={`${import.meta.env.BASE_URL}paytm-logo.svg`} alt="" /> : product.mark}</span>
                 <strong>{product.name}</strong>
               </a>
             ))}
@@ -461,7 +469,7 @@ function ProjectsPage() {
         {visibleProducts.map((product) => (
           <article className="project-card glass-panel" key={product.name}>
             <div className="project-card-head">
-              <span className="product-mark large">{product.mark}</span>
+              <span className="product-mark large">{product.mark === "paytm" ? <img src={`${import.meta.env.BASE_URL}paytm-logo.svg`} alt="" /> : product.mark}</span>
               <div><span className="category-label">{product.category}</span><h2>{product.name}</h2></div>
             </div>
             <p>{product.description}</p>
