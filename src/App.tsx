@@ -266,14 +266,14 @@ function HomePage({ onSelectAi }: { onSelectAi: (index: number) => void }) {
         </div>
 
         <div className="glass-panel featured-panel home-paytm-window">
-          <div className="home-window-bar"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><strong>Featured · Paytm.app</strong><span>iOS</span></div>
+          <div className="home-window-bar"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><strong>Featured · Paytm.app</strong><span className="paytm-window-label">Paytm</span></div>
           <div className="featured-copy">
             <h2>Paytm</h2>
             <p>
-              Building a high-scale, reliable and intelligent mobile experience for a platform serving 500M+ users.
+              Leading iOS architecture and delivery across Paytm Home and Search.
             </p>
             <div className="tag-row">
-              <span>iOS</span><span>SwiftUI</span><span>Architecture</span><span>AI</span><span>Apple Intelligence</span>
+              <span>iOS</span><span>SwiftUI</span><span>Architecture</span><span>AI</span>
             </div>
           </div>
           <div className="phone-stage" aria-label="Illustrative Paytm mobile interface">
@@ -301,7 +301,7 @@ function HomePage({ onSelectAi }: { onSelectAi: (index: number) => void }) {
               </details>
             ))}
           </div>
-          <a className="home-feature-link" href="#innovation"><span><span className="home-siri-icon"><Sparkles size={16} aria-hidden="true" /></span><span><strong>Siri & Apple Intelligence</strong><small>App Intents, Shortcuts & Spotlight</small></span></span><ArrowRight size={17} aria-hidden="true" /></a>
+          <a className="home-feature-link" href="#innovation"><span><span className="home-siri-icon"><Sparkles size={16} aria-hidden="true" /></span><span><strong>Siri & Apple Intelligence</strong><small>App Intents, Shortcuts & Spotlight</small></span></span><span className="home-feature-explore">Explore <ArrowRight size={14} aria-hidden="true" /></span></a>
         </div>
       </section>
 
