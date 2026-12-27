@@ -50,9 +50,6 @@ const appStoreRatings: Record<string, { score: string; count: string; region: st
   "EBSCO LearningExpress": { score: "2.5", count: "10", region: "US" },
   HubbleClub: { score: "3.6", count: "410", region: "UK" },
 };
-const productNumbers: Record<string, string[]> = {
-  "EBSCO LearningExpress": ["30% engagement growth", "20% higher App Store ratings"],
-};
 const productShortcutInfo: Record<string, { name: string; category: string }> = {
   Paytm: { name: "Paytm", category: "Payments & fintech" },
   "The Economic Times": { name: "The Economic Times", category: "Business news" },
@@ -446,8 +443,7 @@ function ProjectsPage() {
         {products.map((product) => {
           const storeUrl = appStoreLinks[product.name];
           const rating = appStoreRatings[product.name];
-          const displayTags = product.tags.filter((tag) => tag.toLowerCase() !== "ios");
-          const content = <><div className="app-card-heading"><ProductMark name={product.name} mark={product.mark} large /><div><strong>{productShortcutInfo[product.name]?.name ?? product.name}</strong><span>{product.category}</span></div></div><p className="app-card-description">{product.description}</p>{rating && <div className="app-card-rating" aria-label={`App Store rating ${rating.score} out of 5, ${rating.count} ratings, ${rating.region}`}><span aria-hidden="true">★</span><strong>{rating.score}/5</strong><span>{rating.count} ratings · {rating.region}</span></div>}{productNumbers[product.name] && <div className="app-card-numbers">{productNumbers[product.name].map((number) => <span key={number}>{number}</span>)}</div>}{displayTags.length > 0 && <div className="app-card-tags">{displayTags.map((tag) => <span key={tag}>{tag}</span>)}</div>}<div className="app-card-store">{storeUrl ? <img src={`${import.meta.env.BASE_URL}app-store-badge.svg`} alt="Download on the App Store" /> : <span>App Store link not verified</span>}</div></>;
+          const content = <><div className="app-card-heading"><ProductMark name={product.name} mark={product.mark} large /><div><strong>{productShortcutInfo[product.name]?.name ?? product.name}</strong><span>{product.category}</span></div></div><p className="app-card-description">{product.description}</p>{rating && <div className="app-card-rating" aria-label={`App Store rating ${rating.score} out of 5, ${rating.count} ratings, ${rating.region}`}><span aria-hidden="true">★</span><strong>{rating.score}/5</strong><span>{rating.count} ratings · {rating.region}</span></div>}<div className="app-card-store">{storeUrl ? <img src={`${import.meta.env.BASE_URL}app-store-badge.svg`} alt="Download on the App Store" /> : <span>App Store link not verified</span>}</div></>;
           return storeUrl ? <a className="app-project-card" href={storeUrl} target="_blank" rel="noopener noreferrer" key={product.name} aria-label={`${product.name} on the App Store (opens in a new tab)`}>{content}</a> : <article className="app-project-card app-card-unlinked" key={product.name}>{content}</article>;
         })}
       </div>
