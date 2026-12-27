@@ -408,9 +408,7 @@ function ExperiencePage() {
         eyebrow="Career architecture"
         title="Experience"
         subtitle="A journey across mobile products, platform engineering and technical leadership."
-      >
-        <ResumeLink />
-      </PageTitle>
+      />
       <div className="experience-overview">
       <section className="career-section">
         <div className="career-map">
@@ -418,7 +416,9 @@ function ExperiencePage() {
             <details className="career-node" key={role.company}>
               <summary>
                 <span className="career-node-copy"><strong>{role.title}</strong><span>{role.company}</span><small>{role.period} · {role.location}</small></span>
-                <span className="company-brand">{role.mark}</span>
+                <span className={`company-brand${index === 0 ? " company-brand-logo" : ""}`}>
+                  {index === 0 ? <img src={`${import.meta.env.BASE_URL}paytm-logo.svg`} alt="Paytm" /> : role.mark}
+                </span>
                 <span className={`career-point career-point-${index % 3}`} aria-hidden="true" />
               </summary>
               <div className="career-node-detail"><p>{role.summary}</p>{role.highlights && <ul className="highlight-list">{role.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>}</div>
