@@ -33,11 +33,11 @@ const companyArtwork: Record<string, string> = {
   "Mobile Programming LLC": "company-mobile-programming.png",
 };
 const productShortcutInfo: Record<string, { name: string; category: string }> = {
-  Paytm: { name: "Paytm", category: "Fintech · iOS" },
-  "The Economic Times": { name: "The Economic Times", category: "News · iOS" },
-  "Jio Learning": { name: "Jio Learning", category: "Education · iOS" },
-  "Hubble for Smart Nursery": { name: "Hubble", category: "Smart Nursery · iOS" },
-  OnStation: { name: "OnStation", category: "Lifestyle · iOS" },
+  Paytm: { name: "Paytm", category: "Payments & fintech" },
+  "The Economic Times": { name: "The Economic Times", category: "Business news" },
+  "Jio Learning": { name: "Jio Learning", category: "Learning & education" },
+  "Hubble for Smart Nursery": { name: "Hubble", category: "Connected nursery" },
+  OnStation: { name: "OnStation", category: "iOS app" },
 };
 
 function ProductMark({ name, mark, large = false }: { name: string; mark: string; large?: boolean }) {
@@ -426,17 +426,8 @@ function ProjectsPage() {
       >
         <div className="project-overview-counts"><div className="project-count"><strong>20+</strong><span>Apps worked on</span></div><div className="project-count"><strong>{products.length}</strong><span>Featured here</span></div></div>
       </PageTitle>
-      <div className="project-showcase has-featured">
-        {products.map((product, index) => product.name === "Paytm" ? (
-          <button className="project-featured" type="button" key={product.name} onClick={() => setSelectedProduct(product.name)} aria-expanded={selectedProduct === product.name}>
-            <span className="project-featured-badge">Featured</span>
-            <span className="project-featured-title">Paytm</span>
-            <span className="project-featured-description">Building high-scale mobile experiences for a platform serving 500M+ users.</span>
-            <span className="project-featured-stats"><span><strong>20%</strong><small>Faster load</small></span><span><strong>25%</strong><small>Better scrolling</small></span><span><strong>500M+</strong><small>Platform scale</small></span></span>
-            <span className="showcase-feature-phone" aria-hidden="true"><span className="showcase-speaker" /><img src={`${import.meta.env.BASE_URL}paytm-logo.svg`} alt="" /><span className="showcase-phone-actions"><ScanLine /><Smartphone /><ReceiptText /><Plane /></span><span className="showcase-phone-banner">Secure payments<br />for everyone</span></span>
-            <span className="project-featured-action">View contribution <ArrowRight size={14} /></span>
-          </button>
-        ) : (
+      <div className="project-showcase project-grid-even">
+        {products.map((product, index) => (
           <button className={`showcase-product showcase-color-${index % 6}`} type="button" key={product.name} onClick={() => setSelectedProduct(product.name)} aria-expanded={selectedProduct === product.name}>
             <ProductMark name={product.name} mark={product.mark} large />
             <strong>{productShortcutInfo[product.name]?.name ?? product.name}</strong>
@@ -462,7 +453,7 @@ function InnovationPage() {
       <PageTitle
         eyebrow="iOS platform work"
         title="Innovation spotlight"
-        subtitle="Platform capabilities built and shipped at scale."
+        subtitle="Selected iOS platform integrations and engineering work."
       />
       <div className="innovation-showcase">
         <section className="innovation-feature" aria-live="polite">
@@ -530,11 +521,12 @@ function TrainingPage() {
 }
 
 function ResumePage() {
+  const skillIcons = [Smartphone, Layers3, Zap, ShieldCheck, ScanLine, Rocket, Cpu, Code2];
   return (
     <>
       <div className="profile-heading"><div><h1>Skills</h1><p>iOS engineering, architecture, delivery and AI workflows.</p></div><ResumeLink className="button button-primary" /></div>
       <section className="resume-overview"><div className="profile-about"><img src={`${import.meta.env.BASE_URL}portrait.png`} alt="Illustration of Chandan Kumar" /><div><h2>About</h2><p>{professionalSummary}</p></div></div></section>
-      <section className="resume-skills"><h2>Key skills</h2><div className="resume-skill-grid">{skills.map((group) => <article className="resume-skill-group" key={group.category}><h3>{group.category}</h3><div className="tag-row">{group.items.map((skill) => <span key={skill}>{skill}</span>)}</div></article>)}</div></section>
+      <section className="resume-skills"><h2>Key skills</h2><div className="resume-skill-grid">{skills.map((group, index) => { const Icon = skillIcons[index]; return <article className={`resume-skill-group skill-accent-${index}`} key={group.category}><div className="skill-category-heading"><span><Icon size={19} aria-hidden="true" /></span><h3>{group.category}</h3></div><div className="tag-row">{group.items.map((skill) => <span key={skill}>{skill}</span>)}</div></article>; })}</div></section>
     </>
   );
 }

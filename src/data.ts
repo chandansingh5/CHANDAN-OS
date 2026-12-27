@@ -150,7 +150,7 @@ export const products = [
     category: "Payments & Finance",
     mark: "paytm",
     description:
-      "Large-scale payments and financial-services app; the resume cites 500M+ users at the platform level.",
+      "Payments and financial services for a platform serving 500M+ users.",
     contribution:
       "Led Home & Search work and mobile architecture at Paytm; additional projects are detailed in Experience and Innovation.",
     tags: ["iOS", "Mobile architecture"],
