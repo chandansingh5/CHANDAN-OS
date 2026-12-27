@@ -3718,9 +3718,28 @@ html { scroll-padding-top: 70px; scroll-snap-type: y proximity; }
 .reference-ai-workspace .ai-map-card-5 .ai-project-icon { background: #20856e; }
 .reference-ai-workspace .ai-project-summary { margin: 0; color: #35536b; font-size: 13px; line-height: 1.5; }
 .reference-ai-workspace .ai-detail { position: relative; top: auto; padding: 24px; }
-.reference-ai-workspace .ai-detail-dialog { position: fixed; inset: 0; width: min(680px, calc(100vw - 32px)); max-height: min(85vh, 760px); overflow: auto; margin: auto; padding: 28px; border: 1px solid rgba(255,255,255,.7); border-radius: 8px; background: #edf5fa; color: #17354e; box-shadow: 0 24px 80px rgba(9,26,45,.35); }
+.reference-ai-workspace .ai-detail-dialog { position: fixed; inset: 0; width: min(640px, calc(100vw - 32px)); max-height: min(88dvh, 800px); overflow: auto; margin: auto; padding: 0; border: 1px solid rgba(255,255,255,.9); border-radius: 8px; background: #f5f8fb; color: #17354e; box-shadow: 0 24px 80px rgba(9,26,45,.35); }
 .ai-detail-dialog::backdrop { background: rgba(13,29,46,.65); backdrop-filter: blur(4px); }
-.ai-detail-close { position: absolute; top: 14px; right: 16px; border: 0; background: transparent; color: inherit; font-size: 24px; cursor: pointer; }
+.ai-dialog-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; min-height: 49px; padding: 0 18px; border-bottom: 1px solid #dce5ed; background: #eaf0f5; color: #405971; font-size: 12px; font-weight: 700; }
+.ai-detail-close { display: grid; width: 32px; height: 32px; place-items: center; margin-left: auto; border: 0; border-radius: 6px; background: transparent; color: #405971; cursor: pointer; }
+.ai-detail-close:hover { background: #d9e4ed; }
+.ai-dialog-content { padding: 24px 28px 28px; }
+.ai-detail-dialog .eyebrow { color: #266da7; font-size: 10px; letter-spacing: 0; }
+.ai-detail-dialog h2 { margin: 7px 0 8px; color: #17354e; font-size: 25px; letter-spacing: 0; line-height: 1.2; }
+.ai-detail-dialog .detail-lead { color: #49667c; font-size: 13px; line-height: 1.55; }
+.workflow-section { margin-top: 22px; }
+.workflow-section h3, .ai-detail-dialog .technology-list h3 { margin: 0 0 10px; color: #203d55; font-size: 13px; }
+.ai-detail-dialog .workflow-flow { position: relative; display: grid; gap: 0; margin: 0; }
+.ai-detail-dialog .workflow-flow::before { position: absolute; top: 14px; bottom: 14px; left: 13px; width: 2px; background: #bad4e8; content: ""; }
+.ai-detail-dialog .workflow-step { min-height: 38px; gap: 12px; padding: 4px 0; border: 0; border-radius: 0; background: transparent; color: #294b64; font-size: 13px; }
+.ai-detail-dialog .workflow-step b { position: relative; z-index: 1; display: grid; width: 28px; height: 28px; flex: 0 0 28px; place-items: center; border: 1px solid #afcfe5; border-radius: 50%; background: #edf6fc; color: #24689c; font-size: 10px; }
+.ai-detail-dialog .ai-detail-impact { margin-top: 20px; padding: 12px 14px; border: 1px solid #b9dacc; border-radius: 6px; background: #ebf7f1; }
+.ai-detail-dialog .ai-detail-impact span { color: #497266; font-size: 10px; }
+.ai-detail-dialog .ai-detail-impact strong { color: #17674d; font-size: 13px; }
+.ai-detail-dialog .technology-list { margin-top: 20px; }
+.ai-detail-dialog .tag-row span { color: #34576f; border-color: #c9dbe8; background: #eaf2f8; font-size: 11px; }
+.ai-detail-dialog .evidence-note { color: #6a8294; font-size: 10px; }
+@media (max-width: 560px) { .ai-dialog-content { padding: 20px; } .ai-detail-dialog h2 { font-size: 21px; } }
 .reference-ai-workspace .detail-status { margin-right: 30px; }
 @media (max-width: 800px) {
   .reference-ai-workspace .ai-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
