@@ -4,7 +4,6 @@ export type PageId =
   | "projects"
   | "innovation"
   | "ai-lab"
-  | "recognition"
   | "training"
   | "resume"
   | "contact";
@@ -15,8 +14,7 @@ export const navigation: { id: PageId; label: string; icon: string }[] = [
   { id: "projects", label: "Projects", icon: "▱" },
   { id: "innovation", label: "Innovation", icon: "✦" },
   { id: "ai-lab", label: "AI Lab", icon: "AI" },
-  { id: "recognition", label: "Recognition", icon: "✦" },
-  { id: "training", label: "Education & Training", icon: "▤" },
+  { id: "training", label: "Learning & Recognition", icon: "▤" },
   { id: "resume", label: "Resume", icon: "▤" },
   { id: "contact", label: "Contact", icon: "✉" },
 ];

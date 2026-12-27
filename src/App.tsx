@@ -15,7 +15,7 @@ import {
 } from "./data";
 
 type Theme = "dark" | "light";
-const navigationIcons = { home: Home, experience: Code2, projects: Layers3, innovation: Sparkles, "ai-lab": Cpu, recognition: Award, training: GraduationCap, resume: UserRound, contact: Mail };
+const navigationIcons = { home: Home, experience: Code2, projects: Layers3, innovation: Sparkles, "ai-lab": Cpu, training: GraduationCap, resume: UserRound, contact: Mail };
 const capabilityIcons = [Code2, Layers3, Cpu, Zap, Rocket, ChartNoAxesColumnIncreasing];
 const aiShortcutIcons = [Bot, ShieldCheck, Bug, CalendarClock];
 const aiShortcutDescriptions = ["Jira → Code → Test → TestFlight", "AI code review & quality", "Crash investigation & analysis", "Builds, health & releases"];
@@ -71,8 +71,7 @@ const pageMeta: Record<PageId, { title: string; description: string }> = {
     description:
       "AI-assisted engineering workflows, crash investigation and LLM-agent experience.",
   },
-  recognition: { title: "Recognition", description: "Professional recognition and awards." },
-  training: { title: "Education & Training", description: "Education and professional certification." },
+  training: { title: "Learning & Recognition", description: "Education, professional certification and awards." },
   resume: {
     title: "Resume",
     description:
@@ -85,6 +84,7 @@ const pageMeta: Record<PageId, { title: string; description: string }> = {
 };
 
 function getPageFromHash(): PageId {
+  if (window.location.hash === "#recognition") return "training";
   const hash = window.location.hash.slice(1) as PageId;
   return navigation.some((item) => item.id === hash) ? hash : "home";
 }
@@ -504,7 +504,7 @@ function AILabPage({ selected, setSelected }: { selected: number; setSelected: (
             const isActive = offset === 0;
             const CardIcon = icons[index];
             return <article className={`ai-window ai-window-${offset < 0 ? `left-${-offset}` : offset > 0 ? `right-${offset}` : "active"}`} key={item.title} aria-hidden={Math.abs(offset) > 2 || undefined}>
-              <div className="ai-window-bar"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><span>AI Lab</span></div>
+              <div className="ai-window-bar"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><span>{item.title}</span></div>
               {isActive ? <div className="ai-window-content" aria-live="polite"><span className={`ai-carousel-icon ai-color-${index}`}><CardIcon size={32} /></span><span className="ai-carousel-tag">{item.tag}</span><h2>{item.title}</h2><p className="ai-carousel-summary">{item.summary}</p><p className="ai-carousel-description">{item.details}</p>{item.flow && <div className="ai-carousel-flow" aria-label={`${item.title} workflow`}>{item.flow.map((step, stepIndex) => <span key={step}>{stepIndex > 0 && <ArrowRight size={13} aria-hidden="true" />}<span>{step}</span></span>)}</div>}<div className="ai-carousel-impact"><span>{index === 3 ? "Status" : index > 3 ? "Focus" : "Reported impact"}</span><strong>{item.impact}</strong></div><div className="ai-carousel-tech" aria-label="Technologies">{item.technologies.join(" · ")}</div></div> : <button className="ai-window-preview" type="button" tabIndex={Math.abs(offset) > 2 ? -1 : 0} onClick={() => selectProject(index)} aria-label={`View ${item.title}`}><span className={`ai-carousel-icon ai-color-${index}`}><CardIcon /></span><strong>{item.title}</strong><span>{item.summary}</span></button>}
             </article>;
           })}
@@ -515,12 +515,8 @@ function AILabPage({ selected, setSelected }: { selected: number; setSelected: (
   );
 }
 
-function RecognitionPage() {
-  return <><PageTitle eyebrow="Career highlights" title="Recognition" subtitle="Recognition received at Paytm." /><div className="credential-grid">{awards.map((award) => <article className="credential-item" key={award}><Award aria-hidden="true" /><div><h2>{award}</h2><p>Paytm</p></div></article>)}</div></>;
-}
-
 function TrainingPage() {
-  return <><PageTitle eyebrow="Learning and development" title="Education & Training" subtitle="Education and professional certification." /><div className="credential-grid"><article className="credential-item"><GraduationCap aria-hidden="true" /><div><span>Certification</span><h2>Developing Generative AI Applications on AWS</h2><p>Amazon Web Services · December 2025</p></div></article><article className="credential-item"><GraduationCap aria-hidden="true" /><div><span>Education</span><h2>Bachelor of Technology in Information Technology</h2><p>Rajasthan Technical University, Kota · 2013</p></div></article></div></>;
+  return <><PageTitle eyebrow="Learning and development" title="Learning & Recognition" subtitle="Education, training and professional recognition." /><section className="learning-group"><h2>Education & Training</h2><div className="credential-grid"><article className="credential-item"><GraduationCap aria-hidden="true" /><div><span>Certification</span><h2>Developing Generative AI Applications on AWS</h2><p>Amazon Web Services · December 2025</p></div></article><article className="credential-item"><GraduationCap aria-hidden="true" /><div><span>Education</span><h2>Bachelor of Technology in Information Technology</h2><p>Rajasthan Technical University, Kota · 2013</p></div></article></div></section><section className="learning-group"><h2>Recognition</h2><div className="credential-grid">{awards.map((award) => <article className="credential-item" key={award}><Award aria-hidden="true" /><div><h2>{award}</h2><p>Paytm</p></div></article>)}</div></section></>;
 }
 
 function ResumePage() {
@@ -618,7 +614,6 @@ function App() {
     projects: <ProjectsPage />,
     innovation: <InnovationPage />,
     "ai-lab": <AILabPage selected={selectedAi} setSelected={setSelectedAi} />,
-    recognition: <RecognitionPage />,
     training: <TrainingPage />,
     resume: <ResumePage />,
     contact: <ContactPage />,
