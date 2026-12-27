@@ -8,7 +8,6 @@ import {
   homeMetrics,
   innovations,
   navigation,
-  professionalSummary,
   products,
   skills,
   type PageId,
@@ -524,7 +523,6 @@ function ResumePage() {
   return (
     <>
       <div className="profile-heading"><div><h1>Skills</h1><p>iOS engineering, architecture, delivery and AI workflows.</p></div><ResumeLink className="button button-primary" /></div>
-      <section className="resume-overview"><div className="profile-about"><img src={`${import.meta.env.BASE_URL}portrait.png`} alt="Illustration of Chandan Kumar" /><div><h2>About</h2><p>{professionalSummary}</p></div></div></section>
       <section className="resume-skills"><h2>Key skills</h2><div className="resume-skill-grid">{skills.map((group, index) => { const Icon = skillIcons[index]; return <article className={`resume-skill-group skill-accent-${index}`} key={group.category}><div className="skill-category-heading"><span><Icon size={19} aria-hidden="true" /></span><h3>{group.category}</h3></div><div className="tag-row">{group.items.map((skill) => <span key={skill}>{skill}</span>)}</div></article>; })}</div></section>
     </>
   );

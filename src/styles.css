@@ -4035,9 +4035,7 @@ html { scroll-snap-type: none; }
 @media (max-width: 390px) { .home-feature-link .home-feature-explore { padding: 5px; font-size: 9px; }.home-feature-link small { font-size: 8px; } }
 
 .sidebar .side-link { overflow-wrap: anywhere; line-height: 1.15; }
-.resume-overview { padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.resume-overview .profile-about { max-width: 800px; }
-.resume-overview h2, .resume-skills > h2 { margin: 0 0 10px; font-size: 17px; }
+.resume-skills > h2 { margin: 0 0 10px; font-size: 17px; }
 .resume-skills { margin-top: 24px; }
 .resume-skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
 .resume-skill-group { min-width: 0; padding: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-rail); }
