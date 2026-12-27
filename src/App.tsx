@@ -62,6 +62,41 @@ function ProductMark({ name, mark, large = false }: { name: string; mark: string
   return <span className={`product-mark${large ? " large" : ""}${artwork ? " has-artwork" : ""}`}>{artwork ? <img src={`${import.meta.env.BASE_URL}${artwork}`} alt="" /> : mark}</span>;
 }
 
+function AnimatedMetric({ value }: { value: string }) {
+  const valueRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const element = valueRef.current;
+    const match = value.match(/^(\d+)(.*)$/);
+    if (!element || !match || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+
+    const target = Number(match[1]);
+    const suffix = match[2];
+    let frame = 0;
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      let start: number | undefined;
+      const animate = (time: number) => {
+        start ??= time;
+        const progress = Math.min((time - start) / 1100, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        element.textContent = `${Math.round(target * eased)}${suffix}`;
+        if (progress < 1) frame = requestAnimationFrame(animate);
+      };
+      frame = requestAnimationFrame(animate);
+    }, { threshold: 0.5 });
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      element.textContent = value;
+    };
+  }, [value]);
+
+  return <strong><span className="metric-value-text" aria-hidden="true" ref={valueRef}>{value}</span><span className="sr-only">{value}</span></strong>;
+}
+
 const pageMeta: Record<PageId, { title: string; description: string }> = {
   home: {
     title: "Home",
@@ -313,7 +348,7 @@ function HomePage({ onSelectAi }: { onSelectAi: (index: number) => void }) {
             {[homeMetrics[1], homeMetrics[2], homeMetrics[3], homeMetrics[4]].map((metric) => (
               <details className={`metric-chip tone-${metric.tone}`} key={metric.label}>
                 <summary>
-                  <strong>{metric.value}</strong>
+                  <AnimatedMetric value={metric.value} />
                   <span>{metric.label}</span>
                 </summary>
                 <span className="metric-detail">{metric.detail}</span>
@@ -449,13 +484,13 @@ function ProjectsPage() {
           return storeUrl ? <a className="app-project-card" href={storeUrl} target="_blank" rel="noopener noreferrer" key={product.name} aria-label={`${product.name} on the App Store (opens in a new tab)`}>{content}</a> : <article className="app-project-card app-card-unlinked" key={product.name}>{content}</article>;
         })}
       </div>
-      <p className="app-ratings-note">Only ratings of 4.0 or higher are shown. App Store ratings are snapshots from 27 Dec 2026 and vary by region.</p>
+      <p className="app-ratings-note">Ratings of 4.0 or higher are shown; ratings may change and vary by region.</p>
     </>
   );
 }
 
 function InnovationPage() {
-  const innovationIcons = [Sparkles, Cpu, ScanLine, Layers3, CalendarClock];
+  const innovationIcons = [Sparkles, Sparkles, ScanLine, Layers3, CalendarClock];
 
   return (
     <>
@@ -464,15 +499,12 @@ function InnovationPage() {
         title="Innovation spotlight"
         subtitle="Selected iOS platform integrations and engineering work."
       />
-      <div className="innovation-workspace">
-        <div className="innovation-workspace-bar"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><strong>Innovation.app</strong><span>iOS engineering</span></div>
         <div className="innovation-work-grid">
           {innovations.map((item, index) => { const Icon = innovationIcons[index]; return <article className={`innovation-work-item innovation-work-${index}`} key={item.title}>
-            <div className="innovation-work-copy"><div className="innovation-work-heading"><span className={`innovation-work-icon innovation-tone-${index}`}><Icon size={20} /></span><div><h2>{item.title}</h2><span>{item.tag}</span></div></div><p>{item.overview}</p><div className="innovation-work-tags">{item.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div><details><summary>View details</summary><div className="innovation-work-details"><p><strong>Challenge:</strong> {item.problem}</p><p><strong>Approach:</strong> {item.solution}</p><p><strong>Contribution:</strong> {item.contribution}</p><p><strong>Impact:</strong> {item.impact}</p></div></details></div>
+            <div className="innovation-work-copy"><div className="innovation-work-heading"><span className={`innovation-work-icon innovation-tone-${index}`}>{index < 2 ? <img src={`${import.meta.env.BASE_URL}${index === 0 ? "siri-icon.png" : "apple-intelligence-icon.png"}`} alt="" /> : <Icon size={20} />}</span><div><h2>{item.title}</h2><span>{item.tag}</span></div></div><p>{item.overview}</p><div className="innovation-work-tags">{item.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div><details><summary>View details</summary><div className="innovation-work-details"><p><strong>Challenge:</strong> {item.problem}</p><p><strong>Approach:</strong> {item.solution}</p><p><strong>Contribution:</strong> {item.contribution}</p><p><strong>Impact:</strong> {item.impact}</p></div></details></div>
             {index === 0 ? <div className="innovation-work-image"><img src={`${import.meta.env.BASE_URL}innovation-voice.jpg`} alt="Illustration of a mobile voice interface" /><span>Concept illustration</span></div> : <div className="innovation-work-flow"><span className="innovation-flow-label">Workflow</span><div>{item.architecture.map((step, stepIndex) => <span key={step}>{stepIndex > 0 && <ArrowRight size={13} aria-hidden="true" />}<span>{step}</span></span>)}</div></div>}
           </article>; })}
         </div>
-      </div>
     </>
   );
 }
@@ -504,7 +536,7 @@ function AILabPage({ selected, setSelected }: { selected: number; setSelected: (
             const CardIcon = icons[index];
             return <article className={`ai-window ai-window-${offset < 0 ? `left-${-offset}` : offset > 0 ? `right-${offset}` : "active"}`} key={item.title} aria-hidden={Math.abs(offset) > 2 || undefined}>
               <div className="ai-window-bar"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><span>{item.title}</span></div>
-              {isActive ? <div className="ai-window-content" aria-live="polite"><span className={`ai-carousel-icon ai-color-${index}`}><CardIcon size={32} /></span><span className="ai-carousel-tag">{item.tag}</span><h2>{item.title}</h2><p className="ai-carousel-summary">{item.summary}</p><p className="ai-carousel-description">{item.details}</p>{item.flow && <div className="ai-carousel-flow" aria-label={`${item.title} workflow`}>{item.flow.map((step, stepIndex) => <span key={step}>{stepIndex > 0 && <ArrowRight size={13} aria-hidden="true" />}<span>{step}</span></span>)}</div>}<div className="ai-carousel-impact"><span>{index === 3 ? "Status" : index > 3 ? "Focus" : "Reported impact"}</span><strong>{item.impact}</strong></div><div className="ai-carousel-tech" aria-label="Technologies">{item.technologies.join(" · ")}</div></div> : <button className="ai-window-preview" type="button" tabIndex={Math.abs(offset) > 2 ? -1 : 0} onClick={() => selectProject(index)} aria-label={`View ${item.title}`}><span className={`ai-carousel-icon ai-color-${index}`}><CardIcon /></span><strong>{item.title}</strong><span>{item.summary}</span></button>}
+              {isActive ? <div className="ai-window-content" aria-live="polite"><span className={`ai-carousel-icon ai-color-${index}`}><CardIcon size={32} /></span><span className="ai-carousel-tag">{item.tag}</span><h2>{item.title}</h2><p className="ai-carousel-summary">{item.summary}</p><p className="ai-carousel-description">{item.details}</p>{item.flow && <div className="ai-carousel-flow" aria-label={`${item.title} workflow`}>{item.flow.map((step, stepIndex) => <span key={step}>{stepIndex > 0 && <ArrowRight size={13} aria-hidden="true" />}<span>{step}</span></span>)}</div>}<div className="ai-carousel-impact"><span>{index >= 3 ? "Focus" : "Reported impact"}</span><strong>{item.impact}</strong></div><div className="ai-carousel-tech" aria-label="Technologies">{item.technologies.join(" · ")}</div></div> : <button className="ai-window-preview" type="button" tabIndex={Math.abs(offset) > 2 ? -1 : 0} onClick={() => selectProject(index)} aria-label={`View ${item.title}`}><span className={`ai-carousel-icon ai-color-${index}`}><CardIcon /></span><strong>{item.title}</strong><span>{item.summary}</span></button>}
             </article>;
           })}
         </div>

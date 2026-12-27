@@ -333,7 +333,7 @@ export const aiProjects = [
     impact: "60% lower engineering effort (reported in resume)",
     flow: ["Jira", "Analysis & design", "Implementation", "Tests", "Pull request", "TestFlight / QA"],
     details:
-      "The supplied resume describes orchestration of Jira analysis, technical design, implementation, testing, pull request creation and TestFlight delivery, with human review in the engineering workflow.",
+      "Includes human review throughout the engineering workflow.",
     technologies: ["LLM agents", "MCP", "Jenkins", "Bitbucket", "TestFlight"],
   },
   {
@@ -344,7 +344,7 @@ export const aiProjects = [
       "AI-assisted pull request review against internal engineering standards, with issue flags and actionable reviewer feedback.",
     impact: "30% code-quality improvement (reported in resume)",
     details:
-      "Built to help reviewers identify potential issues and apply internal standards consistently.",
+      "Helps teams apply engineering standards consistently.",
     technologies: ["AI-assisted review", "Pull requests", "Engineering standards"],
   },
   {
@@ -356,7 +356,7 @@ export const aiProjects = [
     impact: "60% of investigated cases resolved without developer intervention",
     flow: ["Crashlytics", "Exact-build source", "Pulse journeys", "Hawkeye logs", "Root-cause brief"],
     details:
-      "The resume describes an AI crash-investigation platform that assembles these evidence sources into briefs for AI agents.",
+      "Assembles evidence into briefs for AI agents.",
     technologies: ["Crashlytics", "Pulse", "Hawkeye", "AI agents"],
   },
   {
@@ -364,11 +364,12 @@ export const aiProjects = [
     icon: "◷",
     tag: "Release engineering",
     summary:
-      "Nightly Release Tracker is named in the requested portfolio scope; feature-level implementation evidence was not available.",
-    impact: "Implementation details need verification",
+      "A release dashboard connecting mobile builds and rollout status with Jira work, merged pull requests and release health.",
+    impact: "Release visibility and traceability",
+    flow: ["Build", "Jira", "Merged PRs", "Release health"],
     details:
-      "Build status, release history, dashboards and monitoring are intentionally not represented as implemented until source code or documentation is available.",
-    technologies: ["Details not verified"],
+      "Explore release history by version or vertical, with Crashlytics issues and links to CrashLens.",
+    technologies: ["Jira", "Bitbucket", "Crashlytics", "CrashLens"],
   },
   {
     title: "LLM & Multi-Agent Engineering",
@@ -378,7 +379,7 @@ export const aiProjects = [
       "Engineering experience with LLM-agent workflows and multi-agent orchestration.",
     impact: "Applied in engineering workflows",
     details:
-      "The supplied resume lists agent workflows, multi-agent orchestration and prompt/context engineering. Specific model providers and architectures were not supplied.",
+      "Includes prompt and context engineering for agent workflows.",
     technologies: ["LLM agents", "Multi-agent orchestration", "Prompt/context engineering"],
   },
   {
@@ -386,10 +387,10 @@ export const aiProjects = [
     icon: "⌘",
     tag: "Integrations",
     summary:
-      "MCP server integrations and Retrieval-Augmented Generation are listed among the supplied AI engineering skills.",
+      "MCP server integrations and Retrieval-Augmented Generation for AI engineering.",
     impact: "MCP used in AI workflow automation",
     details:
-      "The resume verifies MCP use in the engineering automation workflow and lists RAG among core skills. No additional product-specific architecture was supplied.",
+      "MCP supports the engineering automation workflow; RAG is a core engineering skill.",
     technologies: ["MCP servers", "RAG", "Context engineering"],
   },
 ];
