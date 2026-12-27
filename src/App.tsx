@@ -357,12 +357,11 @@ function HomePage({ onSelectAi }: { onSelectAi: (index: number) => void }) {
         </div>
 
         <div className="glass-panel dashboard-panel delivery-panel">
-          <div className="window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>Release pipeline</h2><span className="pipeline-label">ILLUSTRATIVE</span></div>
-          <div className="pipeline-heading"><strong>Release Pipeline · Engineering</strong><span>Example workflow</span></div>
-          <p className="pipeline-branch">⌘ Jira → Code → TestFlight</p>
-          <div className="delivery-steps">
+          <div className="window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>Release pipeline</h2><span className="pipeline-label">EXAMPLE</span></div>
+          <div className="terminal-command"><span aria-hidden="true">$</span> release-pipeline</div>
+          <div className="delivery-steps terminal-steps" aria-label="Example release workflow">
             {[['BUILD', 'Implementation and build'], ['TESTS', 'Unit and UI testing'], ['SECURITY', 'Static analysis and code review'], ['DEPLOY', 'TestFlight delivery to QA'], ['RELEASE', 'App Store release']].map(([label, detail]) => (
-              <div className="delivery-step" key={label}><span className="snapshot-dot" /><strong>{label}</strong><span>{detail}</span></div>
+              <div className="delivery-step" key={label}><span className="terminal-prompt" aria-hidden="true">›</span><strong>{label}</strong><span>{detail}</span></div>
             ))}
           </div>
           <a className="text-link" href="#ai-lab">Explore AI workflows <span aria-hidden="true">→</span></a>
@@ -373,6 +372,15 @@ function HomePage({ onSelectAi }: { onSelectAi: (index: number) => void }) {
 }
 
 function ExperiencePage() {
+  useEffect(() => {
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("#experience .career-node"));
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add("is-revealed"); observer.unobserve(entry.target); }
+    }), { threshold: 0.12 });
+    cards.forEach((card) => { card.classList.add("reveal-on-scroll"); observer.observe(card); });
+    return () => { observer.disconnect(); cards.forEach((card) => card.classList.remove("reveal-on-scroll", "is-revealed")); };
+  }, []);
   return (
     <>
       <PageTitle
@@ -459,7 +467,9 @@ function InnovationPage() {
       <div className="innovation-showcase">
         <section className="innovation-feature" aria-live="polite">
           <div className="innovation-feature-copy"><span className="innovation-feature-icon"><FeaturedIcon size={26} /></span><p className="innovation-feature-tag">{innovation.tag}</p><h2>{innovation.title}</h2><p>{innovation.overview}</p><details><summary>Explore this work</summary><div className="innovation-feature-details"><p><strong>Challenge:</strong> {innovation.problem}</p><p><strong>Approach:</strong> {innovation.solution}</p><p><strong>Architecture:</strong> {innovation.architecture.join(" → ")}</p><p><strong>Contribution:</strong> {innovation.contribution}</p><p><strong>Impact:</strong> {innovation.impact}</p><p><strong>Technologies:</strong> {innovation.technologies.join(", ")}</p></div></details></div>
-          <div className="innovation-feature-art" aria-hidden="true"><FeaturedIcon size={66} /><span>{innovation.technologies.slice(0, 3).join(" · ")}</span></div>
+          <div className={`innovation-feature-art innovation-art-${selected}`} key={selected}>
+            {selected < 2 ? <><img src={`${import.meta.env.BASE_URL}innovation-voice.jpg`} alt="Illustration of a mobile voice interface" /><span className="innovation-art-caption">Concept illustration</span></> : <><FeaturedIcon size={54} aria-hidden="true" /><div className="innovation-art-steps">{innovation.architecture.map((step) => <span key={step}>{step}</span>)}</div><span className="innovation-art-caption">Concept diagram</span></>}
+          </div>
         </section>
         <div className="innovation-tiles" aria-label="Select an innovation">
           {innovations.map((item, index) => { const Icon = innovationIcons[index]; return index === selected ? null : (
