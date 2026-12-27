@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { Home, Code2, Layers3, Sparkles, Cpu, UserRound, Mail, Zap, Rocket, ChartNoAxesColumnIncreasing, ScanLine, Smartphone, ReceiptText, Plane, Bot, ShieldCheck, Bug, CalendarClock, ArrowRight, Plus, Award, GraduationCap, Download, Sun, Moon, ChevronLeft, ChevronRight } from "lucide-react";
+import { Home, Code2, Layers3, Sparkles, Cpu, UserRound, Mail, Zap, Rocket, ChartNoAxesColumnIncreasing, ScanLine, Smartphone, ReceiptText, Plane, Bot, ShieldCheck, Bug, CalendarClock, ArrowRight, Plus, Award, GraduationCap, Download, Sun, Moon } from "lucide-react";
 import {
   aiProjects,
   awards,
@@ -509,7 +509,7 @@ function AILabPage({ selected, setSelected }: { selected: number; setSelected: (
             </article>;
           })}
         </div>
-        <div className="ai-carousel-controls"><button type="button" className="ai-carousel-arrow" onClick={() => move(-1)} aria-label="Previous project" title="Previous project"><ChevronLeft size={20} /></button><div className="ai-carousel-dots" aria-label="Select a project">{aiProjects.map((item, index) => <button type="button" key={item.title} className={index === selected ? "is-active" : ""} aria-label={`Show ${item.title}`} aria-current={index === selected ? "true" : undefined} onClick={() => selectProject(index)} />)}</div><button type="button" className="ai-carousel-arrow" onClick={() => move(1)} aria-label="Next project" title="Next project"><ChevronRight size={20} /></button></div>
+        <div className="ai-carousel-controls"><div className="ai-carousel-dots" role="group" aria-label="Select a project">{aiProjects.map((item, index) => <button type="button" key={item.title} className={index === selected ? "is-active" : ""} aria-label={`Show ${item.title}`} aria-current={index === selected ? "true" : undefined} onClick={() => selectProject(index)} />)}</div></div>
       </section>
     </>
   );
