@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { Home, Code2, Layers3, Sparkles, Cpu, UserRound, Mail, Zap, Rocket, ChartNoAxesColumnIncreasing, ScanLine, Smartphone, ReceiptText, Plane, Bot, ShieldCheck, Bug, CalendarClock, ArrowRight, Plus, X } from "lucide-react";
+import { Home, Code2, Layers3, Sparkles, Cpu, UserRound, Mail, Zap, Rocket, ChartNoAxesColumnIncreasing, ScanLine, Smartphone, ReceiptText, Plane, Bot, ShieldCheck, Bug, CalendarClock, ArrowRight, Plus, X, Award, GraduationCap, Download, Sun, Moon } from "lucide-react";
 import {
   aiProjects,
   awards,
@@ -15,7 +15,7 @@ import {
 } from "./data";
 
 type Theme = "dark" | "light";
-const navigationIcons = { home: Home, experience: Code2, projects: Layers3, innovation: Sparkles, "ai-lab": Cpu, resume: UserRound, contact: Mail };
+const navigationIcons = { home: Home, experience: Code2, projects: Layers3, innovation: Sparkles, "ai-lab": Cpu, recognition: Award, training: GraduationCap, resume: UserRound, contact: Mail };
 const capabilityIcons = [Code2, Layers3, Cpu, Zap, Rocket, ChartNoAxesColumnIncreasing];
 const aiShortcutIcons = [Bot, ShieldCheck, Bug, CalendarClock];
 const aiShortcutDescriptions = ["Jira → Code → Test → TestFlight", "AI code review & quality", "Crash investigation & analysis", "Builds, health & releases"];
@@ -71,6 +71,8 @@ const pageMeta: Record<PageId, { title: string; description: string }> = {
     description:
       "AI-assisted engineering workflows, crash investigation and LLM-agent experience.",
   },
+  recognition: { title: "Recognition", description: "Professional recognition and awards." },
+  training: { title: "Training", description: "Education and professional certification." },
   resume: {
     title: "Resume",
     description:
@@ -87,15 +89,7 @@ function getPageFromHash(): PageId {
   return navigation.some((item) => item.id === hash) ? hash : "home";
 }
 
-function Navigation({
-  page,
-  theme,
-  onThemeToggle,
-}: {
-  page: PageId;
-  theme: Theme;
-  onThemeToggle: () => void;
-}) {
+function Navigation({ page }: { page: PageId }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => setMenuOpen(false), [page]);
@@ -119,29 +113,9 @@ function Navigation({
             </a>
           ); })}
         </nav>
-        <button
-          className="theme-toggle sidebar-theme-toggle"
-          type="button"
-          onClick={onThemeToggle}
-          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-          title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-        >
-          <span aria-hidden="true">{theme === "dark" ? "☼" : "◐"}</span>
-          <span className="theme-label">{theme === "dark" ? "Light" : "Dark"}</span>
-        </button>
       </aside>
 
       <div className="mobile-controls">
-        <button
-          className="theme-toggle"
-          type="button"
-          onClick={onThemeToggle}
-          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-          title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-        >
-          <span aria-hidden="true">{theme === "dark" ? "☼" : "◐"}</span>
-          <span className="theme-label">{theme === "dark" ? "Light" : "Dark"}</span>
-        </button>
           <button
             className="mobile-menu-toggle"
             type="button"
@@ -433,10 +407,6 @@ function ExperiencePage() {
         </div>
       </section>
       </div>
-      <section className="award-strip glass-panel">
-        <SectionHeading title="Recognition" />
-        <div className="award-list">{awards.map((award) => <span className="award-chip" key={award}>✦ {award}</span>)}</div>
-      </section>
     </>
   );
 }
@@ -610,6 +580,14 @@ function AILabPage({ selected, setSelected }: { selected: number; setSelected: (
   );
 }
 
+function RecognitionPage() {
+  return <><PageTitle eyebrow="Career highlights" title="Recognition" subtitle="Recognition received at Paytm." /><div className="credential-grid">{awards.map((award) => <article className="credential-item" key={award}><Award aria-hidden="true" /><div><h2>{award}</h2><p>Paytm</p></div></article>)}</div></>;
+}
+
+function TrainingPage() {
+  return <><PageTitle eyebrow="Learning and development" title="Training" subtitle="Education and professional certification." /><div className="credential-grid"><article className="credential-item"><GraduationCap aria-hidden="true" /><div><span>Certification</span><h2>Developing Generative AI Applications on AWS</h2><p>Amazon Web Services · December 2025</p></div></article><article className="credential-item"><GraduationCap aria-hidden="true" /><div><span>Education</span><h2>Bachelor of Technology in Information Technology</h2><p>Rajasthan Technical University, Kota · 2013</p></div></article></div></>;
+}
+
 function ResumePage() {
   return (
     <>
@@ -772,16 +750,18 @@ function App() {
     projects: <ProjectsPage />,
     innovation: <InnovationPage />,
     "ai-lab": <AILabPage selected={selectedAi} setSelected={setSelectedAi} />,
+    recognition: <RecognitionPage />,
+    training: <TrainingPage />,
     resume: <ResumePage />,
     contact: <ContactPage />,
   };
 
   return (
     <div className={`app-shell theme-${theme}`}>
-      <Navigation page={page} theme={theme} onThemeToggle={() => setTheme((value) => value === "dark" ? "light" : "dark")} />
+      <Navigation page={page} />
       <header className="desktop-menubar">
         <a className="menubar-brand" href="#home">CHANDAN.OS</a>
-        <div className="menubar-info"><span className="menubar-location">Noida, India</span><a className="menubar-linkedin" href="https://www.linkedin.com/in/chandankumarios/" target="_blank" rel="noopener noreferrer" aria-label="Chandan Kumar on LinkedIn" title="LinkedIn"><span aria-hidden="true">in</span></a></div>
+        <div className="menubar-info"><span className="menubar-location">Noida, India</span><a className="menubar-linkedin" href="https://www.linkedin.com/in/chandankumarios/" target="_blank" rel="noopener noreferrer" aria-label="Chandan Kumar on LinkedIn" title="LinkedIn"><span aria-hidden="true">in</span></a><a className="menubar-action" href={`${import.meta.env.BASE_URL}resume.pdf`} download="Chandan_Kumar_ATS_Resume.pdf" aria-label="Download resume" title="Download resume"><Download size={18} /></a><button className="menubar-action" type="button" onClick={() => setTheme((value) => value === "dark" ? "light" : "dark")} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>{theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}</button></div>
       </header>
       <main className="main-content" id="main-content" tabIndex={-1}>
         {navigation.map((item) => <section className="page-content portfolio-section" id={item.id} key={item.id} aria-label={item.label}>{content[item.id]}</section>)}
