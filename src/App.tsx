@@ -520,6 +520,14 @@ function AILabPage({ selected, setSelected }: { selected: number; setSelected: (
   const [detailOpen, setDetailOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const icons = [Layers3, Code2, Bug, CalendarClock, Bot, Cpu];
+  const summaries = [
+    "Connecting Jira analysis, implementation, testing and TestFlight delivery.",
+    "Reviewing pull requests against engineering standards and surfacing feedback.",
+    "Bringing crash reports, source code and logs together for investigation.",
+    "A release engineering concept; implementation details are not yet verified.",
+    "Applying LLM agents and orchestration to engineering workflows.",
+    "Exploring MCP integrations and retrieval-augmented generation.",
+  ];
 
   useEffect(() => {
     if (detailOpen && dialogRef.current && !dialogRef.current.open) dialogRef.current.showModal();
@@ -549,8 +557,8 @@ function AILabPage({ selected, setSelected }: { selected: number; setSelected: (
                 setDetailOpen(true);
               }}
             >
-              <span className="ai-map-heading"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><strong>{item.title}</strong></span>
-              <span className="ai-map-body"><span className="ai-project-icon" aria-hidden="true"><Icon /></span><span className="ai-project-summary">{item.summary}</span></span>
+              <span className="ai-map-heading"><span className="ai-project-icon" aria-hidden="true"><Icon /></span><strong>{item.title}</strong><ArrowRight className="ai-map-arrow" size={17} aria-hidden="true" /></span>
+              <span className="ai-project-summary">{summaries[index]}</span>
             </button>
           ); })}
         </div>
@@ -570,9 +578,9 @@ function AILabPage({ selected, setSelected }: { selected: number; setSelected: (
               ))}
             </div></div>
           )}
-          <div className="ai-detail-impact"><span>Reported impact</span><strong>{project.impact}</strong></div>
+          <div className="ai-detail-impact"><span>{selected === 3 ? "Status" : selected > 3 ? "Focus" : "Reported impact"}</span><strong>{project.impact}</strong></div>
           <div className="technology-list"><h3>Technologies & concepts</h3><div className="tag-row">{project.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div></div>
-          <p className="evidence-note">*Impact figures are from the supplied resume. Features without implementation evidence are explicitly marked.</p>
+          {selected === 3 && <p className="evidence-note">Implementation details have not yet been verified.</p>}
           </div>
         </dialog>}
       </div>
