@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { Home, Code2, Layers3, Sparkles, Cpu, UserRound, Mail, Zap, Rocket, ChartNoAxesColumnIncreasing, ScanLine, Smartphone, ReceiptText, Plane, Bot, ShieldCheck, Bug, CalendarClock, ArrowRight, Plus, Award, GraduationCap, Download, Sun, Moon } from "lucide-react";
+import { Home, Code2, Layers3, Sparkles, Cpu, Wrench, Mail, Zap, Rocket, ChartNoAxesColumnIncreasing, ScanLine, Smartphone, ReceiptText, Plane, Bot, ShieldCheck, Bug, CalendarClock, ArrowRight, Plus, Award, GraduationCap, Download, Sun, Moon } from "lucide-react";
 import {
   aiProjects,
   awards,
@@ -15,7 +15,7 @@ import {
 } from "./data";
 
 type Theme = "dark" | "light";
-const navigationIcons = { home: Home, experience: Code2, projects: Layers3, innovation: Sparkles, "ai-lab": Cpu, training: GraduationCap, resume: UserRound, contact: Mail };
+const navigationIcons = { home: Home, experience: Code2, projects: Layers3, innovation: Sparkles, "ai-lab": Cpu, training: GraduationCap, resume: Wrench, contact: Mail };
 const capabilityIcons = [Code2, Layers3, Cpu, Zap, Rocket, ChartNoAxesColumnIncreasing];
 const aiShortcutIcons = [Bot, ShieldCheck, Bug, CalendarClock];
 const aiShortcutDescriptions = ["Jira → Code → Test → TestFlight", "AI code review & quality", "Crash investigation & analysis", "Builds, health & releases"];
@@ -73,9 +73,9 @@ const pageMeta: Record<PageId, { title: string; description: string }> = {
   },
   training: { title: "Learning & Recognition", description: "Education, professional certification and awards." },
   resume: {
-    title: "Resume",
+    title: "Skills",
     description:
-      "Professional profile, career timeline, skills, education, certification and awards.",
+      "Technical skills across iOS engineering, architecture, delivery and AI workflows.",
   },
   contact: {
     title: "Contact",
@@ -532,7 +532,7 @@ function TrainingPage() {
 function ResumePage() {
   return (
     <>
-      <div className="profile-heading"><div><h1>Chandan Kumar</h1><p>Senior Tech Lead at Paytm · iOS and AI Engineering</p></div><ResumeLink className="button button-primary" /></div>
+      <div className="profile-heading"><div><h1>Skills</h1><p>iOS engineering, architecture, delivery and AI workflows.</p></div><ResumeLink className="button button-primary" /></div>
       <section className="resume-overview"><div className="profile-about"><img src={`${import.meta.env.BASE_URL}portrait.png`} alt="Illustration of Chandan Kumar" /><div><h2>About</h2><p>{professionalSummary}</p></div></div></section>
       <section className="resume-skills"><h2>Key skills</h2><div className="resume-skill-grid">{skills.map((group) => <article className="resume-skill-group" key={group.category}><h3>{group.category}</h3><div className="tag-row">{group.items.map((skill) => <span key={skill}>{skill}</span>)}</div></article>)}</div></section>
     </>

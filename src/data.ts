@@ -15,7 +15,7 @@ export const navigation: { id: PageId; label: string; icon: string }[] = [
   { id: "innovation", label: "Innovation", icon: "✦" },
   { id: "ai-lab", label: "AI Lab", icon: "AI" },
   { id: "training", label: "Learning & Recognition", icon: "▤" },
-  { id: "resume", label: "Resume", icon: "▤" },
+  { id: "resume", label: "Skills", icon: "▤" },
   { id: "contact", label: "Contact", icon: "✉" },
 ];
 
