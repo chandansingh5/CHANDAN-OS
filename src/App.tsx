@@ -39,6 +39,17 @@ const appStoreLinks: Record<string, string> = {
   "EBSCO LearningExpress": "https://apps.apple.com/us/app/ebsco-learningexpress/id1563781660",
   HubbleClub: "https://apps.apple.com/gb/app/hubbleclub-by-hubble-connected/id1552190877",
 };
+const appStoreRatings: Record<string, { score: string; count: string; region: string }> = {
+  Paytm: { score: "4.7", count: "2.8M", region: "India" },
+  "The Economic Times": { score: "4.5", count: "26.7K", region: "India" },
+  "Hubble for Smart Nursery": { score: "1.2", count: "53", region: "UK" },
+  "EBSCO LearningExpress": { score: "2.5", count: "10", region: "US" },
+  HubbleClub: { score: "3.6", count: "410", region: "UK" },
+};
+const productNumbers: Record<string, string[]> = {
+  Paytm: ["500M+ platform users", "20% faster load", "25% better scrolling", "80% unit-test coverage"],
+  "EBSCO LearningExpress": ["30% engagement growth", "20% higher App Store ratings"],
+};
 const productShortcutInfo: Record<string, { name: string; category: string }> = {
   Paytm: { name: "Paytm", category: "Payments & fintech" },
   "The Economic Times": { name: "The Economic Times", category: "Business news" },
@@ -185,9 +196,11 @@ function ResumeLink({ className = "button button-secondary" }: { className?: str
       className={className}
       href={`${import.meta.env.BASE_URL}resume.pdf`}
       download="Chandan_Kumar_ATS_Resume.pdf"
+      aria-label="Download Chandan Kumar's resume as a PDF"
+      title="Download resume (PDF)"
     >
-      <span aria-hidden="true">↓</span>
-      Download resume
+      <Download size={16} aria-hidden="true" />
+      Download resume (PDF)
     </a>
   );
 }
@@ -364,9 +377,8 @@ function HomePage({ onSelectAi }: { onSelectAi: (index: number) => void }) {
         </div>
 
         <div className="glass-panel dashboard-panel delivery-panel">
-          <div className="window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>Release pipeline</h2><span className="pipeline-label">EXAMPLE</span></div>
-          <div className="terminal-command"><span aria-hidden="true">$</span> release-pipeline</div>
-          <div className="delivery-steps terminal-steps" aria-label="Example release workflow">
+          <div className="window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>Release pipeline</h2></div>
+          <div className="delivery-steps terminal-steps" aria-label="Release workflow overview">
             {[['BUILD', 'Implementation and build'], ['TESTS', 'Unit and UI testing'], ['SECURITY', 'Static analysis and code review'], ['DEPLOY', 'TestFlight delivery to QA'], ['RELEASE', 'App Store release']].map(([label, detail]) => (
               <div className="delivery-step" key={label}><span className="terminal-prompt" aria-hidden="true">›</span><strong>{label}</strong><span>{detail}</span></div>
             ))}
@@ -430,10 +442,12 @@ function ProjectsPage() {
       <div className="project-showcase project-grid-even">
         {products.map((product) => {
           const storeUrl = appStoreLinks[product.name];
-          const content = <><div className="app-card-heading"><ProductMark name={product.name} mark={product.mark} large /><div><strong>{productShortcutInfo[product.name]?.name ?? product.name}</strong><span>{product.category}</span></div></div><p className="app-card-description">{product.description}</p><div className="app-card-contribution"><strong>My contribution</strong><p>{product.contribution}</p></div><div className="app-card-tags">{product.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><div className="app-card-store">{storeUrl ? <img src={`${import.meta.env.BASE_URL}app-store-badge.svg`} alt="Download on the App Store" /> : <span>App Store link not verified</span>}</div></>;
+          const rating = appStoreRatings[product.name];
+          const content = <><div className="app-card-heading"><ProductMark name={product.name} mark={product.mark} large /><div><strong>{productShortcutInfo[product.name]?.name ?? product.name}</strong><span>{product.category}</span></div></div><p className="app-card-description">{product.description}</p>{rating && <div className="app-card-rating" aria-label={`App Store rating ${rating.score} out of 5, ${rating.count} ratings, ${rating.region}`}><span aria-hidden="true">★</span><strong>{rating.score}/5</strong><span>{rating.count} ratings · {rating.region}</span></div>}{productNumbers[product.name] && <div className="app-card-numbers">{productNumbers[product.name].map((number) => <span key={number}>{number}</span>)}</div>}<div className="app-card-tags">{product.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><div className="app-card-store">{storeUrl ? <img src={`${import.meta.env.BASE_URL}app-store-badge.svg`} alt="Download on the App Store" /> : <span>App Store link not verified</span>}</div></>;
           return storeUrl ? <a className="app-project-card" href={storeUrl} target="_blank" rel="noopener noreferrer" key={product.name} aria-label={`${product.name} on the App Store (opens in a new tab)`}>{content}</a> : <article className="app-project-card app-card-unlinked" key={product.name}>{content}</article>;
         })}
       </div>
+      <p className="app-ratings-note">App Store ratings are snapshots from 27 Dec 2026 and vary by region.</p>
     </>
   );
 }
