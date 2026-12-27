@@ -72,7 +72,7 @@ const pageMeta: Record<PageId, { title: string; description: string }> = {
       "AI-assisted engineering workflows, crash investigation and LLM-agent experience.",
   },
   recognition: { title: "Recognition", description: "Professional recognition and awards." },
-  training: { title: "Training", description: "Education and professional certification." },
+  training: { title: "Education & Training", description: "Education and professional certification." },
   resume: {
     title: "Resume",
     description:
@@ -556,18 +556,15 @@ function RecognitionPage() {
 }
 
 function TrainingPage() {
-  return <><PageTitle eyebrow="Learning and development" title="Training" subtitle="Education and professional certification." /><div className="credential-grid"><article className="credential-item"><GraduationCap aria-hidden="true" /><div><span>Certification</span><h2>Developing Generative AI Applications on AWS</h2><p>Amazon Web Services · December 2025</p></div></article><article className="credential-item"><GraduationCap aria-hidden="true" /><div><span>Education</span><h2>Bachelor of Technology in Information Technology</h2><p>Rajasthan Technical University, Kota · 2013</p></div></article></div></>;
+  return <><PageTitle eyebrow="Learning and development" title="Education & Training" subtitle="Education and professional certification." /><div className="credential-grid"><article className="credential-item"><GraduationCap aria-hidden="true" /><div><span>Certification</span><h2>Developing Generative AI Applications on AWS</h2><p>Amazon Web Services · December 2025</p></div></article><article className="credential-item"><GraduationCap aria-hidden="true" /><div><span>Education</span><h2>Bachelor of Technology in Information Technology</h2><p>Rajasthan Technical University, Kota · 2013</p></div></article></div></>;
 }
 
 function ResumePage() {
   return (
     <>
-      <div className="profile-heading"><div><h1>Chandan Kumar</h1><p>Senior Tech Lead at Paytm · iOS and AI Engineering</p></div><div className="profile-metrics"><div><strong>12+</strong><span>Years experience</span></div><div><strong>500M+</strong><span>Paytm platform scale</span></div><div><strong>20%</strong><span>Faster load time</span></div><div><strong>25%</strong><span>Better scrolling</span></div></div></div>
-      <div className="profile-layout"><div className="profile-left">
-        <section className="profile-panel"><div className="profile-window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>About</h2></div><div className="profile-about"><img src={`${import.meta.env.BASE_URL}portrait.png`} alt="Illustration of Chandan Kumar" /><p>{professionalSummary}</p></div></section>
-        <section className="profile-panel"><div className="profile-window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>Key skills</h2></div><div className="tag-row">{skills.flatMap((group) => group.items).map((skill) => <span key={skill}>{skill}</span>)}</div></section>
-        <section className="profile-panel"><div className="profile-window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>Education</h2></div><p>Bachelor of Technology in Information Technology<br />Rajasthan Technical University, Kota · 2013</p><a className="text-link" href="#training">Training and certification <ArrowRight size={14} /></a></section>
-      </div><section className="profile-panel profile-experience"><div className="profile-window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>Experience</h2></div><div className="profile-roles">{experience.map((role) => <article className="profile-role" key={role.company}><span className={`company-brand${companyArtwork[role.company] ? " company-brand-logo" : ""}${role.company === "Magic Software Pvt. Ltd" || role.company === "Mobile Programming LLC" ? " company-brand-dark" : ""}`}>{companyArtwork[role.company] ? <img src={`${import.meta.env.BASE_URL}${companyArtwork[role.company]}`} alt="" /> : role.mark}</span><div><h3>{role.company} · {role.title}</h3><span>{role.period}</span><p>{role.summary}</p></div></article>)}</div><ResumeLink className="button button-primary" /></section></div>
+      <div className="profile-heading"><div><h1>Chandan Kumar</h1><p>Senior Tech Lead at Paytm · iOS and AI Engineering</p></div><ResumeLink className="button button-primary" /></div>
+      <section className="resume-overview"><div className="profile-about"><img src={`${import.meta.env.BASE_URL}portrait.png`} alt="Illustration of Chandan Kumar" /><div><h2>About</h2><p>{professionalSummary}</p></div></div></section>
+      <section className="resume-skills"><h2>Key skills</h2><div className="resume-skill-grid">{skills.map((group) => <article className="resume-skill-group" key={group.category}><h3>{group.category}</h3><div className="tag-row">{group.items.map((skill) => <span key={skill}>{skill}</span>)}</div></article>)}</div></section>
     </>
   );
 }
