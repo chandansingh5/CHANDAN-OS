@@ -3969,10 +3969,10 @@ html { scroll-snap-type: none; }
   .home-about-window .intro-copy { margin-top: 8px; }
   .home-about-window .home-role-badge { margin-bottom: 7px; }
   .home-about-window .button-row { margin-top: 9px; }
-  .capability-section { margin-top: 10px; }
-  .capability-track { padding-top: 3px; padding-bottom: 6px; }
+  .capability-section { margin-top: 16px; }
+  .capability-track { padding-top: 5px; padding-bottom: 12px; }
   .capability-card, .theme-light .capability-card { min-height: 78px; gap: 5px; padding: 7px; }
-  .home-dashboard { margin-top: 12px; }
+  .home-dashboard { margin-top: 18px; }
   .home-dashboard .dashboard-panel { padding: 12px; }
   .ai-home-content .mini-project-list { gap: 5px; }
   .ai-home-content .mini-project { min-height: 40px; }
@@ -3980,6 +3980,10 @@ html { scroll-snap-type: none; }
   .project-folder .product-mark { width: 36px; height: 36px; }
   .delivery-panel .terminal-steps { gap: 3px; }
 }
+.project-showcase { grid-auto-rows: 285px; }
+.showcase-product .showcase-description { display: -webkit-box; width: 100%; max-width: 220px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; color: #3e6079; font-size: 10px; line-height: 1.35; }
+.showcase-product .showcase-phone { width: 72px; min-height: 100px; padding-top: 20px; }
+@media (max-width: 620px) { .project-showcase, .project-showcase.has-featured { grid-auto-rows: 275px; } }
 .theme-light .home-paytm-window, .home-paytm-window { background: #1c202b; border-color: #454b59; }
 .home-paytm-window .home-window-bar { border-bottom-color: rgba(217,224,240,.13); }
 .home-paytm-window .home-window-bar .paytm-window-label { padding: 4px 9px; border-radius: 12px; background: #394b81; color: #dce5ff; }

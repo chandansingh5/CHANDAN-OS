@@ -159,7 +159,7 @@ export const products = [
     name: "The Economic Times",
     category: "News & Media",
     mark: "ET",
-    description: "The Economic Times iOS app.",
+    description: "Business and financial news on iOS.",
     contribution:
       "Contributed to feature planning and implementation with the product team.",
     tags: ["iOS"],
@@ -168,29 +168,29 @@ export const products = [
     name: "Jio Learning",
     category: "Learning & Education",
     mark: "Jio",
-    description: "Jio Learning is listed among products shipped in the resume.",
+    description: "An iOS learning and education app.",
     contribution:
       "Specific individual contribution and product details were not included in the supplied resume.",
-    tags: ["iOS product"],
+    tags: ["iOS", "Education"],
   },
   {
     name: "Hubble for Smart Nursery",
     category: "Parenting & Kids",
     mark: "H",
     description:
-      "Hubble for Smart Nursery is listed among products shipped in the resume.",
+      "An iOS app for monitoring and controlling connected nursery devices.",
     contribution:
       "Specific individual contribution and product details were not included in the supplied resume.",
-    tags: ["iOS product"],
+    tags: ["iOS", "Smart nursery"],
   },
   {
     name: "OnStation",
     category: "Lifestyle",
     mark: "O",
-    description: "OnStation is listed among products shipped in the resume.",
+    description: "An iOS product included in the shipped-app portfolio; further details are to be confirmed.",
     contribution:
       "Specific individual contribution and product details were not included in the supplied resume.",
-    tags: ["iOS product"],
+    tags: ["iOS"],
   },
   {
     name: "EBSCO LearningExpress",
@@ -207,10 +207,10 @@ export const products = [
     category: "Parenting & Kids",
     mark: "HC",
     description:
-      "Connected-device app integrating Nest smoke alarms, Hubble cameras and a BLE smart scale.",
+      "Connected-device app with IoT integrations, BLE devices and live camera video streaming.",
     contribution:
-      "Integrated connected devices and built a reusable SDK to simplify client integration.",
-    tags: ["iOS", "BLE", "Reusable SDK"],
+      "Integrated Nest smoke alarms, Hubble cameras and a BLE smart scale, including live camera streaming, and built a reusable SDK.",
+    tags: ["IoT · BLE", "Live video", "Reusable SDK", "iOS"],
   },
   {
     name: "Gullak Finance App",

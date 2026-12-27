@@ -424,7 +424,7 @@ function ProjectsPage() {
         eyebrow="iOS products"
         subtitle="iOS products built, led and scaled."
       >
-        <div className="project-overview-counts"><div className="project-count"><strong>{products.length}</strong><span>iOS apps</span></div><div className="project-count"><strong>12+</strong><span>Years experience</span></div></div>
+        <div className="project-overview-counts"><div className="project-count"><strong>20+</strong><span>Apps worked on</span></div><div className="project-count"><strong>{products.length}</strong><span>Featured here</span></div></div>
       </PageTitle>
       <div className="project-showcase has-featured">
         {products.map((product, index) => product.name === "Paytm" ? (
@@ -441,6 +441,7 @@ function ProjectsPage() {
             <ProductMark name={product.name} mark={product.mark} large />
             <strong>{productShortcutInfo[product.name]?.name ?? product.name}</strong>
             <span className="showcase-category">{product.category}</span>
+            <span className="showcase-description">{product.description}</span>
             <span className="showcase-phone" aria-hidden="true"><span className="showcase-speaker" /><span>{product.tags[0]}</span><span>{product.tags[1] ?? product.category}</span></span>
           </button>
         ))}
