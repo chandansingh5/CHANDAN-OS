@@ -35,19 +35,22 @@ const companyArtwork: Record<string, string> = {
 const appStoreLinks: Record<string, string> = {
   Paytm: "https://apps.apple.com/in/app/paytm-secure-upi-payments/id473941634",
   "The Economic Times": "https://apps.apple.com/in/app/the-economic-times/id474766725",
+  "Jio Learning": "https://apps.apple.com/in/app/jio-partner-training/id1357105341",
   "Hubble for Smart Nursery": "https://apps.apple.com/gb/app/hubble-for-smart-nursery/id1098474381",
+  OnStation: "https://apps.apple.com/us/app/onstation-digital-stationing/id773501155",
   "EBSCO LearningExpress": "https://apps.apple.com/us/app/ebsco-learningexpress/id1563781660",
   HubbleClub: "https://apps.apple.com/gb/app/hubbleclub-by-hubble-connected/id1552190877",
 };
 const appStoreRatings: Record<string, { score: string; count: string; region: string }> = {
   Paytm: { score: "4.7", count: "2.8M", region: "India" },
   "The Economic Times": { score: "4.5", count: "26.7K", region: "India" },
+  "Jio Learning": { score: "2.5", count: "27", region: "India" },
   "Hubble for Smart Nursery": { score: "1.2", count: "53", region: "UK" },
+  OnStation: { score: "4.7", count: "984", region: "US" },
   "EBSCO LearningExpress": { score: "2.5", count: "10", region: "US" },
   HubbleClub: { score: "3.6", count: "410", region: "UK" },
 };
 const productNumbers: Record<string, string[]> = {
-  Paytm: ["500M+ platform users", "20% faster load", "25% better scrolling", "80% unit-test coverage"],
   "EBSCO LearningExpress": ["30% engagement growth", "20% higher App Store ratings"],
 };
 const productShortcutInfo: Record<string, { name: string; category: string }> = {
@@ -55,7 +58,7 @@ const productShortcutInfo: Record<string, { name: string; category: string }> = 
   "The Economic Times": { name: "The Economic Times", category: "Business news" },
   "Jio Learning": { name: "Jio Learning", category: "Learning & education" },
   "Hubble for Smart Nursery": { name: "Hubble", category: "Connected nursery" },
-  OnStation: { name: "OnStation", category: "iOS app" },
+  OnStation: { name: "OnStation", category: "Road construction" },
 };
 
 function ProductMark({ name, mark, large = false }: { name: string; mark: string; large?: boolean }) {
@@ -443,7 +446,8 @@ function ProjectsPage() {
         {products.map((product) => {
           const storeUrl = appStoreLinks[product.name];
           const rating = appStoreRatings[product.name];
-          const content = <><div className="app-card-heading"><ProductMark name={product.name} mark={product.mark} large /><div><strong>{productShortcutInfo[product.name]?.name ?? product.name}</strong><span>{product.category}</span></div></div><p className="app-card-description">{product.description}</p>{rating && <div className="app-card-rating" aria-label={`App Store rating ${rating.score} out of 5, ${rating.count} ratings, ${rating.region}`}><span aria-hidden="true">★</span><strong>{rating.score}/5</strong><span>{rating.count} ratings · {rating.region}</span></div>}{productNumbers[product.name] && <div className="app-card-numbers">{productNumbers[product.name].map((number) => <span key={number}>{number}</span>)}</div>}<div className="app-card-tags">{product.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><div className="app-card-store">{storeUrl ? <img src={`${import.meta.env.BASE_URL}app-store-badge.svg`} alt="Download on the App Store" /> : <span>App Store link not verified</span>}</div></>;
+          const displayTags = product.tags.filter((tag) => tag.toLowerCase() !== "ios");
+          const content = <><div className="app-card-heading"><ProductMark name={product.name} mark={product.mark} large /><div><strong>{productShortcutInfo[product.name]?.name ?? product.name}</strong><span>{product.category}</span></div></div><p className="app-card-description">{product.description}</p>{rating && <div className="app-card-rating" aria-label={`App Store rating ${rating.score} out of 5, ${rating.count} ratings, ${rating.region}`}><span aria-hidden="true">★</span><strong>{rating.score}/5</strong><span>{rating.count} ratings · {rating.region}</span></div>}{productNumbers[product.name] && <div className="app-card-numbers">{productNumbers[product.name].map((number) => <span key={number}>{number}</span>)}</div>}{displayTags.length > 0 && <div className="app-card-tags">{displayTags.map((tag) => <span key={tag}>{tag}</span>)}</div>}<div className="app-card-store">{storeUrl ? <img src={`${import.meta.env.BASE_URL}app-store-badge.svg`} alt="Download on the App Store" /> : <span>App Store link not verified</span>}</div></>;
           return storeUrl ? <a className="app-project-card" href={storeUrl} target="_blank" rel="noopener noreferrer" key={product.name} aria-label={`${product.name} on the App Store (opens in a new tab)`}>{content}</a> : <article className="app-project-card app-card-unlinked" key={product.name}>{content}</article>;
         })}
       </div>

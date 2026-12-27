@@ -168,7 +168,7 @@ export const products = [
     name: "Jio Learning",
     category: "Learning & Education",
     mark: "Jio",
-    description: "An iOS learning and education app.",
+    description: "A Jio partner training app for courses, learning modules and assessments.",
     contribution:
       "Specific individual contribution and product details were not included in the supplied resume.",
     tags: ["iOS", "Education"],
@@ -185,12 +185,12 @@ export const products = [
   },
   {
     name: "OnStation",
-    category: "Lifestyle",
+    category: "Construction & Field Operations",
     mark: "O",
-    description: "An iOS product included in the shipped-app portfolio; further details are to be confirmed.",
+    description: "A digital stationing app for road construction crews to locate and document work in the field.",
     contribution:
       "Specific individual contribution and product details were not included in the supplied resume.",
-    tags: ["iOS"],
+    tags: ["iOS", "Digital stationing", "Field operations"],
   },
   {
     name: "EBSCO LearningExpress",
