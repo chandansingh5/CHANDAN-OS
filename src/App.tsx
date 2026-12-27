@@ -547,6 +547,8 @@ function InnovationPage() {
 
 function AILabPage({ selected, setSelected }: { selected: number; setSelected: (index: number) => void }) {
   const project = aiProjects[selected];
+  const [detailOpen, setDetailOpen] = useState(false);
+  const icons = [Layers3, Code2, Bug, CalendarClock, Bot, Cpu];
 
   return (
     <>
@@ -554,31 +556,33 @@ function AILabPage({ selected, setSelected }: { selected: number; setSelected: (
         eyebrow="Applied AI engineering"
         title="AI Lab"
         subtitle="Agent workflows, engineering tools and reliability systems that make mobile product delivery more effective."
-      >
-        <div className="ai-summary-stats">
-          <span><strong>60%</strong> effort reduction*</span>
-          <span><strong>30%</strong> quality improvement*</span>
-        </div>
-      </PageTitle>
+      />
       <div className="ai-workspace reference-ai-workspace">
         <div className="ai-project-grid">
-          {aiProjects.map((item, index) => (
+          <svg className="ai-map-lines" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path d="M 180 100 C 380 100 390 300 500 300"/><path d="M 180 300 H 500"/><path d="M 180 500 C 380 500 390 300 500 300"/><path d="M 500 300 C 610 300 620 100 820 100"/><path d="M 500 300 H 820"/><path d="M 500 300 C 610 300 620 500 820 500"/></svg>
+          <div className="ai-map-hub" aria-hidden="true"><Cpu /><strong>AI</strong></div>
+          {aiProjects.map((item, index) => { const Icon = icons[index]; return (
             <button
-              className={`ai-project-card glass-panel ${selected === index ? "is-selected" : ""}`}
+              className={`ai-project-card glass-panel ai-map-card-${index} ${detailOpen && selected === index ? "is-selected" : ""}`}
               type="button"
-              aria-pressed={selected === index}
+              aria-expanded={detailOpen && selected === index}
+              aria-controls="ai-project-details"
               key={item.title}
-              onClick={() => setSelected(index)}
+              onClick={() => {
+                const opening = !(detailOpen && selected === index);
+                setDetailOpen(opening);
+                setSelected(index);
+                if (opening) window.setTimeout(() => document.getElementById("ai-project-details")?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
+              }}
             >
-              <span className="ai-project-top"><span className="ai-project-icon" aria-hidden="true">{item.icon}</span><span className="category-label">{item.tag}</span></span>
-              <strong>{item.title}</strong>
-              <span className="ai-project-summary">{item.summary}</span>
-              <span className="impact-label">{item.impact}</span>
+              <span className="ai-map-heading"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><strong>{item.title}</strong></span>
+              <span className="ai-map-body"><span className="ai-project-icon" aria-hidden="true"><Icon /></span><span className="ai-project-summary">{item.summary}</span></span>
             </button>
-          ))}
+          ); })}
         </div>
-        <section className="ai-detail glass-panel" aria-live="polite" key={project.title}>
+        {detailOpen && <section id="ai-project-details" className="ai-detail glass-panel" aria-live="polite" key={project.title}>
           <div className="window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><span>Selected workflow</span><span className="detail-status">DETAIL VIEW</span></div>
+          <button className="ai-detail-close" type="button" aria-label="Close details" onClick={() => setDetailOpen(false)}>×</button>
           <span className="eyebrow">{project.tag}</span>
           <h2>{project.title}</h2>
           <p className="detail-lead">{project.details}</p>
@@ -596,7 +600,7 @@ function AILabPage({ selected, setSelected }: { selected: number; setSelected: (
           <div className="ai-detail-impact"><span>Reported impact</span><strong>{project.impact}</strong></div>
           <div className="technology-list"><h3>Technologies & concepts</h3><div className="tag-row">{project.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div></div>
           <p className="evidence-note">*Impact figures are from the supplied resume. Features without implementation evidence are explicitly marked.</p>
-        </section>
+        </section>}
       </div>
     </>
   );
