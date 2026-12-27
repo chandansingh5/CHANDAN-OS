@@ -301,7 +301,7 @@ function HomePage({ onSelectAi }: { onSelectAi: (index: number) => void }) {
               </details>
             ))}
           </div>
-          <a className="home-feature-link" href="#innovation"><span><Sparkles size={17} aria-hidden="true" /><span><strong>Siri & Apple Intelligence</strong><small>App Intents, Shortcuts & Spotlight</small></span></span><ArrowRight size={17} aria-hidden="true" /></a>
+          <a className="home-feature-link" href="#innovation"><span><span className="home-siri-icon"><Sparkles size={16} aria-hidden="true" /></span><span><strong>Siri & Apple Intelligence</strong><small>App Intents, Shortcuts & Spotlight</small></span></span><ArrowRight size={17} aria-hidden="true" /></a>
         </div>
       </section>
 
@@ -634,6 +634,7 @@ function App() {
       <Navigation page={page} />
       <header className="desktop-menubar">
         <a className="menubar-brand" href="#home">CHANDAN.OS</a>
+        <nav className="top-navigation" aria-label="Main navigation">{navigation.map((item) => <a href={`#${item.id}`} key={item.id} className={page === item.id ? "is-active" : ""} aria-current={page === item.id ? "location" : undefined} aria-label={item.label}>{item.id === "training" ? "Learning" : item.label}</a>)}</nav>
         <div className="menubar-info"><span className="menubar-location">Noida, India</span><a className="menubar-linkedin" href="https://www.linkedin.com/in/chandankumarios/" target="_blank" rel="noopener noreferrer" aria-label="Chandan Kumar on LinkedIn" title="LinkedIn"><span aria-hidden="true">in</span></a><a className="menubar-action" href={`${import.meta.env.BASE_URL}resume.pdf`} download="Chandan_Kumar_ATS_Resume.pdf" aria-label="Download resume" title="Download resume"><Download size={18} /></a><button className="menubar-action" type="button" onClick={() => setTheme((value) => value === "dark" ? "light" : "dark")} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>{theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}</button></div>
       </header>
       <main className="main-content" id="main-content" tabIndex={-1}>
