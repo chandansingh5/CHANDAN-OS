@@ -559,7 +559,7 @@ function AILabPage({ selected, setSelected }: { selected: number; setSelected: (
       />
       <div className="ai-workspace reference-ai-workspace">
         <div className="ai-project-grid">
-          <svg className="ai-map-lines" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path d="M 180 100 C 380 100 390 300 500 300"/><path d="M 180 300 H 500"/><path d="M 180 500 C 380 500 390 300 500 300"/><path d="M 500 300 C 610 300 620 100 820 100"/><path d="M 500 300 H 820"/><path d="M 500 300 C 610 300 620 500 820 500"/></svg>
+          <svg className="ai-map-lines" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path d="M 300 100 C 455 100 365 300 500 300"/><path d="M 300 300 C 385 300 405 340 500 300"/><path d="M 300 500 C 455 500 365 300 500 300"/><path d="M 500 300 C 635 300 545 100 700 100"/><path d="M 500 300 C 595 260 615 300 700 300"/><path d="M 500 300 C 635 300 545 500 700 500"/></svg>
           <div className="ai-map-hub" aria-hidden="true"><Cpu /><strong>AI</strong></div>
           {aiProjects.map((item, index) => { const Icon = icons[index]; return (
             <button
