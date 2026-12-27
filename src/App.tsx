@@ -242,16 +242,16 @@ function HomePage({ onSelectAi }: { onSelectAi: (index: number) => void }) {
   return (
     <>
       <section className="home-hero">
-        <div className="glass-panel intro-panel">
-          <p className="wordmark">C H A N D A N . O S</p>
+        <div className="glass-panel intro-panel home-about-window">
+          <div className="home-window-bar"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><strong>About.app</strong><span>Noida, India</span></div>
           <div className="intro-copy">
-            <p className="eyebrow">iOS engineering · AI systems · team leadership</p>
+            <div className="home-role-badge"><span>Senior iOS Tech Lead</span><strong>12+ years</strong></div>
             <h1>
               Hi, I’m
               <br />
               <span>Chandan Kumar.</span>
             </h1>
-            <p className="role-line">Senior Tech Lead, iOS at Paytm <i /> Engineering Leader</p>
+            <p className="role-line">Mobile Architecture & AI Product Engineering</p>
             <p className="hero-description">
               12+ years building scalable iOS applications, leading engineering teams, and delivering reliable mobile products and AI-powered engineering solutions.
             </p>
@@ -265,10 +265,9 @@ function HomePage({ onSelectAi }: { onSelectAi: (index: number) => void }) {
           <img className="hero-portrait" src={`${import.meta.env.BASE_URL}portrait.png`} alt="Illustration of Chandan Kumar" />
         </div>
 
-        <div className="glass-panel featured-panel">
+        <div className="glass-panel featured-panel home-paytm-window">
+          <div className="home-window-bar"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><strong>Featured · Paytm.app</strong><span>iOS</span></div>
           <div className="featured-copy">
-            <span className="status-pill">Featured</span>
-            <p className="eyebrow">Scale, reliability & product engineering</p>
             <h2>Paytm</h2>
             <p>
               Building a high-scale, reliable and intelligent mobile experience for a platform serving 500M+ users.
@@ -292,7 +291,7 @@ function HomePage({ onSelectAi }: { onSelectAi: (index: number) => void }) {
             </div>
           </div>
           <div className="featured-metrics">
-            {[homeMetrics[1], homeMetrics[2], homeMetrics[3], homeMetrics[0]].map((metric) => (
+            {[homeMetrics[1], homeMetrics[2], homeMetrics[3], homeMetrics[4]].map((metric) => (
               <details className={`metric-chip tone-${metric.tone}`} key={metric.label}>
                 <summary>
                   <strong>{metric.value}</strong>
@@ -302,6 +301,7 @@ function HomePage({ onSelectAi }: { onSelectAi: (index: number) => void }) {
               </details>
             ))}
           </div>
+          <a className="home-feature-link" href="#innovation"><span><Sparkles size={17} aria-hidden="true" /><span><strong>Siri & Apple Intelligence</strong><small>App Intents, Shortcuts & Spotlight</small></span></span><ArrowRight size={17} aria-hidden="true" /></a>
         </div>
       </section>
 

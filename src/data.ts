@@ -44,6 +44,12 @@ export const homeMetrics = [
     detail: "Reported scroll-performance improvement from the Paytm Home & Search revamp.",
     tone: "amber",
   },
+  {
+    value: "80%",
+    label: "Unit-test coverage",
+    detail: "The resume reports an increase in unit-test coverage from 30% to 80%.",
+    tone: "blue",
+  },
 ];
 
 export const capabilityCards = [
