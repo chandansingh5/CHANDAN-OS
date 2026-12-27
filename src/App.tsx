@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Home, Code2, Layers3, Sparkles, Cpu, UserRound, Mail, Zap, Rocket, ChartNoAxesColumnIncreasing, ScanLine, Smartphone, ReceiptText, Plane, Bot, ShieldCheck, Bug, CalendarClock, ArrowRight, Plus, Award, GraduationCap, Download, Sun, Moon, ChevronLeft, ChevronRight } from "lucide-react";
 import {
   aiProjects,
@@ -483,6 +483,16 @@ function AILabPage({ selected, setSelected }: { selected: number; setSelected: (
   const icons = [Layers3, Code2, Bug, CalendarClock, Bot, Cpu];
   const Icon = icons[selected];
   const indexAt = (offset: number) => (selected + offset + aiProjects.length) % aiProjects.length;
+  const [direction, setDirection] = useState<"next" | "previous">("next");
+  const gestureStart = useRef<{ x: number; y: number } | null>(null);
+  const suppressClick = useRef(false);
+  const move = (offset: number) => { setDirection(offset > 0 ? "next" : "previous"); setSelected(indexAt(offset)); };
+  const selectProject = (index: number) => {
+    if (index === selected) return;
+    const distance = (index - selected + aiProjects.length) % aiProjects.length;
+    setDirection(distance <= aiProjects.length / 2 ? "next" : "previous");
+    setSelected(index);
+  };
 
   return (
     <>
@@ -492,9 +502,9 @@ function AILabPage({ selected, setSelected }: { selected: number; setSelected: (
         subtitle="Agent workflows, engineering tools and reliability systems that make mobile product delivery more effective."
       />
       <section className="ai-carousel" aria-label="AI Lab projects" aria-roledescription="carousel">
-        <div className="ai-carousel-stage">
-          {[-2, -1, 1, 2].map((offset) => { const index = indexAt(offset); const item = aiProjects[index]; const SideIcon = icons[index]; return <button className={`ai-carousel-preview ai-preview-${offset < 0 ? "left" : "right"}-${Math.abs(offset)}`} type="button" key={offset} onClick={() => setSelected(index)} aria-label={`View ${item.title}`}><span className={`ai-carousel-icon ai-color-${index}`}><SideIcon /></span><strong>{item.title}</strong><span>{item.summary}</span></button>; })}
-          <article className="ai-carousel-active" aria-live="polite" aria-atomic="true">
+        <div className="ai-carousel-stage" tabIndex={0} aria-label="Project cards" onKeyDown={(event) => { if (event.key === "ArrowLeft" || event.key === "ArrowRight") { event.preventDefault(); move(event.key === "ArrowRight" ? 1 : -1); } }} onPointerDown={(event) => { if (event.button === 0) { suppressClick.current = false; gestureStart.current = { x: event.clientX, y: event.clientY }; } }} onPointerUp={(event) => { const start = gestureStart.current; gestureStart.current = null; if (!start) return; const dx = event.clientX - start.x; const dy = event.clientY - start.y; if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) { suppressClick.current = true; window.setTimeout(() => { suppressClick.current = false; }, 300); move(dx < 0 ? 1 : -1); } }} onPointerCancel={() => { gestureStart.current = null; }} onClickCapture={(event) => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; } }}>
+          {[-2, -1, 1, 2].map((offset) => { const index = indexAt(offset); const item = aiProjects[index]; const SideIcon = icons[index]; return <button className={`ai-carousel-preview ai-preview-${offset < 0 ? "left" : "right"}-${Math.abs(offset)}`} type="button" key={`${selected}-${offset}`} onClick={() => move(offset)} aria-label={`View ${item.title}`}><span className={`ai-carousel-icon ai-color-${index}`}><SideIcon /></span><strong>{item.title}</strong><span>{item.summary}</span></button>; })}
+          <article key={selected} className={`ai-carousel-active ai-enter-${direction}`} aria-live="polite" aria-atomic="true">
             <span className={`ai-carousel-icon ai-color-${selected}`}><Icon size={32} /></span>
             <span className="ai-carousel-tag">{project.tag}</span>
             <h2>{project.title}</h2><p className="ai-carousel-summary">{project.summary}</p>
@@ -504,7 +514,7 @@ function AILabPage({ selected, setSelected }: { selected: number; setSelected: (
             <div className="ai-carousel-tech" aria-label="Technologies">{project.technologies.join(" · ")}</div>
           </article>
         </div>
-        <div className="ai-carousel-controls"><button type="button" className="ai-carousel-arrow" onClick={() => setSelected(indexAt(-1))} aria-label="Previous project"><ChevronLeft size={20} /></button><div className="ai-carousel-dots" aria-label="Select a project">{aiProjects.map((item, index) => <button type="button" key={item.title} className={index === selected ? "is-active" : ""} aria-label={`Show ${item.title}`} aria-current={index === selected ? "true" : undefined} onClick={() => setSelected(index)} />)}</div><button type="button" className="ai-carousel-arrow" onClick={() => setSelected(indexAt(1))} aria-label="Next project"><ChevronRight size={20} /></button></div>
+        <div className="ai-carousel-controls"><button type="button" className="ai-carousel-arrow" onClick={() => move(-1)} aria-label="Previous project" title="Previous project"><ChevronLeft size={20} /></button><div className="ai-carousel-dots" aria-label="Select a project">{aiProjects.map((item, index) => <button type="button" key={item.title} className={index === selected ? "is-active" : ""} aria-label={`Show ${item.title}`} aria-current={index === selected ? "true" : undefined} onClick={() => selectProject(index)} />)}</div><button type="button" className="ai-carousel-arrow" onClick={() => move(1)} aria-label="Next project" title="Next project"><ChevronRight size={20} /></button></div>
       </section>
     </>
   );
