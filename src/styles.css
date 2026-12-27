@@ -3806,6 +3806,32 @@ html { scroll-padding-top: 70px; scroll-snap-type: y proximity; }
 }
 @media (max-width: 560px) { .reference-ai-workspace .ai-project-grid { grid-template-columns: 1fr; } }
 
+.ai-carousel { margin-top: 20px; }
+.ai-carousel-stage { position: relative; display: flex; align-items: center; justify-content: center; min-height: 480px; overflow: hidden; padding: 12px 0; }
+.ai-carousel-active, .ai-carousel-preview { border: 1px solid rgba(255,255,255,.95); border-radius: 8px; background: #f9fcff; color: #19364e; box-shadow: 0 14px 36px rgba(35,67,103,.18); }
+.ai-carousel-active { position: relative; z-index: 3; display: flex; width: min(500px, 48%); min-height: 450px; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; }
+.ai-carousel-icon { display: grid; width: 64px; height: 64px; flex: 0 0 64px; place-items: center; border-radius: 14px; background: #416ac9; color: white; }
+.ai-color-1 { background: #c95783; }.ai-color-2, .ai-color-3 { background: #7d55bd; }.ai-color-4 { background: #237ab5; }.ai-color-5 { background: #20816c; }
+.ai-carousel-tag { color: #52718b; font-size: 11px; font-weight: 700; }
+.ai-carousel-active h2 { margin: 0; font-size: 24px; line-height: 1.2; }
+.ai-carousel-summary { margin: 0; color: #284a64; font-size: 14px; line-height: 1.5; }
+.ai-carousel-description { margin: 0; color: #557186; font-size: 12px; line-height: 1.5; }
+.ai-carousel-flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px; }
+.ai-carousel-flow > span { display: inline-flex; align-items: center; gap: 5px; color: #6083a1; }
+.ai-carousel-flow > span > span { padding: 4px 8px; border-radius: 20px; background: #e6eff7; color: #365a75; font-size: 11px; }
+.ai-carousel-impact { display: grid; gap: 3px; width: 100%; padding: 10px; border-top: 1px solid #dce8ef; color: #236f59; font-size: 12px; line-height: 1.4; }
+.ai-carousel-impact > span { color: #6c8394; font-size: 10px; text-transform: uppercase; }
+.ai-carousel-tech { color: #496a81; font-size: 11px; line-height: 1.5; }
+.ai-carousel-preview { position: absolute; top: 50%; display: flex; width: 26%; height: 400px; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 18px; text-align: center; cursor: pointer; }
+.ai-carousel-preview strong { font-size: 15px; line-height: 1.3; }.ai-carousel-preview > span:last-child { color: #536f83; font-size: 12px; line-height: 1.45; }
+.ai-preview-left-1 { left: 14%; z-index: 2; transform: translateY(-50%) rotate(-3deg); }.ai-preview-right-1 { right: 14%; z-index: 2; transform: translateY(-50%) rotate(3deg); }
+.ai-preview-left-2 { left: 0; z-index: 1; transform: translateY(-50%) rotate(-6deg); }.ai-preview-right-2 { right: 0; z-index: 1; transform: translateY(-50%) rotate(6deg); }
+.ai-carousel-preview:hover { border-color: #76aee0; }.ai-carousel-preview:focus-visible, .ai-carousel-arrow:focus-visible, .ai-carousel-dots button:focus-visible { outline: 3px solid #2688ca; outline-offset: 3px; }
+.ai-carousel-controls { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 6px 0 18px; }.ai-carousel-arrow { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface-rail); color: var(--text); cursor: pointer; }.ai-carousel-dots { display: flex; gap: 6px; align-items: center; }.ai-carousel-dots button { width: 12px; height: 12px; padding: 0; border: 0; border-radius: 10px; background: #a3b8ca; cursor: pointer; }.ai-carousel-dots button.is-active { width: 28px; background: #346bc2; }
+.theme-dark .ai-carousel-active, .theme-dark .ai-carousel-preview { border-color: #51718b; background: #203a50; color: #f2f8fc; }.theme-dark .ai-carousel-summary, .theme-dark .ai-carousel-description, .theme-dark .ai-carousel-tech, .theme-dark .ai-carousel-preview > span:last-child { color: #d0e1ed; }
+@media (max-width: 800px) { .ai-carousel-preview { display: none; }.ai-carousel-active { width: min(560px,100%); min-height: 0; }.ai-carousel-stage { min-height: 0; } }
+@media (max-width: 560px) { .ai-carousel-active { padding: 24px 18px; }.ai-carousel-active h2 { font-size: 21px; }.ai-carousel-stage { padding: 8px 0; } }
+
 .sidebar .side-link { overflow-wrap: anywhere; line-height: 1.15; }
 .resume-overview { padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .resume-overview .profile-about { max-width: 800px; }

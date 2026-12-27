@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { Home, Code2, Layers3, Sparkles, Cpu, UserRound, Mail, Zap, Rocket, ChartNoAxesColumnIncreasing, ScanLine, Smartphone, ReceiptText, Plane, Bot, ShieldCheck, Bug, CalendarClock, ArrowRight, Plus, X, Award, GraduationCap, Download, Sun, Moon } from "lucide-react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { Home, Code2, Layers3, Sparkles, Cpu, UserRound, Mail, Zap, Rocket, ChartNoAxesColumnIncreasing, ScanLine, Smartphone, ReceiptText, Plane, Bot, ShieldCheck, Bug, CalendarClock, ArrowRight, Plus, Award, GraduationCap, Download, Sun, Moon, ChevronLeft, ChevronRight } from "lucide-react";
 import {
   aiProjects,
   awards,
@@ -480,21 +480,9 @@ function InnovationPage() {
 
 function AILabPage({ selected, setSelected }: { selected: number; setSelected: (index: number) => void }) {
   const project = aiProjects[selected];
-  const [detailOpen, setDetailOpen] = useState(false);
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const icons = [Layers3, Code2, Bug, CalendarClock, Bot, Cpu];
-  const summaries = [
-    "Connecting Jira analysis, implementation, testing and TestFlight delivery.",
-    "Reviewing pull requests against engineering standards and surfacing feedback.",
-    "Bringing crash reports, source code and logs together for investigation.",
-    "A release engineering concept; implementation details are not yet verified.",
-    "Applying LLM agents and orchestration to engineering workflows.",
-    "Exploring MCP integrations and retrieval-augmented generation.",
-  ];
-
-  useEffect(() => {
-    if (detailOpen && dialogRef.current && !dialogRef.current.open) dialogRef.current.showModal();
-  }, [detailOpen]);
+  const Icon = icons[selected];
+  const indexAt = (offset: number) => (selected + offset + aiProjects.length) % aiProjects.length;
 
   return (
     <>
@@ -503,50 +491,21 @@ function AILabPage({ selected, setSelected }: { selected: number; setSelected: (
         title="AI Lab"
         subtitle="Agent workflows, engineering tools and reliability systems that make mobile product delivery more effective."
       />
-      <div className="ai-workspace reference-ai-workspace">
-        <div className="ai-project-grid">
-          <svg className="ai-map-lines" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path d="M 300 100 C 455 100 365 300 500 300"/><path d="M 300 300 C 385 300 405 340 500 300"/><path d="M 300 500 C 455 500 365 300 500 300"/><path d="M 500 300 C 635 300 545 100 700 100"/><path d="M 500 300 C 595 260 615 300 700 300"/><path d="M 500 300 C 635 300 545 500 700 500"/></svg>
-          <div className="ai-map-hub" aria-hidden="true"><Cpu /><strong>AI</strong></div>
-          {aiProjects.map((item, index) => { const Icon = icons[index]; return (
-            <button
-              className={`ai-project-card glass-panel ai-map-card-${index} ${detailOpen && selected === index ? "is-selected" : ""}`}
-              type="button"
-              aria-haspopup="dialog"
-              aria-expanded={detailOpen && selected === index}
-              aria-controls="ai-project-details"
-              key={item.title}
-              onClick={() => {
-                setSelected(index);
-                setDetailOpen(true);
-              }}
-            >
-              <span className="ai-map-heading"><span className="ai-project-icon" aria-hidden="true"><Icon /></span><strong>{item.title}</strong><ArrowRight className="ai-map-arrow" size={17} aria-hidden="true" /></span>
-              <span className="ai-project-summary">{summaries[index]}</span>
-            </button>
-          ); })}
+      <section className="ai-carousel" aria-label="AI Lab projects" aria-roledescription="carousel">
+        <div className="ai-carousel-stage">
+          {[-2, -1, 1, 2].map((offset) => { const index = indexAt(offset); const item = aiProjects[index]; const SideIcon = icons[index]; return <button className={`ai-carousel-preview ai-preview-${offset < 0 ? "left" : "right"}-${Math.abs(offset)}`} type="button" key={offset} onClick={() => setSelected(index)} aria-label={`View ${item.title}`}><span className={`ai-carousel-icon ai-color-${index}`}><SideIcon /></span><strong>{item.title}</strong><span>{item.summary}</span></button>; })}
+          <article className="ai-carousel-active" aria-live="polite" aria-atomic="true">
+            <span className={`ai-carousel-icon ai-color-${selected}`}><Icon size={32} /></span>
+            <span className="ai-carousel-tag">{project.tag}</span>
+            <h2>{project.title}</h2><p className="ai-carousel-summary">{project.summary}</p>
+            <p className="ai-carousel-description">{project.details}</p>
+            {project.flow && <div className="ai-carousel-flow" aria-label={`${project.title} workflow`}>{project.flow.map((step, index) => <span key={step}>{index > 0 && <ArrowRight size={13} aria-hidden="true" />}<span>{step}</span></span>)}</div>}
+            <div className="ai-carousel-impact"><span>{selected === 3 ? "Status" : selected > 3 ? "Focus" : "Reported impact"}</span><strong>{project.impact}</strong></div>
+            <div className="ai-carousel-tech" aria-label="Technologies">{project.technologies.join(" · ")}</div>
+          </article>
         </div>
-        {detailOpen && <dialog ref={dialogRef} id="ai-project-details" className="ai-detail ai-detail-dialog glass-panel" aria-labelledby="ai-detail-title" onClose={() => setDetailOpen(false)} onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
-          <div className="ai-dialog-bar"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><span>AI Lab</span><button className="ai-detail-close" type="button" aria-label="Close details" onClick={() => dialogRef.current?.close()}><X size={18} /></button></div>
-          <div className="ai-dialog-content">
-          <span className="eyebrow">{project.tag}</span>
-          <h2 id="ai-detail-title">{project.title}</h2>
-          <p className="detail-lead">{project.details}</p>
-          {project.flow && (
-            <div className="workflow-section"><h3>Workflow</h3><div className="workflow-flow" aria-label={`${project.title} process`}>
-              {project.flow.map((step, index) => (
-                <span className="workflow-step" key={step}>
-                  <b>{String(index + 1).padStart(2, "0")}</b>
-                  {step}
-                </span>
-              ))}
-            </div></div>
-          )}
-          <div className="ai-detail-impact"><span>{selected === 3 ? "Status" : selected > 3 ? "Focus" : "Reported impact"}</span><strong>{project.impact}</strong></div>
-          <div className="technology-list"><h3>Technologies & concepts</h3><div className="tag-row">{project.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div></div>
-          {selected === 3 && <p className="evidence-note">Implementation details have not yet been verified.</p>}
-          </div>
-        </dialog>}
-      </div>
+        <div className="ai-carousel-controls"><button type="button" className="ai-carousel-arrow" onClick={() => setSelected(indexAt(-1))} aria-label="Previous project"><ChevronLeft size={20} /></button><div className="ai-carousel-dots" aria-label="Select a project">{aiProjects.map((item, index) => <button type="button" key={item.title} className={index === selected ? "is-active" : ""} aria-label={`Show ${item.title}`} aria-current={index === selected ? "true" : undefined} onClick={() => setSelected(index)} />)}</div><button type="button" className="ai-carousel-arrow" onClick={() => setSelected(indexAt(1))} aria-label="Next project"><ChevronRight size={20} /></button></div>
+      </section>
     </>
   );
 }
