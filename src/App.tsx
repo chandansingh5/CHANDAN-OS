@@ -172,15 +172,6 @@ function PageTitle({
   );
 }
 
-function SectionHeading({ title, note }: { title: string; note?: string }) {
-  return (
-    <div className="section-heading">
-      <h2>{title}</h2>
-      {note && <span>{note}</span>}
-    </div>
-  );
-}
-
 function ResumeLink({ className = "button button-secondary" }: { className?: string }) {
   return (
     <a
@@ -455,61 +446,33 @@ function ProjectsPage() {
 function InnovationPage() {
   const [selected, setSelected] = useState(0);
   const innovation = innovations[selected];
+  const innovationIcons = [Sparkles, Cpu, ScanLine, Layers3, CalendarClock];
+  const FeaturedIcon = innovationIcons[selected];
 
   return (
     <>
       <PageTitle
         eyebrow="iOS platform work"
         title="Innovation spotlight"
-        subtitle="Selected Apple platform integrations and reusable engineering solutions, presented from the supplied resume."
-      >
-        <div className="project-count"><strong>05</strong><span>innovations</span></div>
-      </PageTitle>
-      <div className="innovation-layout reference-innovation">
-        <div className="innovation-list" role="tablist" aria-label="Select an innovation">
-          {innovations.map((item, index) => (
+        subtitle="Platform capabilities built and shipped at scale."
+      />
+      <div className="innovation-showcase">
+        <section className="innovation-feature" aria-live="polite">
+          <div className="innovation-feature-copy"><span className="innovation-feature-icon"><FeaturedIcon size={26} /></span><p className="innovation-feature-tag">{innovation.tag}</p><h2>{innovation.title}</h2><p>{innovation.overview}</p><details><summary>Explore this work</summary><div className="innovation-feature-details"><p><strong>Challenge:</strong> {innovation.problem}</p><p><strong>Approach:</strong> {innovation.solution}</p><p><strong>Architecture:</strong> {innovation.architecture.join(" → ")}</p><p><strong>Contribution:</strong> {innovation.contribution}</p><p><strong>Impact:</strong> {innovation.impact}</p><p><strong>Technologies:</strong> {innovation.technologies.join(", ")}</p></div></details></div>
+          <div className="innovation-feature-art" aria-hidden="true"><FeaturedIcon size={66} /><span>{innovation.technologies.slice(0, 3).join(" · ")}</span></div>
+        </section>
+        <div className="innovation-tiles" aria-label="Select an innovation">
+          {innovations.map((item, index) => { const Icon = innovationIcons[index]; return index === selected ? null : (
             <button
-              className={`innovation-choice glass-panel ${selected === index ? "is-selected" : ""}`}
-              id={`innovation-tab-${index}`}
+              className="innovation-tile"
               type="button"
-              role="tab"
-              aria-selected={selected === index}
-              aria-controls="innovation-detail"
               key={item.title}
               onClick={() => setSelected(index)}
             >
-              <span className="innovation-icon" aria-hidden="true">{item.icon}</span>
-              <span><strong>{item.title}</strong><small>{item.overview}</small></span>
-              <span className="choice-arrow" aria-hidden="true">→</span>
+              <span className={`innovation-tile-icon innovation-tone-${index}`}><Icon size={28} /></span><strong>{item.title}</strong><span>{item.overview}</span><small>{item.tag}</small>
             </button>
-          ))}
+          ); })}
         </div>
-        <section
-          className="innovation-detail glass-panel"
-          id="innovation-detail"
-          role="tabpanel"
-          aria-labelledby={`innovation-tab-${selected}`}
-          key={innovation.title}
-        >
-          <span className="status-pill"><i /> {innovation.tag}</span>
-          <h2>{innovation.title}</h2>
-          <p className="detail-lead">{innovation.overview}</p>
-          <div className="detail-grid">
-            <div className="detail-card"><h3>Overview</h3><p>{innovation.overview}</p></div>
-            <div className="detail-card"><h3>Problem</h3><p>{innovation.problem}</p></div>
-            <div className="detail-card"><h3>Solution</h3><p>{innovation.solution}</p></div>
-            <div className="detail-card">
-              <h3>Architecture</h3>
-              <div className="architecture-flow">{innovation.architecture.map((step, index) => <span key={step}>{index > 0 && <b aria-hidden="true">→</b>}{step}</span>)}</div>
-            </div>
-            <div className="detail-card"><h3>My contribution</h3><p>{innovation.contribution}</p></div>
-            <div className="detail-card"><h3>Impact</h3><p>{innovation.impact}</p></div>
-          </div>
-          <div className="detail-footer">
-            <div><h3>Technologies</h3><div className="tag-row">{innovation.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div></div>
-            <div className="demo-placeholder"><span aria-hidden="true">▧</span><p>{innovation.demo}</p></div>
-          </div>
-        </section>
       </div>
     </>
   );
@@ -599,65 +562,12 @@ function TrainingPage() {
 function ResumePage() {
   return (
     <>
-      <div className="resume-hero">
-        <img className="resume-avatar" src={`${import.meta.env.BASE_URL}portrait.png`} alt="Illustration of Chandan Kumar" />
-        <div>
-          <p className="eyebrow">Executive profile</p>
-          <h1>Chandan Kumar</h1>
-          <p className="resume-role">Senior Tech Lead @ Paytm <i /> iOS + AI Engineering</p>
-          <p className="resume-summary">{professionalSummary}</p>
-          <div className="button-row"><ResumeLink className="button button-primary" /><a className="button button-secondary" href="#contact">Contact</a></div>
-        </div>
-        <div className="resume-stat-grid">
-          <div><strong>12+</strong><span>years experience</span></div>
-          <div><strong>500M+</strong><span>Paytm platform scale</span></div>
-          <div><strong>10</strong><span>engineers led</span></div>
-        </div>
-      </div>
-
-      <div className="resume-layout">
-        <div className="resume-column">
-          <section className="resume-section glass-panel">
-            <SectionHeading title="Core skills" />
-            {skills.map((group) => (
-              <div className="skill-group" key={group.category}>
-                <h3>{group.category}</h3>
-                <div className="tag-row">{group.items.map((skill) => <span key={skill}>{skill}</span>)}</div>
-              </div>
-            ))}
-          </section>
-          <section className="resume-section glass-panel">
-            <SectionHeading title="Education" />
-            <h3>Bachelor of Technology in Information Technology</h3>
-            <p>Rajasthan Technical University, Kota <i /> 2013</p>
-          </section>
-          <section className="resume-section glass-panel">
-            <SectionHeading title="Certification" />
-            <h3>Developing Generative AI Applications on AWS</h3>
-            <p>Amazon Web Services (AWS) <i /> December 2025</p>
-          </section>
-        </div>
-        <div className="resume-column">
-          <section className="resume-section glass-panel">
-            <SectionHeading title="Career timeline" note="Latest resume" />
-            <div className="resume-timeline">
-              {experience.map((role) => (
-                <div className="resume-timeline-item" key={role.company}>
-                  <span className="timeline-marker" />
-                  <span className="timeline-period">{role.period}</span>
-                  <h3>{role.company}</h3>
-                  <p>{role.title} <i /> {role.location}</p>
-                  <p className="resume-job-summary">{role.summary}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-          <section className="resume-section glass-panel">
-            <SectionHeading title="Awards" />
-            <div className="award-list">{awards.map((award) => <span className="award-chip" key={award}>✦ {award}</span>)}</div>
-          </section>
-        </div>
-      </div>
+      <div className="profile-heading"><div><h1>Chandan Kumar</h1><p>Senior Tech Lead at Paytm · iOS and AI Engineering</p></div><div className="profile-metrics"><div><strong>12+</strong><span>Years experience</span></div><div><strong>500M+</strong><span>Paytm platform scale</span></div><div><strong>20%</strong><span>Faster load time</span></div><div><strong>25%</strong><span>Better scrolling</span></div></div></div>
+      <div className="profile-layout"><div className="profile-left">
+        <section className="profile-panel"><div className="profile-window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>About</h2></div><div className="profile-about"><img src={`${import.meta.env.BASE_URL}portrait.png`} alt="Illustration of Chandan Kumar" /><p>{professionalSummary}</p></div></section>
+        <section className="profile-panel"><div className="profile-window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>Key skills</h2></div><div className="tag-row">{skills.flatMap((group) => group.items).map((skill) => <span key={skill}>{skill}</span>)}</div></section>
+        <section className="profile-panel"><div className="profile-window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>Education</h2></div><p>Bachelor of Technology in Information Technology<br />Rajasthan Technical University, Kota · 2013</p><a className="text-link" href="#training">Training and certification <ArrowRight size={14} /></a></section>
+      </div><section className="profile-panel profile-experience"><div className="profile-window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>Experience</h2></div><div className="profile-roles">{experience.map((role) => <article className="profile-role" key={role.company}><span className={`company-brand${companyArtwork[role.company] ? " company-brand-logo" : ""}${role.company === "Magic Software Pvt. Ltd" || role.company === "Mobile Programming LLC" ? " company-brand-dark" : ""}`}>{companyArtwork[role.company] ? <img src={`${import.meta.env.BASE_URL}${companyArtwork[role.company]}`} alt="" /> : role.mark}</span><div><h3>{role.company} · {role.title}</h3><span>{role.period}</span><p>{role.summary}</p></div></article>)}</div><ResumeLink className="button button-primary" /></section></div>
     </>
   );
 }
@@ -671,7 +581,7 @@ function ContactPage() {
     const name = String(formData.get("name") ?? "").trim();
     const email = String(formData.get("email") ?? "").trim();
     const message = String(formData.get("message") ?? "").trim();
-    const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+    const subject = encodeURIComponent(String(formData.get("subject") ?? "").trim() || `Portfolio inquiry from ${name}`);
     const body = encodeURIComponent(`${message}\n\nFrom: ${name}\nReply to: ${email}`);
     window.location.href = `mailto:chandansingh.it13@gmail.com?subject=${subject}&body=${body}`;
     setSent(true);
@@ -680,36 +590,25 @@ function ContactPage() {
   return (
     <>
       <PageTitle
-        eyebrow="Let’s connect"
-        title="Contact"
-        subtitle="For conversations about iOS engineering, technical leadership and AI-powered engineering systems."
+        eyebrow="Contact"
+        title="Let’s connect"
+        subtitle="Discuss opportunities, collaborate on ideas or ask about my work."
       />
-      <div className="contact-layout">
-        <section className="contact-card glass-panel">
-          <span className="eyebrow">Professional details</span>
-          <h2>Start a conversation.</h2>
-          <p>Reach out directly or use the form to open a message in your email application.</p>
-          <div className="contact-methods">
-            <a href="mailto:chandansingh.it13@gmail.com"><span aria-hidden="true">✉</span><span><small>Email</small><strong>chandansingh.it13@gmail.com</strong></span></a>
-            <a href="tel:+918210028921"><span aria-hidden="true">⌕</span><span><small>Phone</small><strong>+91 8210028921</strong></span></a>
-            <div><span aria-hidden="true">⌖</span><span><small>Location</small><strong>Noida, India</strong></span></div>
-            <a href="https://www.linkedin.com/in/chandankumarios/"><span aria-hidden="true">in</span><span><small>LinkedIn</small><strong>chandankumarios</strong></span></a>
-            <div className="contact-unverified"><span aria-hidden="true">⌘</span><span><small>GitHub</small><strong>Profile URL not supplied</strong></span></div>
-          </div>
-        </section>
-        <form className="contact-form glass-panel" onSubmit={handleSubmit}>
-          <span className="eyebrow">Email fallback</span>
-          <h2>Send a message</h2>
-          <p>Your email app will open with the message details filled in. Nothing is submitted to a server.</p>
+      <div className="contact-showcase">
+        <form className="contact-form contact-window" onSubmit={handleSubmit}>
+          <div className="profile-window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>Mail.app</h2></div>
           <label htmlFor="contact-name">Name</label>
           <input autoComplete="name" id="contact-name" name="name" required maxLength={100} />
           <label htmlFor="contact-email">Email</label>
           <input autoComplete="email" id="contact-email" name="email" type="email" required maxLength={254} />
+          <label htmlFor="contact-subject">Subject</label>
+          <input id="contact-subject" name="subject" maxLength={150} />
           <label htmlFor="contact-message">Message</label>
           <textarea id="contact-message" name="message" rows={5} required maxLength={3000} />
-          <button className="button button-primary" type="submit">Open email draft <span aria-hidden="true">→</span></button>
+          <button className="button button-primary" type="submit">Open email draft <ArrowRight size={16} /></button>
           {sent && <p className="form-status" role="status">Your email app should open with this message. If it didn’t, email chandansingh.it13@gmail.com directly.</p>}
         </form>
+        <div className="contact-aside"><div className="contact-profile"><img src={`${import.meta.env.BASE_URL}portrait.png`} alt="Illustration of Chandan Kumar" /><h2>Chandan Kumar</h2><p>Senior Tech Lead · Noida, India</p></div><div className="contact-links"><a href="mailto:chandansingh.it13@gmail.com"><Mail size={20} /><span><small>Email</small><strong>chandansingh.it13@gmail.com</strong></span></a><a href="https://www.linkedin.com/in/chandankumarios/" target="_blank" rel="noopener noreferrer"><span className="contact-linkedin-icon" aria-hidden="true">in</span><span><small>LinkedIn</small><strong>chandankumarios</strong></span></a><a href="tel:+918210028921"><Smartphone size={20} /><span><small>Phone</small><strong>+91 8210028921</strong></span></a></div></div>
       </div>
     </>
   );
