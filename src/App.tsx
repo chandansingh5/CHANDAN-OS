@@ -26,6 +26,12 @@ const productArtwork: Record<string, string> = {
   "Hubble for Smart Nursery": "hubble-nursery.jpg",
   "EBSCO LearningExpress": "learningexpress.jpg",
 };
+const companyArtwork: Record<string, string> = {
+  "Paytm (One97 Communications Ltd)": "paytm-logo.svg",
+  "Times Internet": "company-times-internet.png",
+  "Magic Software Pvt. Ltd": "company-magic.png",
+  "Mobile Programming LLC": "company-mobile-programming.png",
+};
 const productShortcutInfo: Record<string, { name: string; category: string }> = {
   Paytm: { name: "Paytm", category: "Fintech · iOS" },
   "The Economic Times": { name: "The Economic Times", category: "News · iOS" },
@@ -416,8 +422,8 @@ function ExperiencePage() {
             <details className="career-node" key={role.company}>
               <summary>
                 <span className="career-node-copy"><strong>{role.title}</strong><span>{role.company}</span><small>{role.period} · {role.location}</small></span>
-                <span className={`company-brand${index === 0 ? " company-brand-logo" : ""}`}>
-                  {index === 0 ? <img src={`${import.meta.env.BASE_URL}paytm-logo.svg`} alt="Paytm" /> : role.mark}
+                <span className={`company-brand${companyArtwork[role.company] ? " company-brand-logo" : ""}${role.company === "Magic Software Pvt. Ltd" || role.company === "Mobile Programming LLC" ? " company-brand-dark" : ""}`}>
+                  {companyArtwork[role.company] ? <img src={`${import.meta.env.BASE_URL}${companyArtwork[role.company]}`} alt="" /> : role.mark}
                 </span>
                 <span className={`career-point career-point-${index % 3}`} aria-hidden="true" />
               </summary>
@@ -427,31 +433,6 @@ function ExperiencePage() {
         </div>
       </section>
       </div>
-      <section className="experience-feature glass-panel">
-        <div className="experience-feature-head">
-          <div className="company-brand brand-paytm">paytm</div>
-          <div>
-            <span className="status-pill"><i /> Current role</span>
-            <h2>Paytm <span>· Senior Tech Lead</span></h2>
-            <p>Noida <span className="separator">/</span> January 2022 – Present</p>
-          </div>
-          <div className="team-badge"><strong>10</strong><span>engineers led</span></div>
-        </div>
-        <p className="experience-summary">{experience[0].summary}</p>
-        <div className="impact-grid">
-          <div><strong>20%</strong><span>faster load time</span></div>
-          <div><strong>25%</strong><span>better scroll performance</span></div>
-          <div><strong>60%</strong><span>less engineering effort</span></div>
-          <div><strong>30% → 80%</strong><span>unit-test coverage</span></div>
-        </div>
-        <details className="details-block" open>
-          <summary>Technical ownership & selected work</summary>
-          <ul className="highlight-list">
-            {experience[0].highlights?.map((highlight) => <li key={highlight}>{highlight}</li>)}
-          </ul>
-        </details>
-      </section>
-
       <section className="award-strip glass-panel">
         <SectionHeading title="Recognition" />
         <div className="award-list">{awards.map((award) => <span className="award-chip" key={award}>✦ {award}</span>)}</div>

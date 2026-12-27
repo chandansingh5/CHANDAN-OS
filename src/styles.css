@@ -3388,7 +3388,8 @@ h3 {
 .career-node-copy span { color: #385b75; font-size: 14px; }
 .career-node-copy small { color: #56758c; font-size: 12px; }
 .career-node .company-brand { flex-shrink: 0; }
-.career-node .company-brand-logo { background: #fff; padding: 6px; }
+.career-node .company-brand-logo { width: 74px; background: #fff; padding: 6px; }
+.career-node .company-brand-dark { background: #29445b; }
 .career-node .company-brand-logo img { width: 100%; height: 100%; object-fit: contain; }
 .career-node-detail { padding: 18px 20px 22px; border-top: 1px solid rgba(74,117,147,.2); color: #274962; font-size: 14px; line-height: 1.6; }
 .career-node-detail p { margin: 0 0 14px; }
