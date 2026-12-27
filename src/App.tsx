@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Home, Code2, Layers3, Sparkles, Cpu, UserRound, Mail, Zap, Rocket, ChartNoAxesColumnIncreasing, ScanLine, Smartphone, ReceiptText, Plane, Bot, ShieldCheck, Bug, CalendarClock, ArrowRight, Plus } from "lucide-react";
 import {
   aiProjects,
@@ -548,7 +548,12 @@ function InnovationPage() {
 function AILabPage({ selected, setSelected }: { selected: number; setSelected: (index: number) => void }) {
   const project = aiProjects[selected];
   const [detailOpen, setDetailOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const icons = [Layers3, Code2, Bug, CalendarClock, Bot, Cpu];
+
+  useEffect(() => {
+    if (detailOpen && dialogRef.current && !dialogRef.current.open) dialogRef.current.showModal();
+  }, [detailOpen]);
 
   return (
     <>
@@ -565,14 +570,13 @@ function AILabPage({ selected, setSelected }: { selected: number; setSelected: (
             <button
               className={`ai-project-card glass-panel ai-map-card-${index} ${detailOpen && selected === index ? "is-selected" : ""}`}
               type="button"
+              aria-haspopup="dialog"
               aria-expanded={detailOpen && selected === index}
               aria-controls="ai-project-details"
               key={item.title}
               onClick={() => {
-                const opening = !(detailOpen && selected === index);
-                setDetailOpen(opening);
                 setSelected(index);
-                if (opening) window.setTimeout(() => document.getElementById("ai-project-details")?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
+                setDetailOpen(true);
               }}
             >
               <span className="ai-map-heading"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><strong>{item.title}</strong></span>
@@ -580,11 +584,11 @@ function AILabPage({ selected, setSelected }: { selected: number; setSelected: (
             </button>
           ); })}
         </div>
-        {detailOpen && <section id="ai-project-details" className="ai-detail glass-panel" aria-live="polite" key={project.title}>
+        {detailOpen && <dialog ref={dialogRef} id="ai-project-details" className="ai-detail ai-detail-dialog glass-panel" aria-labelledby="ai-detail-title" onClose={() => setDetailOpen(false)} onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
           <div className="window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><span>Selected workflow</span><span className="detail-status">DETAIL VIEW</span></div>
-          <button className="ai-detail-close" type="button" aria-label="Close details" onClick={() => setDetailOpen(false)}>×</button>
+          <button className="ai-detail-close" type="button" aria-label="Close details" onClick={() => dialogRef.current?.close()}>×</button>
           <span className="eyebrow">{project.tag}</span>
-          <h2>{project.title}</h2>
+          <h2 id="ai-detail-title">{project.title}</h2>
           <p className="detail-lead">{project.details}</p>
           {project.flow && (
             <div className="workflow-flow" aria-label={`${project.title} process`}>
@@ -600,7 +604,7 @@ function AILabPage({ selected, setSelected }: { selected: number; setSelected: (
           <div className="ai-detail-impact"><span>Reported impact</span><strong>{project.impact}</strong></div>
           <div className="technology-list"><h3>Technologies & concepts</h3><div className="tag-row">{project.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div></div>
           <p className="evidence-note">*Impact figures are from the supplied resume. Features without implementation evidence are explicitly marked.</p>
-        </section>}
+        </dialog>}
       </div>
     </>
   );
