@@ -419,12 +419,12 @@ function ExperiencePage() {
       <section className="career-section">
         <div className="career-map">
           {experience.map((role, index) => (
-            <details className="career-node" key={role.company}>
+            <details className="career-node" key={role.company} style={{ gridRow: index + 1 }}>
               <summary>
-                <span className="career-node-copy"><strong>{role.title}</strong><span>{role.company}</span><small>{role.period} · {role.location}</small></span>
                 <span className={`company-brand${companyArtwork[role.company] ? " company-brand-logo" : ""}${role.company === "Magic Software Pvt. Ltd" || role.company === "Mobile Programming LLC" ? " company-brand-dark" : ""}`}>
                   {companyArtwork[role.company] ? <img src={`${import.meta.env.BASE_URL}${companyArtwork[role.company]}`} alt="" /> : role.mark}
                 </span>
+                <span className="career-node-copy"><strong>{role.title}</strong><span>{role.company}</span><small>{role.period} · {role.location}</small></span>
                 <span className={`career-point career-point-${index % 3}`} aria-hidden="true" />
               </summary>
               <div className="career-node-detail"><p>{role.summary}</p>{role.highlights && <ul className="highlight-list">{role.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>}</div>
