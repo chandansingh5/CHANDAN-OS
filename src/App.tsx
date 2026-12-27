@@ -273,7 +273,7 @@ function HomePage({ onSelectAi }: { onSelectAi: (index: number) => void }) {
               Leading iOS architecture and delivery across Paytm Home and Search.
             </p>
             <div className="tag-row">
-              <span>iOS</span><span>SwiftUI</span><span>Architecture</span><span>AI</span>
+              <span>iOS</span><span>SwiftUI</span><span>Architecture</span><span>AI</span><span>KMP SDK</span>
             </div>
           </div>
           <div className="phone-stage" aria-label="Illustrative Paytm mobile interface">
@@ -445,7 +445,6 @@ function ProjectsPage() {
             <span className="showcase-phone" aria-hidden="true"><span className="showcase-speaker" /><span>{product.tags[0]}</span><span>{product.tags[1] ?? product.category}</span></span>
           </button>
         ))}
-        <a className="showcase-product showcase-ai" href="#ai-lab"><span className="showcase-ai-icon"><Cpu size={30} /></span><strong>Open AI Lab</strong><span aria-hidden="true">→</span></a>
       </div>
       {activeProduct && <section className="project-detail-panel glass-panel" id="project-details" aria-live="polite"><div><span className="eyebrow">{activeProduct.category}</span><h2>{activeProduct.name}</h2></div><button className="project-detail-close" type="button" onClick={() => setSelectedProduct(null)} aria-label="Close project details">×</button><p>{activeProduct.description}</p><h3>My contribution</h3><p>{activeProduct.contribution}</p><div className="tag-row">{activeProduct.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></section>}
     </>
