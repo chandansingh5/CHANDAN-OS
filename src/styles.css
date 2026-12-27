@@ -3964,6 +3964,22 @@ html { scroll-snap-type: none; }
 .home-paytm-window .metric-chip.tone-rose strong { color: #ffb2b0; }
 .home-paytm-window .metric-chip.tone-amber strong { color: #ffd19c; }
 .home-paytm-window .metric-chip.tone-blue strong { color: #96dcff; }
+@media (min-width: 1051px) and (max-height: 850px) {
+  .home-hero .home-about-window, .home-hero .home-paytm-window { height: 300px; min-height: 300px; }
+  .home-about-window .intro-copy { margin-top: 8px; }
+  .home-about-window .home-role-badge { margin-bottom: 7px; }
+  .home-about-window .button-row { margin-top: 9px; }
+  .capability-section { margin-top: 10px; }
+  .capability-track { padding-top: 3px; padding-bottom: 6px; }
+  .capability-card, .theme-light .capability-card { min-height: 78px; gap: 5px; padding: 7px; }
+  .home-dashboard { margin-top: 12px; }
+  .home-dashboard .dashboard-panel { padding: 12px; }
+  .ai-home-content .mini-project-list { gap: 5px; }
+  .ai-home-content .mini-project { min-height: 40px; }
+  .project-folder .product-shortcuts { grid-auto-rows: 91px; gap: 7px; }
+  .project-folder .product-mark { width: 36px; height: 36px; }
+  .delivery-panel .terminal-steps { gap: 3px; }
+}
 .theme-light .home-paytm-window, .home-paytm-window { background: #1c202b; border-color: #454b59; }
 .home-paytm-window .home-window-bar { border-bottom-color: rgba(217,224,240,.13); }
 .home-paytm-window .home-window-bar .paytm-window-label { padding: 4px 9px; border-radius: 12px; background: #394b81; color: #dce5ff; }
