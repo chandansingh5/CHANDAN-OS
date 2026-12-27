@@ -457,10 +457,7 @@ function ProjectsPage() {
 }
 
 function InnovationPage() {
-  const [selected, setSelected] = useState(0);
-  const innovation = innovations[selected];
   const innovationIcons = [Sparkles, Cpu, ScanLine, Layers3, CalendarClock];
-  const FeaturedIcon = innovationIcons[selected];
 
   return (
     <>
@@ -469,24 +466,13 @@ function InnovationPage() {
         title="Innovation spotlight"
         subtitle="Selected iOS platform integrations and engineering work."
       />
-      <div className="innovation-showcase">
-        <section className="innovation-feature" aria-live="polite">
-          <div className="innovation-feature-copy"><span className="innovation-feature-icon"><FeaturedIcon size={26} /></span><p className="innovation-feature-tag">{innovation.tag}</p><h2>{innovation.title}</h2><p>{innovation.overview}</p><details><summary>Explore this work</summary><div className="innovation-feature-details"><p><strong>Challenge:</strong> {innovation.problem}</p><p><strong>Approach:</strong> {innovation.solution}</p><p><strong>Architecture:</strong> {innovation.architecture.join(" → ")}</p><p><strong>Contribution:</strong> {innovation.contribution}</p><p><strong>Impact:</strong> {innovation.impact}</p><p><strong>Technologies:</strong> {innovation.technologies.join(", ")}</p></div></details></div>
-          <div className={`innovation-feature-art innovation-art-${selected}`} key={selected}>
-            {selected < 2 ? <><img src={`${import.meta.env.BASE_URL}innovation-voice.jpg`} alt="Illustration of a mobile voice interface" /><span className="innovation-art-caption">Concept illustration</span></> : <><FeaturedIcon size={54} aria-hidden="true" /><div className="innovation-art-steps">{innovation.architecture.map((step) => <span key={step}>{step}</span>)}</div><span className="innovation-art-caption">Concept diagram</span></>}
-          </div>
-        </section>
-        <div className="innovation-tiles" aria-label="Select an innovation">
-          {innovations.map((item, index) => { const Icon = innovationIcons[index]; return index === selected ? null : (
-            <button
-              className="innovation-tile"
-              type="button"
-              key={item.title}
-              onClick={() => setSelected(index)}
-            >
-              <span className={`innovation-tile-icon innovation-tone-${index}`}><Icon size={28} /></span><strong>{item.title}</strong><span>{item.overview}</span><small>{item.tag}</small>
-            </button>
-          ); })}
+      <div className="innovation-workspace">
+        <div className="innovation-workspace-bar"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><strong>Innovation.app</strong><span>iOS engineering</span></div>
+        <div className="innovation-work-grid">
+          {innovations.map((item, index) => { const Icon = innovationIcons[index]; return <article className={`innovation-work-item innovation-work-${index}`} key={item.title}>
+            <div className="innovation-work-copy"><div className="innovation-work-heading"><span className={`innovation-work-icon innovation-tone-${index}`}><Icon size={20} /></span><div><h2>{item.title}</h2><span>{item.tag}</span></div></div><p>{item.overview}</p><div className="innovation-work-tags">{item.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div><details><summary>View details</summary><div className="innovation-work-details"><p><strong>Challenge:</strong> {item.problem}</p><p><strong>Approach:</strong> {item.solution}</p><p><strong>Contribution:</strong> {item.contribution}</p><p><strong>Impact:</strong> {item.impact}</p></div></details></div>
+            {index === 0 ? <div className="innovation-work-image"><img src={`${import.meta.env.BASE_URL}innovation-voice.jpg`} alt="Illustration of a mobile voice interface" /><span>Concept illustration</span></div> : <div className="innovation-work-flow"><span className="innovation-flow-label">Workflow</span><div>{item.architecture.map((step, stepIndex) => <span key={step}>{stepIndex > 0 && <ArrowRight size={13} aria-hidden="true" />}<span>{step}</span></span>)}</div></div>}
+          </article>; })}
         </div>
       </div>
     </>
