@@ -4024,10 +4024,22 @@ html { scroll-snap-type: none; }
 .skill-accent-2 .skill-category-heading > span, .skill-accent-7 .skill-category-heading > span { background: #f5e9d9; color: #a36728; }
 .skill-accent-3 .skill-category-heading > span, .skill-accent-5 .skill-category-heading > span { background: #d8efe5; color: #247c63; }
 .project-showcase.project-grid-even { grid-template-columns: repeat(4,minmax(0,1fr)); grid-auto-rows: 260px; }
+.project-showcase.project-grid-even { grid-auto-rows: 1fr; }
+.app-project-card { display: flex; min-width: 0; min-height: 300px; flex-direction: column; gap: 12px; padding: 18px; border: 1px solid rgba(255,255,255,.8); border-radius: 8px; background: rgba(240,247,252,.9); color: #17354e; text-align: left; }
+a.app-project-card { transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
+a.app-project-card:hover { border-color: #73add2; box-shadow: 0 8px 22px rgba(37,81,113,.14); transform: translateY(-2px); }
+a.app-project-card:focus-visible { outline: 3px solid #2285c2; outline-offset: 3px; }
+.app-card-heading { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.app-card-heading .product-mark { flex: 0 0 42px; width: 42px; height: 42px; }
+.app-card-heading > div { display: grid; min-width: 0; gap: 3px; }.app-card-heading strong { font-size: 14px; line-height: 1.25; }.app-card-heading div > span { color: #59758b; font-size: 11px; }
+.app-card-description, .app-card-contribution p { margin: 0; color: #415e74; font-size: 12px; line-height: 1.5; }
+.app-card-contribution strong { display: block; margin-bottom: 4px; font-size: 11px; }.app-card-tags { display: flex; flex-wrap: wrap; gap: 5px; }.app-card-tags span { padding: 3px 7px; border: 1px solid #c6dbe9; border-radius: 5px; background: #e8f2f8; color: #3e6179; font-size: 10px; }
+.app-card-store { display: flex; align-items: flex-end; min-height: 34px; margin-top: auto; }.app-card-store img { display: block; width: 100px; height: auto; }.app-card-store > span { color: #6b8292; font-size: 10px; }
+.theme-dark .app-project-card { border-color: #516c7d; background: #263e4d; color: #f0f7fa; }.theme-dark .app-card-description, .theme-dark .app-card-contribution p, .theme-dark .app-card-heading div > span, .theme-dark .app-card-store > span { color: #c1d3de; }
 .project-grid-even .showcase-product { min-width: 0; }
 .project-grid-even .showcase-description { max-width: 95%; }
-@media (max-width: 900px) { .project-showcase.project-grid-even { grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-rows: 275px; } }
-@media (max-width: 380px) { .project-showcase.project-grid-even { grid-template-columns: 1fr; grid-auto-rows: 260px; } }
+@media (max-width: 900px) { .project-showcase.project-grid-even { grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-rows: auto; } }
+@media (max-width: 480px) { .project-showcase.project-grid-even { grid-template-columns: 1fr; grid-auto-rows: auto; }.app-project-card { min-height: 0; } }
 @media (max-width: 900px) { .resume-skill-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 @media (max-width: 560px) { .resume-skill-grid { grid-template-columns: 1fr; } }
 

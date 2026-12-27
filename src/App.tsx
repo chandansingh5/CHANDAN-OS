@@ -32,6 +32,13 @@ const companyArtwork: Record<string, string> = {
   "Magic Software Pvt. Ltd": "company-magic.png",
   "Mobile Programming LLC": "company-mobile-programming.png",
 };
+const appStoreLinks: Record<string, string> = {
+  Paytm: "https://apps.apple.com/in/app/paytm-secure-upi-payments/id473941634",
+  "The Economic Times": "https://apps.apple.com/in/app/the-economic-times/id474766725",
+  "Hubble for Smart Nursery": "https://apps.apple.com/gb/app/hubble-for-smart-nursery/id1098474381",
+  "EBSCO LearningExpress": "https://apps.apple.com/us/app/ebsco-learningexpress/id1563781660",
+  HubbleClub: "https://apps.apple.com/gb/app/hubbleclub-by-hubble-connected/id1552190877",
+};
 const productShortcutInfo: Record<string, { name: string; category: string }> = {
   Paytm: { name: "Paytm", category: "Payments & fintech" },
   "The Economic Times": { name: "The Economic Times", category: "Business news" },
@@ -411,12 +418,6 @@ function ExperiencePage() {
 }
 
 function ProjectsPage() {
-  const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
-  const activeProduct = products.find((item) => item.name === selectedProduct);
-  useEffect(() => {
-    if (selectedProduct) document.getElementById("project-details")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [selectedProduct]);
-
   return (
     <>
       <PageTitle
@@ -427,17 +428,12 @@ function ProjectsPage() {
         <div className="project-overview-counts"><div className="project-count"><strong>20+</strong><span>Apps worked on</span></div><div className="project-count"><strong>{products.length}</strong><span>Featured here</span></div></div>
       </PageTitle>
       <div className="project-showcase project-grid-even">
-        {products.map((product, index) => (
-          <button className={`showcase-product showcase-color-${index % 6}`} type="button" key={product.name} onClick={() => setSelectedProduct(product.name)} aria-expanded={selectedProduct === product.name}>
-            <ProductMark name={product.name} mark={product.mark} large />
-            <strong>{productShortcutInfo[product.name]?.name ?? product.name}</strong>
-            <span className="showcase-category">{product.category}</span>
-            <span className="showcase-description">{product.description}</span>
-            <span className="showcase-phone" aria-hidden="true"><span className="showcase-speaker" /><span>{product.tags[0]}</span><span>{product.tags[1] ?? product.category}</span></span>
-          </button>
-        ))}
+        {products.map((product) => {
+          const storeUrl = appStoreLinks[product.name];
+          const content = <><div className="app-card-heading"><ProductMark name={product.name} mark={product.mark} large /><div><strong>{productShortcutInfo[product.name]?.name ?? product.name}</strong><span>{product.category}</span></div></div><p className="app-card-description">{product.description}</p><div className="app-card-contribution"><strong>My contribution</strong><p>{product.contribution}</p></div><div className="app-card-tags">{product.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><div className="app-card-store">{storeUrl ? <img src={`${import.meta.env.BASE_URL}app-store-badge.svg`} alt="Download on the App Store" /> : <span>App Store link not verified</span>}</div></>;
+          return storeUrl ? <a className="app-project-card" href={storeUrl} target="_blank" rel="noopener noreferrer" key={product.name} aria-label={`${product.name} on the App Store (opens in a new tab)`}>{content}</a> : <article className="app-project-card app-card-unlinked" key={product.name}>{content}</article>;
+        })}
       </div>
-      {activeProduct && <section className="project-detail-panel glass-panel" id="project-details" aria-live="polite"><div><span className="eyebrow">{activeProduct.category}</span><h2>{activeProduct.name}</h2></div><button className="project-detail-close" type="button" onClick={() => setSelectedProduct(null)} aria-label="Close project details">×</button><p>{activeProduct.description}</p><h3>My contribution</h3><p>{activeProduct.contribution}</p><div className="tag-row">{activeProduct.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></section>}
     </>
   );
 }
