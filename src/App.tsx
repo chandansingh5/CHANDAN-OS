@@ -430,6 +430,9 @@ function ExperiencePage() {
 }
 
 function ProjectsPage() {
+  const hasHighRating = (name: string) => Number(appStoreRatings[name]?.score ?? 0) >= 4;
+  const topRated = products.filter((product) => hasHighRating(product.name)).sort((a, b) => Number(appStoreRatings[b.name].score) - Number(appStoreRatings[a.name].score));
+  const orderedProducts = [...topRated, ...products.filter((product) => !hasHighRating(product.name))];
   return (
     <>
       <PageTitle
@@ -440,14 +443,14 @@ function ProjectsPage() {
         <div className="project-overview-counts"><div className="project-count"><strong>20+</strong><span>Apps worked on</span></div><div className="project-count"><strong>{products.length}</strong><span>Featured here</span></div></div>
       </PageTitle>
       <div className="project-showcase project-grid-even">
-        {products.map((product) => {
+        {orderedProducts.map((product) => {
           const storeUrl = appStoreLinks[product.name];
-          const rating = appStoreRatings[product.name];
+          const rating = hasHighRating(product.name) ? appStoreRatings[product.name] : undefined;
           const content = <><div className="app-card-heading"><ProductMark name={product.name} mark={product.mark} large /><div><strong>{productShortcutInfo[product.name]?.name ?? product.name}</strong><span>{product.category}</span></div></div><p className="app-card-description">{product.description}</p>{rating && <div className="app-card-rating" aria-label={`App Store rating ${rating.score} out of 5, ${rating.count} ratings, ${rating.region}`}><span aria-hidden="true">★</span><strong>{rating.score}/5</strong><span>{rating.count} ratings · {rating.region}</span></div>}<div className="app-card-store">{storeUrl ? <img src={`${import.meta.env.BASE_URL}app-store-badge.svg`} alt="Download on the App Store" /> : <span>App Store link not verified</span>}</div></>;
           return storeUrl ? <a className="app-project-card" href={storeUrl} target="_blank" rel="noopener noreferrer" key={product.name} aria-label={`${product.name} on the App Store (opens in a new tab)`}>{content}</a> : <article className="app-project-card app-card-unlinked" key={product.name}>{content}</article>;
         })}
       </div>
-      <p className="app-ratings-note">App Store ratings are snapshots from 27 Dec 2026 and vary by region.</p>
+      <p className="app-ratings-note">Only ratings of 4.0 or higher are shown. App Store ratings are snapshots from 27 Dec 2026 and vary by region.</p>
     </>
   );
 }
