@@ -9,7 +9,6 @@ import {
   innovations,
   navigation,
   professionalSummary,
-  productCategories,
   products,
   skills,
   type PageId,
@@ -427,14 +426,6 @@ function ExperiencePage() {
           ))}
         </div>
       </section>
-      <aside className="career-overview glass-panel">
-        <span className="eyebrow">Career at a glance</span>
-        <div><strong>12+</strong><span>Years in engineering</span></div>
-        <div><strong>500M+</strong><span>Paytm platform scale</span></div>
-        <div><strong>10</strong><span>Engineers led</span></div>
-        <div><strong>20%</strong><span>Faster load time</span></div>
-        <a className="text-link" href="#resume">View full profile →</a>
-      </aside>
       </div>
       <section className="experience-feature glass-panel">
         <div className="experience-feature-head">
@@ -470,9 +461,7 @@ function ExperiencePage() {
 }
 
 function ProjectsPage() {
-  const [category, setCategory] = useState("All");
   const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
-  const visibleProducts = category === "All" ? products : products.filter((item) => item.category === category);
   const activeProduct = products.find((item) => item.name === selectedProduct);
   useEffect(() => {
     if (selectedProduct) document.getElementById("project-details")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -487,21 +476,8 @@ function ProjectsPage() {
       >
         <div className="project-overview-counts"><div className="project-count"><strong>{products.length}</strong><span>iOS apps</span></div><div className="project-count"><strong>12+</strong><span>Years experience</span></div></div>
       </PageTitle>
-      <div className="filter-bar" role="group" aria-label="Filter projects by category">
-        {productCategories.map((item) => (
-          <button
-            className={category === item ? "filter-button is-selected" : "filter-button"}
-            type="button"
-            aria-pressed={category === item}
-            key={item}
-            onClick={() => { setCategory(item); setSelectedProduct(null); }}
-          >
-            {item}
-          </button>
-        ))}
-      </div>
-      <div className={`project-showcase${visibleProducts.some((product) => product.name === "Paytm") ? " has-featured" : ""}`}>
-        {visibleProducts.map((product, index) => product.name === "Paytm" ? (
+      <div className="project-showcase has-featured">
+        {products.map((product, index) => product.name === "Paytm" ? (
           <button className="project-featured" type="button" key={product.name} onClick={() => setSelectedProduct(product.name)} aria-expanded={selectedProduct === product.name}>
             <span className="project-featured-badge">Featured</span>
             <span className="project-featured-title">Paytm</span>
@@ -518,7 +494,7 @@ function ProjectsPage() {
             <span className="showcase-phone" aria-hidden="true"><span className="showcase-speaker" /><span>{product.tags[0]}</span><span>{product.tags[1] ?? product.category}</span></span>
           </button>
         ))}
-        {category === "All" && <a className="showcase-product showcase-ai" href="#ai-lab"><span className="showcase-ai-icon"><Cpu size={30} /></span><strong>Open AI Lab</strong><span aria-hidden="true">→</span></a>}
+        <a className="showcase-product showcase-ai" href="#ai-lab"><span className="showcase-ai-icon"><Cpu size={30} /></span><strong>Open AI Lab</strong><span aria-hidden="true">→</span></a>
       </div>
       {activeProduct && <section className="project-detail-panel glass-panel" id="project-details" aria-live="polite"><div><span className="eyebrow">{activeProduct.category}</span><h2>{activeProduct.name}</h2></div><button className="project-detail-close" type="button" onClick={() => setSelectedProduct(null)} aria-label="Close project details">×</button><p>{activeProduct.description}</p><h3>My contribution</h3><p>{activeProduct.contribution}</p><div className="tag-row">{activeProduct.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></section>}
     </>

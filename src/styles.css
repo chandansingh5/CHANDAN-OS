@@ -3375,7 +3375,7 @@ h3 {
 }
 
 /* Portfolio workspaces */
-.experience-overview { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 22px; align-items: start; }
+.experience-overview { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: start; }
 .career-map { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 62px; padding: 12px 24px; }
 .career-map::before { position: absolute; top: 24px; bottom: 24px; left: 50%; width: 2px; content: ""; background: linear-gradient(#46b6f4, #b783ea); }
 .career-node { position: relative; min-width: 0; align-self: start; border: 1px solid rgba(193,219,236,.28); border-radius: 8px; background: rgba(41,70,92,.65); box-shadow: 0 10px 25px rgba(10,25,40,.15); color: #eff8ff; }
@@ -3390,6 +3390,7 @@ h3 {
 .career-node .company-brand { flex-shrink: 0; }
 .career-node-detail { padding: 0 15px 15px; color: #e0edf6; font-size: 12px; }
 .career-node-detail p { margin: 0 0 8px; }
+.career-node-detail .highlight-list { color: #edf6fc; }
 .career-point { position: absolute; top: 36px; right: -39px; width: 14px; height: 14px; border: 3px solid #bcecff; border-radius: 50%; background: #27a6ee; box-shadow: 0 0 14px #50bdfa; }
 .career-node:nth-child(even) .career-point { right: auto; left: -39px; }
 .career-point-1 { border-color: #ffe0b9; background: #e68a46; }
