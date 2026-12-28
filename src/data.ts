@@ -53,12 +53,12 @@ export const homeMetrics = [
 ];
 
 export const capabilityCards = [
-  { icon: "</>", title: "iOS Development", tone: "blue" },
-  { icon: "▱", title: "Architecture", tone: "violet" },
-  { icon: "AI", title: "AI & Agents", tone: "purple" },
-  { icon: "ϟ", title: "Speed", tone: "cyan" },
-  { icon: "↗", title: "Automation", tone: "amber" },
-  { icon: "▥", title: "Performance", tone: "green" },
+  { icon: "</>", title: "iOS Engineering", tone: "blue" },
+  { icon: "▱", title: "Scalable Architecture", tone: "violet" },
+  { icon: "AI", title: "AI Agents & LLMs", tone: "purple" },
+  { icon: "ϟ", title: "Performance Engineering", tone: "cyan" },
+  { icon: "↗", title: "Engineering Automation", tone: "amber" },
+  { icon: "▥", title: "Observability & Reliability", tone: "green" },
 ];
 
 export const experience = [

@@ -6,7 +6,7 @@ import { capabilityCards } from "./data";
 const Sphere = lazy(() => import("./EngineeringSphere"));
 const SCROLL_IDLE_DELAY_MS = 700;
 const icons = [Code2, Layers3, Bot, Zap, Sparkles, ChartNoAxesColumnIncreasing];
-const destinations = ["#experience", "#innovation", "#ai-lab", "#experience", "#ai-lab", "#experience"];
+const destinations = ["#experience", "#innovation", "#ai-lab", "#experience", "#ai-lab", "#ai-lab"];
 
 class SphereBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -84,23 +84,40 @@ export function EngineeringEcosystem({ theme }: { theme: "light" | "dark" }) {
 
   useEffect(() => {
     const root = stageRef.current;
-    if (!root || !visible || scrolling || reducedMotion || !window.matchMedia("(min-width: 901px) and (min-height: 701px)").matches) return;
+    if (!root || !visible || scrolling || reducedMotion) return;
+    const desktop = window.matchMedia("(min-width: 901px) and (min-height: 701px)");
     const links = Array.from(root.querySelectorAll<HTMLElement>(".ecosystem-link"));
     const panels = Array.from(document.querySelectorAll<HTMLElement>("#home .home-hero > .glass-panel, #home .home-dashboard > .dashboard-panel"));
     const update = () => {
       const bounds = panels.map((panel) => panel.getBoundingClientRect());
+      const rootBounds = root.getBoundingClientRect();
+      const centerY = rootBounds.top + rootBounds.height / 2;
       const overlaps = links.map((link) => {
         const box = link.getBoundingClientRect();
-        const intersects = (panel: DOMRect) => box.left < panel.right && box.right > panel.left && box.top < panel.bottom && box.bottom > panel.top;
+        const intersects = (panel: DOMRect) => {
+          const topPanel = (panel.top + panel.bottom) / 2 < centerY;
+          const leadingEdge = topPanel ? box.top + box.height / 2 : box.top;
+          return box.left < panel.right && box.right > panel.left && leadingEdge < panel.bottom && box.bottom > panel.top;
+        };
         return bounds.some(intersects);
       });
       links.forEach((link, index) => {
         link.classList.toggle("is-over-panel", overlaps[index]);
       });
     };
-    update();
-    const timer = window.setInterval(update, 160);
-    return () => window.clearInterval(timer);
+    let timer = 0;
+    const syncLayout = () => {
+      window.clearInterval(timer);
+      if (desktop.matches) {
+        update();
+        timer = window.setInterval(update, 160);
+      } else {
+        links.forEach((link) => link.classList.remove("is-over-panel"));
+      }
+    };
+    desktop.addEventListener("change", syncLayout);
+    syncLayout();
+    return () => { desktop.removeEventListener("change", syncLayout); window.clearInterval(timer); };
   }, [visible, scrolling, reducedMotion, canRender]);
 
   return <section ref={stageRef} className={`engineering-ecosystem${sceneReady ? " has-3d-label" : ""}${hovered || scrolling || reducedMotion || !visible ? " is-paused" : ""}`} aria-labelledby="ecosystem-title">

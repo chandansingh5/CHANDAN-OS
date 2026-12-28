@@ -12,7 +12,7 @@ function SphereLabel({ theme }: { theme: "light" | "dark" }) {
       context.font = "700 64px system-ui, sans-serif";
       context.textAlign = "center";
       context.textBaseline = "middle";
-      context.lineWidth = 8;
+      context.lineWidth = 4;
       context.lineJoin = "round";
       context.strokeStyle = theme === "dark" ? "rgba(25, 43, 53, .95)" : "rgba(242, 251, 255, .95)";
       context.fillStyle = theme === "dark" ? "#e2f3f8" : "#214d64";
@@ -51,13 +51,19 @@ function OrbitalScene({ active, theme }: { active: boolean; theme: "light" | "da
     <ambientLight intensity={1.3} />
     <directionalLight position={[3, 4, 5]} intensity={2.2} color="#d6f5ff" />
     <pointLight position={[-4, -2, 2]} intensity={15} color="#a884f3" />
-    <mesh>
+    <mesh scale={0.68}>
       <sphereGeometry args={[1.04, 48, 32]} />
-      <meshPhysicalMaterial color={theme === "dark" ? "#548a91" : "#a4d3e3"} metalness={0.12} roughness={0.22} transparent opacity={theme === "dark" ? 0.25 : 0.27} depthWrite={false} />
+      <shaderMaterial
+        transparent
+        depthWrite={false}
+        uniforms={{ dark: { value: theme === "dark" ? 1 : 0 } }}
+        vertexShader={`varying vec3 vNormal; varying vec3 vPosition; void main() { vNormal = normalize(normalMatrix * normal); vPosition = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`}
+        fragmentShader={`varying vec3 vNormal; varying vec3 vPosition; uniform float dark; void main() { float rim = pow(1.0 - abs(normalize(vNormal).z), 1.8); float tint = smoothstep(-1.0, 1.0, vPosition.x - vPosition.y * 0.35); vec3 lightColor = mix(vec3(0.35, 0.80, 1.0), vec3(0.69, 0.69, 1.0), tint); vec3 darkColor = mix(vec3(0.17, 0.47, 0.57), vec3(0.36, 0.37, 0.60), tint); vec3 color = mix(lightColor, darkColor, dark); color = mix(color, vec3(0.98, 1.0, 1.0), rim * (0.95 - dark * 0.35)); gl_FragColor = vec4(color, mix(0.48, 0.32, dark) + rim * 0.52); }`}
+      />
     </mesh>
-    <mesh>
+    <mesh scale={0.68}>
       <icosahedronGeometry args={[0.83, 1]} />
-      <meshStandardMaterial color="#71b9cf" wireframe transparent opacity={theme === "dark" ? 0.3 : 0.46} />
+      <meshBasicMaterial color={theme === "dark" ? "#b6e7f3" : "#ffffff"} wireframe transparent opacity={theme === "dark" ? 0.4 : 0.7} depthWrite={false} />
     </mesh>
     {[0, 1, 2].map((index) => <mesh key={index} rotation={[Math.PI / 2 + index * 0.62, index * 0.7, 0]}>
       <torusGeometry args={[1.14 + index * 0.08, 0.006, 6, 128]} />
