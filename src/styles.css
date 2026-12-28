@@ -4403,13 +4403,13 @@ a.app-project-card:focus-visible { outline: 3px solid #2285c2; outline-offset: 3
 }
 
 /* Keep the portrait aligned with the home panel content. */
-.home-about-window .hero-portrait { z-index: 1; top: auto; right: 2%; bottom: var(--portrait-bottom, 20px); width: min(29%, 210px); height: auto; max-height: none; aspect-ratio: 1; object-fit: cover; object-position: center; border: 2px solid rgba(255,255,255,.75); border-radius: 8px; transform: none; box-shadow: 0 8px 24px rgba(18, 45, 65, .18); opacity: 1; }
+.home-about-window .hero-portrait { z-index: 1; top: auto; right: 0; bottom: 0; width: min(25%, 180px); height: auto; max-height: none; aspect-ratio: 1; object-fit: cover; object-position: center; border: 2px solid rgba(255,255,255,.75); border-right: 0; border-bottom: 0; border-radius: 8px 0 0 0; transform: none; box-shadow: 0 8px 24px rgba(18, 45, 65, .18); opacity: 1; }
 .app-card-contribution { display: grid; gap: 4px; margin: 0; color: #365e75; font-size: 12px; line-height: 1.45; }
 .app-card-contribution strong { color: #235978; font-size: 10px; text-transform: uppercase; }
 .theme-dark .app-card-contribution { color: #d3e4eb; }
 .theme-dark .app-card-contribution strong { color: #9fd9ea; }
 @media (max-width: 620px) {
-  .home-about-window .hero-portrait { top: calc(58% + 6px); right: 2%; bottom: auto; width: 27%; max-height: none; opacity: 1; transform: translateY(-50%); }
+  .home-about-window .hero-portrait { top: calc(58% + 6px); right: 2%; bottom: auto; width: 23%; max-height: none; border: 2px solid rgba(255,255,255,.75); border-radius: 8px; opacity: 1; transform: translateY(-50%); }
 }
 @media (min-width: 701px) and (prefers-reduced-motion: reduce) {
   #home .ecosystem-scene { display: none; }

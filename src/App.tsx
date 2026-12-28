@@ -415,14 +415,18 @@ function ExperiencePage() {
     if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cards = Array.from(document.querySelectorAll<HTMLElement>("#experience .career-node"));
     const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting && entry.rootBounds && entry.boundingClientRect.top >= entry.rootBounds.bottom) {
+          entry.target.classList.remove("is-revealed");
+        }
+      });
       entries.filter((entry) => entry.isIntersecting)
         .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
         .forEach((entry, index) => {
           if (entry.target instanceof HTMLElement) entry.target.style.transitionDelay = `${Math.min(index * 80, 240)}ms`;
           entry.target.classList.add("is-revealed");
-          observer.unobserve(entry.target);
         });
-    }, { rootMargin: "0px 0px 0px 0px", threshold: 0 });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0 });
     cards.forEach((card) => { card.classList.add("reveal-on-scroll"); observer.observe(card); });
     return () => { observer.disconnect(); cards.forEach((card) => { card.classList.remove("reveal-on-scroll", "is-revealed"); card.style.removeProperty("transition-delay"); }); };
   }, []);

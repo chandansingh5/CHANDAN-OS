@@ -53,7 +53,7 @@ function OrbitalScene({ active, theme }: { active: boolean; theme: "light" | "da
     <pointLight position={[-4, -2, 2]} intensity={15} color="#a884f3" />
     <mesh>
       <sphereGeometry args={[1.04, 48, 32]} />
-      <meshPhysicalMaterial color={theme === "dark" ? "#536e79" : "#d8edf2"} metalness={0.12} roughness={0.18} transparent opacity={theme === "dark" ? 0.18 : 0.14} depthWrite={false} />
+      <meshPhysicalMaterial color={theme === "dark" ? "#548a91" : "#a4d3e3"} metalness={0.12} roughness={0.22} transparent opacity={theme === "dark" ? 0.25 : 0.27} depthWrite={false} />
     </mesh>
     <mesh>
       <icosahedronGeometry args={[0.83, 1]} />
