@@ -12,7 +12,7 @@ export const navigation: { id: PageId; label: string; icon: string }[] = [
   { id: "home", label: "Home", icon: "⌂" },
   { id: "experience", label: "Experience", icon: "⌘" },
   { id: "projects", label: "Projects", icon: "▱" },
-  { id: "innovation", label: "Innovation", icon: "✦" },
+  { id: "innovation", label: "Spotlight", icon: "✦" },
   { id: "ai-lab", label: "AI Lab", icon: "AI" },
   { id: "resume", label: "Skills", icon: "▤" },
   { id: "training", label: "Learning & Recognition", icon: "▤" },
@@ -143,6 +143,14 @@ export const awards = [
   "Paytm Rock Star Award — 4×",
   "Paytm Rising Star Award",
 ];
+
+export const projectContributions: Record<string, string> = {
+  Paytm: "Led Home & Search and mobile architecture; reduced load time by 20% and improved scrolling by 25%.",
+  "The Economic Times": "Contributed to feature planning and iOS implementation with the product team.",
+  "EBSCO LearningExpress": "Guided LearningExpress V2 development, including practice tests, e-books and flashcards.",
+  HubbleClub: "Integrated connected devices and built a reusable SDK for client integration.",
+  "Gullak Finance App": "Independently developed an offline personal-finance app.",
+};
 
 export const products = [
   {
@@ -330,7 +338,7 @@ export const aiProjects = [
     tag: "Agent workflow",
     summary:
       "LLM-agent workflow integrated with Jenkins and Bitbucket through MCP, from Jira analysis through TestFlight delivery to QA.",
-    impact: "60% lower engineering effort (reported in resume)",
+    impact: "60% lower engineering effort",
     flow: ["Jira", "Analysis & design", "Implementation", "Tests", "Pull request", "TestFlight / QA"],
     details:
       "Includes human review throughout the engineering workflow.",
@@ -342,7 +350,7 @@ export const aiProjects = [
     tag: "Developer tools",
     summary:
       "AI-assisted pull request review against internal engineering standards, with issue flags and actionable reviewer feedback.",
-    impact: "30% code-quality improvement (reported in resume)",
+    impact: "30% code-quality improvement",
     details:
       "Helps teams apply engineering standards consistently.",
     technologies: ["AI-assisted review", "Pull requests", "Engineering standards"],

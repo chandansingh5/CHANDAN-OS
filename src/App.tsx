@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { Home, Code2, Layers3, Sparkles, Cpu, Wrench, Mail, Zap, Rocket, ChartNoAxesColumnIncreasing, ScanLine, Smartphone, ReceiptText, Plane, Bot, ShieldCheck, Bug, CalendarClock, ArrowRight, Plus, Award, GraduationCap, Download, Sun, Moon } from "lucide-react";
+import { Home, Code2, Layers3, Sparkles, Cpu, Wrench, Mail, Zap, Rocket, ScanLine, Smartphone, UsersRound, Bot, ShieldCheck, Bug, CalendarClock, ArrowRight, ArrowUpRight, ExternalLink, Plus, Award, GraduationCap, Download, Sun, Moon, Pause, Play, ClipboardList, ListChecks, GitPullRequest } from "lucide-react";
+import { EngineeringEcosystem } from "./Ecosystem";
 import {
   aiProjects,
   awards,
-  capabilityCards,
   experience,
   homeMetrics,
   innovations,
   navigation,
+  projectContributions,
   products,
   skills,
   type PageId,
@@ -15,20 +16,23 @@ import {
 
 type Theme = "dark" | "light";
 const navigationIcons = { home: Home, experience: Code2, projects: Layers3, innovation: Sparkles, "ai-lab": Cpu, training: GraduationCap, resume: Wrench, contact: Mail };
-const capabilityIcons = [Code2, Layers3, Cpu, Zap, Rocket, ChartNoAxesColumnIncreasing];
+const homeMetricIcons = [UsersRound, Zap, Layers3, Code2];
 const aiShortcutIcons = [Bot, ShieldCheck, Bug, CalendarClock];
+const workflowIcons = [ClipboardList, Layers3, Code2, ListChecks, GitPullRequest, Smartphone];
 const aiShortcutDescriptions = ["Jira → Code → Test → TestFlight", "AI code review & quality", "Crash investigation & analysis", "Builds, health & releases"];
 const productArtwork: Record<string, string> = {
   Paytm: "paytm-logo.svg",
   "The Economic Times": "economic-times.jpg",
   "Jio Learning": "jio-logo.png",
   "Hubble for Smart Nursery": "hubble-nursery.jpg",
+  OnStation: "onstation-icon.jpg",
   "EBSCO LearningExpress": "learningexpress.jpg",
 };
 const companyArtwork: Record<string, string> = {
   "Paytm (One97 Communications Ltd)": "paytm-logo.svg",
   "Times Internet": "company-times-internet.png",
   "Magic Software Pvt. Ltd": "company-magic.png",
+  "PureSoftware Pvt. Ltd": "puresoftware-logo.jpg",
   "Mobile Programming LLC": "company-mobile-programming.png",
 };
 const appStoreLinks: Record<string, string> = {
@@ -190,6 +194,7 @@ function Navigation({ page }: { page: PageId }) {
               href={`#${item.id}`}
               key={item.id}
               aria-current={page === item.id ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
             >
               <span aria-hidden="true"><Icon size={19} /></span>
               {item.label}
@@ -202,12 +207,10 @@ function Navigation({ page }: { page: PageId }) {
 }
 
 function PageTitle({
-  eyebrow,
   title,
   subtitle,
   children,
 }: {
-  eyebrow: string;
   title: string;
   subtitle: string;
   children?: ReactNode;
@@ -215,7 +218,6 @@ function PageTitle({
   return (
     <div className="page-title">
       <div>
-        <p className="eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
         <p className="page-subtitle">{subtitle}</p>
       </div>
@@ -231,10 +233,10 @@ function ResumeLink({ className = "button button-secondary" }: { className?: str
       href={`${import.meta.env.BASE_URL}resume.pdf`}
       download="Chandan_Kumar_ATS_Resume.pdf"
       aria-label="Download Chandan Kumar's resume as a PDF"
-      title="Download resume (PDF)"
+      title="Download resume"
     >
       <Download size={16} aria-hidden="true" />
-      Download resume (PDF)
+      Download resume
     </a>
   );
 }
@@ -292,11 +294,28 @@ export function EngineeringSphere() {
   );
 }
 
-function HomePage({ onSelectAi }: { onSelectAi: (index: number) => void }) {
+function HomePage({ onSelectAi, theme }: { onSelectAi: (index: number) => void; theme: Theme }) {
+  const aboutRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const panel = aboutRef.current;
+    const button = panel?.querySelector<HTMLElement>(".button-secondary");
+    if (!panel || !button) return;
+    const alignPortrait = () => {
+      panel.style.setProperty("--portrait-bottom", `${panel.getBoundingClientRect().bottom - button.getBoundingClientRect().bottom}px`);
+    };
+    alignPortrait();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(alignPortrait);
+    observer?.observe(panel);
+    observer?.observe(button);
+    window.addEventListener("resize", alignPortrait);
+    return () => { observer?.disconnect(); window.removeEventListener("resize", alignPortrait); };
+  }, []);
+
   return (
     <>
       <section className="home-hero">
-        <div className="glass-panel intro-panel home-about-window">
+        <div ref={aboutRef} className="glass-panel intro-panel home-about-window">
           <div className="home-window-bar"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><strong>About.app</strong><span>Noida, India</span></div>
           <div className="intro-copy">
             <div className="home-role-badge"><span>Senior iOS Tech Lead</span><strong>12+ years</strong></div>
@@ -316,11 +335,11 @@ function HomePage({ onSelectAi }: { onSelectAi: (index: number) => void }) {
               <ResumeLink />
             </div>
           </div>
-          <img className="hero-portrait" src={`${import.meta.env.BASE_URL}portrait.png`} alt="Illustration of Chandan Kumar" />
+          <img className="hero-portrait" src={`${import.meta.env.BASE_URL}profile-studio.webp`} alt="Chandan Kumar" />
         </div>
 
         <div className="glass-panel featured-panel home-paytm-window">
-          <div className="home-window-bar"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><strong>Featured · Paytm.app</strong><span className="paytm-window-label">Paytm</span></div>
+          <div className="home-window-bar"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><strong>Featured · Paytm.app</strong></div>
           <div className="featured-copy">
             <h2>Paytm</h2>
             <p>
@@ -330,49 +349,24 @@ function HomePage({ onSelectAi }: { onSelectAi: (index: number) => void }) {
               <span>iOS</span><span>SwiftUI</span><span>Architecture</span><span>AI</span><span>KMP SDK</span>
             </div>
           </div>
-          <div className="phone-stage" aria-label="Illustrative Paytm mobile interface">
-            <div className="phone-device">
-              <div className="phone-speaker" />
-              <img className="phone-logo" src={`${import.meta.env.BASE_URL}paytm-logo.svg`} alt="Paytm" />
-              <div className="phone-actions">
-                <span><ScanLine /><small>Scan & Pay</small></span><span><Smartphone /><small>Recharge</small></span><span><ReceiptText /><small>Bills</small></span><span><Plane /><small>Travel</small></span>
-              </div>
-              <div className="phone-card">
-                <img className="phone-card-logo" src={`${import.meta.env.BASE_URL}paytm-logo.svg`} alt="" />
-                <strong>Secure Payments<br />for Everyone</strong>
-                <div className="phone-card-art" />
-              </div>
-            </div>
-          </div>
           <div className="featured-metrics">
-            {[homeMetrics[1], homeMetrics[2], homeMetrics[3], homeMetrics[4]].map((metric) => (
-              <details className={`metric-chip tone-${metric.tone}`} key={metric.label}>
+            {[homeMetrics[1], homeMetrics[2], homeMetrics[3], homeMetrics[4]].map((metric, index) => {
+              const MetricIcon = homeMetricIcons[index];
+              return <details className={`metric-chip tone-${metric.tone}`} key={metric.label}>
                 <summary>
-                  <AnimatedMetric value={metric.value} />
-                  <span>{metric.label}</span>
+                  <span className="metric-icon" aria-hidden="true"><MetricIcon size={16} /></span>
+                  <span className="metric-copy"><AnimatedMetric value={metric.value} /><span>{metric.label}</span></span>
+                  <span className="metric-hover-detail" aria-hidden="true">{metric.detail}</span>
                 </summary>
                 <span className="metric-detail">{metric.detail}</span>
-              </details>
-            ))}
+              </details>;
+            })}
           </div>
           <a className="home-feature-link" href="#innovation"><span><span className="home-siri-icon"><Sparkles size={16} aria-hidden="true" /></span><span><strong>Siri & Apple Intelligence</strong><small>App Intents, Shortcuts & Spotlight</small></span></span><span className="home-feature-explore">Explore <ArrowRight size={14} aria-hidden="true" /></span></a>
         </div>
       </section>
 
-      <section className="capability-section" aria-labelledby="capability-title">
-        <h2 id="capability-title" className="sr-only">Explore engineering capabilities</h2>
-        <div className="capability-track">
-          {capabilityCards.map((card, index) => {
-            const Icon = capabilityIcons[index];
-            return (
-            <a className={`capability-card tone-${card.tone}`} key={card.title} href={index === 2 || index === 4 ? "#ai-lab" : index === 1 ? "#innovation" : "#experience"}>
-              <span className="capability-icon" aria-hidden="true"><Icon size={34} strokeWidth={2.3} /></span>
-              <strong>{card.title}</strong>
-              {index < capabilityCards.length - 1 && <span className="capability-connector" aria-hidden="true"><svg viewBox="0 0 48 32" preserveAspectRatio="none"><path d={index % 2 === 0 ? "M0 8 C20 8 28 24 48 24" : "M0 24 C20 24 28 8 48 8"} /></svg></span>}
-            </a>
-          ); })}
-        </div>
-      </section>
+      <EngineeringEcosystem theme={theme} />
 
       <section className="home-dashboard">
         <div className="glass-panel dashboard-panel ai-home-panel">
@@ -410,16 +404,8 @@ function HomePage({ onSelectAi }: { onSelectAi: (index: number) => void }) {
           </div>
         </div>
 
-        <div className="glass-panel dashboard-panel delivery-panel">
-          <div className="window-title"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><h2>Release pipeline</h2></div>
-          <div className="delivery-steps terminal-steps" aria-label="Release workflow overview">
-            {[['BUILD', 'Implementation and build'], ['TESTS', 'Unit and UI testing'], ['SECURITY', 'Static analysis and code review'], ['DEPLOY', 'TestFlight delivery to QA'], ['RELEASE', 'App Store release']].map(([label, detail]) => (
-              <div className="delivery-step" key={label}><span className="terminal-prompt" aria-hidden="true">›</span><strong>{label}</strong><span>{detail}</span></div>
-            ))}
-          </div>
-          <a className="text-link" href="#ai-lab">Explore AI workflows <span aria-hidden="true">→</span></a>
-        </div>
       </section>
+
     </>
   );
 }
@@ -428,16 +414,21 @@ function ExperiencePage() {
   useEffect(() => {
     if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cards = Array.from(document.querySelectorAll<HTMLElement>("#experience .career-node"));
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting) { entry.target.classList.add("is-revealed"); observer.unobserve(entry.target); }
-    }), { threshold: 0.12 });
+    const observer = new IntersectionObserver((entries) => {
+      entries.filter((entry) => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+        .forEach((entry, index) => {
+          if (entry.target instanceof HTMLElement) entry.target.style.transitionDelay = `${Math.min(index * 80, 240)}ms`;
+          entry.target.classList.add("is-revealed");
+          observer.unobserve(entry.target);
+        });
+    }, { rootMargin: "0px 0px 0px 0px", threshold: 0 });
     cards.forEach((card) => { card.classList.add("reveal-on-scroll"); observer.observe(card); });
-    return () => { observer.disconnect(); cards.forEach((card) => card.classList.remove("reveal-on-scroll", "is-revealed")); };
+    return () => { observer.disconnect(); cards.forEach((card) => { card.classList.remove("reveal-on-scroll", "is-revealed"); card.style.removeProperty("transition-delay"); }); };
   }, []);
   return (
     <>
       <PageTitle
-        eyebrow="Career architecture"
         title="Experience"
         subtitle="A journey across mobile products, platform engineering and technical leadership."
       />
@@ -471,20 +462,18 @@ function ProjectsPage() {
     <>
       <PageTitle
         title="Projects"
-        eyebrow="iOS products"
         subtitle="iOS products built, led and scaled."
       >
-        <div className="project-overview-counts"><div className="project-count"><strong>20+</strong><span>Apps worked on</span></div><div className="project-count"><strong>{products.length}</strong><span>Featured here</span></div></div>
+        <div className="project-overview-counts"><div className="project-count"><strong>20+</strong><span>Apps worked on</span></div></div>
       </PageTitle>
       <div className="project-showcase project-grid-even">
         {orderedProducts.map((product) => {
           const storeUrl = appStoreLinks[product.name];
           const rating = hasHighRating(product.name) ? appStoreRatings[product.name] : undefined;
-          const content = <><div className="app-card-heading"><ProductMark name={product.name} mark={product.mark} large /><div><strong>{productShortcutInfo[product.name]?.name ?? product.name}</strong><span>{product.category}</span></div></div><p className="app-card-description">{product.description}</p>{rating && <div className="app-card-rating" aria-label={`App Store rating ${rating.score} out of 5, ${rating.count} ratings, ${rating.region}`}><span aria-hidden="true">★</span><strong>{rating.score}/5</strong><span>{rating.count} ratings · {rating.region}</span></div>}<div className="app-card-store">{storeUrl ? <img src={`${import.meta.env.BASE_URL}app-store-badge.svg`} alt="Download on the App Store" /> : <span>App Store link not verified</span>}</div></>;
-          return storeUrl ? <a className="app-project-card" href={storeUrl} target="_blank" rel="noopener noreferrer" key={product.name} aria-label={`${product.name} on the App Store (opens in a new tab)`}>{content}</a> : <article className="app-project-card app-card-unlinked" key={product.name}>{content}</article>;
+          const content = <><div className="app-card-heading"><ProductMark name={product.name} mark={product.mark} large /><div><strong>{productShortcutInfo[product.name]?.name ?? product.name}</strong><span>{product.category}</span></div>{storeUrl && <ArrowUpRight className="app-card-link-icon" size={17} aria-hidden="true" />}</div><p className="app-card-description">{product.description}</p>{projectContributions[product.name] && <p className="app-card-contribution"><strong>My contribution</strong>{projectContributions[product.name]}</p>}{rating && <div className="app-card-rating" aria-label={`App Store rating ${rating.score} out of 5, ${rating.count} ratings, ${rating.region}`}><span aria-hidden="true">★</span><strong>{rating.score}/5</strong><span>{rating.count} ratings · {rating.region}</span></div>}<div className="app-card-store">{storeUrl ? <img src={`${import.meta.env.BASE_URL}app-store-badge.svg`} alt="Download on the App Store" /> : <span>App Store link not verified</span>}</div></>;
+          return storeUrl ? <a className="app-project-card" href={storeUrl} target="_blank" rel="noopener noreferrer" key={product.name}>{content}<span className="sr-only"> (opens in a new tab)</span></a> : <article className="app-project-card app-card-unlinked" key={product.name}>{content}</article>;
         })}
       </div>
-      <p className="app-ratings-note">Ratings of 4.0 or higher are shown; ratings may change and vary by region.</p>
     </>
   );
 }
@@ -495,66 +484,133 @@ function InnovationPage() {
   return (
     <>
       <PageTitle
-        eyebrow="iOS platform work"
         title="Innovation spotlight"
         subtitle="Selected iOS platform integrations and engineering work."
       />
         <div className="innovation-work-grid">
           {innovations.map((item, index) => { const Icon = innovationIcons[index]; return <article className={`innovation-work-item innovation-work-${index}`} key={item.title}>
             <div className="innovation-work-copy"><div className="innovation-work-heading"><span className={`innovation-work-icon innovation-tone-${index}`}>{index < 2 ? <img src={`${import.meta.env.BASE_URL}${index === 0 ? "siri-icon.png" : "apple-intelligence-icon.png"}`} alt="" /> : <Icon size={20} />}</span><div><h2>{item.title}</h2><span>{item.tag}</span></div></div><p>{item.overview}</p><div className="innovation-work-tags">{item.technologies.map((tech) => <span key={tech}>{tech}</span>)}</div><details><summary>View details</summary><div className="innovation-work-details"><p><strong>Challenge:</strong> {item.problem}</p><p><strong>Approach:</strong> {item.solution}</p><p><strong>Contribution:</strong> {item.contribution}</p><p><strong>Impact:</strong> {item.impact}</p></div></details></div>
-            {index === 0 ? <div className="innovation-work-image"><img src={`${import.meta.env.BASE_URL}innovation-voice.jpg`} alt="Illustration of a mobile voice interface" /><span>Concept illustration</span></div> : <div className="innovation-work-flow"><span className="innovation-flow-label">Workflow</span><div>{item.architecture.map((step, stepIndex) => <span key={step}>{stepIndex > 0 && <ArrowRight size={13} aria-hidden="true" />}<span>{step}</span></span>)}</div></div>}
+            {index === 0 ? <div className="innovation-work-image"><img src={`${import.meta.env.BASE_URL}innovation-voice.jpg`} alt="Illustration of a mobile voice interface" /><span>Concept illustration</span></div> : <div className="innovation-work-flow"><span className="innovation-flow-label">Workflow</span><div>{item.architecture.map((step, stepIndex) => <span className="innovation-flow-step" key={step}><span className="innovation-step-number" aria-hidden="true">{String(stepIndex + 1).padStart(2, "0")}</span><span className="innovation-step-name">{step}</span></span>)}</div></div>}
           </article>; })}
         </div>
     </>
   );
 }
 
-function AILabPage({ selected, setSelected }: { selected: number; setSelected: (index: number) => void }) {
+function AILabPage({ selected, setSelected, selectionRequest }: { selected: number; setSelected: (index: number) => void; selectionRequest: number }) {
   const icons = [Layers3, Code2, Bug, CalendarClock, Bot, Cpu];
   const indexAt = (offset: number) => (selected + offset + aiProjects.length) % aiProjects.length;
+  const carouselRef = useRef<HTMLElement>(null);
+  const hasAutoAdvanced = useRef(false);
+  const manualSelectionPaused = useRef(false);
   const gestureStart = useRef<{ x: number; y: number } | null>(null);
   const suppressClick = useRef(false);
-  const move = (offset: number) => setSelected(indexAt(offset));
+  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [autoplay, setAutoplay] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [isVisible, setIsVisible] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [hasFocus, setHasFocus] = useState(false);
+  const [pageVisible, setPageVisible] = useState(() => !document.hidden);
+  const isAutoPlaying = autoplay && !reducedMotion && isVisible && !isHovered && !hasFocus && pageVisible;
+  const move = (offset: number) => { hasAutoAdvanced.current = true; manualSelectionPaused.current = true; setAutoplay(false); setSelected(indexAt(offset)); };
   const selectProject = (index: number) => {
+    hasAutoAdvanced.current = true;
+    manualSelectionPaused.current = true;
+    setAutoplay(false);
     if (index === selected) return;
     setSelected(index);
   };
 
+  useEffect(() => {
+    if (!selectionRequest) return;
+    hasAutoAdvanced.current = true;
+    manualSelectionPaused.current = true;
+    setAutoplay(false);
+  }, [selectionRequest]);
+
+  useEffect(() => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+    if (!("IntersectionObserver" in window)) { setIsVisible(true); return; }
+    const observer = new IntersectionObserver(([entry]) => {
+      const visible = entry.isIntersecting;
+      if (!visible) {
+        hasAutoAdvanced.current = false;
+        if (manualSelectionPaused.current) {
+          manualSelectionPaused.current = false;
+          if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setAutoplay(true);
+        }
+      }
+      setIsVisible(visible);
+    }, { rootMargin: "0px 0px 15% 0px", threshold: 0 });
+    observer.observe(carousel);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotion = () => { setReducedMotion(motion.matches); if (motion.matches) setAutoplay(false); };
+    const updateVisibility = () => setPageVisible(!document.hidden);
+    motion.addEventListener("change", updateMotion);
+    document.addEventListener("visibilitychange", updateVisibility);
+    return () => { motion.removeEventListener("change", updateMotion); document.removeEventListener("visibilitychange", updateVisibility); };
+  }, []);
+
+  useEffect(() => {
+    if (!isAutoPlaying) return;
+    const delay = hasAutoAdvanced.current ? 5500 : 350;
+    const timer = window.setTimeout(() => { hasAutoAdvanced.current = true; setSelected((selected + 1) % aiProjects.length); }, delay);
+    return () => window.clearTimeout(timer);
+  }, [isAutoPlaying, selected, setSelected]);
+
   return (
     <>
       <PageTitle
-        eyebrow="Applied AI engineering"
         title="AI Lab"
         subtitle="Agent workflows, engineering tools and reliability systems that make mobile product delivery more effective."
       />
-      <section className="ai-carousel" aria-label="AI Lab projects" aria-roledescription="carousel">
+      <section ref={carouselRef} className="ai-carousel" aria-label="AI Lab projects" aria-roledescription="carousel" onMouseMove={(event) => { if (!isHovered && (event.movementX || event.movementY)) setIsHovered(true); }} onMouseLeave={() => setIsHovered(false)} onFocusCapture={() => setHasFocus(true)} onBlurCapture={(event) => { if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget)) setHasFocus(false); }}>
         <div className="ai-carousel-stage" tabIndex={0} aria-label="Project cards" onKeyDown={(event) => { if (event.key === "ArrowLeft" || event.key === "ArrowRight") { event.preventDefault(); move(event.key === "ArrowRight" ? 1 : -1); } }} onPointerDown={(event) => { if (event.button === 0) { suppressClick.current = false; gestureStart.current = { x: event.clientX, y: event.clientY }; } }} onPointerUp={(event) => { const start = gestureStart.current; gestureStart.current = null; if (!start) return; const dx = event.clientX - start.x; const dy = event.clientY - start.y; if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) { suppressClick.current = true; window.setTimeout(() => { suppressClick.current = false; }, 300); move(dx < 0 ? 1 : -1); } }} onPointerCancel={() => { gestureStart.current = null; }} onClickCapture={(event) => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; } }}>
           {aiProjects.map((item, index) => {
             const distance = (index - selected + aiProjects.length) % aiProjects.length;
             const offset = distance > aiProjects.length / 2 ? distance - aiProjects.length : distance;
             const isActive = offset === 0;
             const CardIcon = icons[index];
-            return <article className={`ai-window ai-window-${offset < 0 ? `left-${-offset}` : offset > 0 ? `right-${offset}` : "active"}`} key={item.title} aria-hidden={Math.abs(offset) > 2 || undefined}>
-              <div className="ai-window-bar"><span className="window-dots" aria-hidden="true"><i /><i /><i /></span><span>{item.title}</span></div>
-              {isActive ? <div className="ai-window-content" aria-live="polite"><span className={`ai-carousel-icon ai-color-${index}`}><CardIcon size={32} /></span><span className="ai-carousel-tag">{item.tag}</span><h2>{item.title}</h2><p className="ai-carousel-summary">{item.summary}</p><p className="ai-carousel-description">{item.details}</p>{item.flow && <div className="ai-carousel-flow" aria-label={`${item.title} workflow`}>{item.flow.map((step, stepIndex) => <span key={step}>{stepIndex > 0 && <ArrowRight size={13} aria-hidden="true" />}<span>{step}</span></span>)}</div>}<div className="ai-carousel-impact"><span>{index >= 3 ? "Focus" : "Reported impact"}</span><strong>{item.impact}</strong></div><div className="ai-carousel-tech" aria-label="Technologies">{item.technologies.join(" · ")}</div></div> : <button className="ai-window-preview" type="button" tabIndex={Math.abs(offset) > 2 ? -1 : 0} onClick={() => selectProject(index)} aria-label={`View ${item.title}`}><span className={`ai-carousel-icon ai-color-${index}`}><CardIcon /></span><strong>{item.title}</strong><span>{item.summary}</span></button>}
+            return <article className={`ai-window ai-project-${index} ai-window-${offset < 0 ? `left-${-offset}` : offset > 0 ? `right-${offset}` : "active"}`} key={item.title} aria-hidden={Math.abs(offset) > 2 || undefined}>
+              {isActive ? <div className="ai-window-content" aria-live={isAutoPlaying ? "off" : "polite"}>
+                <span className="ai-card-index" aria-label={`Project ${index + 1} of ${aiProjects.length}`}>{String(index + 1).padStart(2, "0")} / {String(aiProjects.length).padStart(2, "0")}</span>
+                <div className="ai-card-heading"><span className={`ai-carousel-icon ai-color-${index}`}><CardIcon size={26} aria-hidden="true" /></span><div><span className="ai-carousel-tag">{item.tag}</span><h2>{item.title}</h2></div></div>
+                <p className="ai-carousel-summary">{item.summary}</p>
+                <p className="ai-carousel-description">{item.details}</p>
+                {item.flow && <div className={`ai-flow-section${index === 0 ? " ai-flow-diagram" : ""}`}><span className="ai-flow-heading">Workflow</span><ol className="ai-carousel-flow" aria-label={`${item.title} workflow`}>{item.flow.map((step, stepIndex) => { const StepIcon = workflowIcons[stepIndex]; return <li key={step}><span className="ai-flow-number" aria-hidden="true">{String(stepIndex + 1).padStart(2, "0")}</span>{index === 0 && StepIcon && <StepIcon className="ai-flow-icon" size={16} aria-hidden="true" />}<span>{step}</span></li>; })}</ol></div>}
+                <div className="ai-carousel-impact"><span>{index >= 3 ? "Focus" : "Reported impact"}</span><strong>{item.impact}</strong></div>
+                <div className="ai-carousel-tech" aria-label="Technologies">{item.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
+              </div> : <button className="ai-window-preview" type="button" tabIndex={Math.abs(offset) > 2 ? -1 : 0} onClick={() => selectProject(index)} aria-label={`View ${item.title}`}><span className={`ai-carousel-icon ai-color-${index}`}><CardIcon /></span><strong>{item.title}</strong><span>{item.summary}</span></button>}
             </article>;
           })}
         </div>
-        <div className="ai-carousel-controls"><div className="ai-carousel-dots" role="group" aria-label="Select a project">{aiProjects.map((item, index) => <button type="button" key={item.title} className={index === selected ? "is-active" : ""} aria-label={`Show ${item.title}`} aria-current={index === selected ? "true" : undefined} onClick={() => selectProject(index)} />)}</div></div>
+        <div className="ai-carousel-controls"><div className="ai-carousel-dots" role="group" aria-label="Select a project">{aiProjects.map((item, index) => <button type="button" key={item.title} className={index === selected ? "is-active" : ""} aria-label={`Show ${item.title}`} aria-current={index === selected ? "true" : undefined} onClick={() => selectProject(index)} />)}</div>{!reducedMotion && <button className="ai-carousel-autoplay" type="button" onClick={() => { manualSelectionPaused.current = false; setAutoplay((value) => !value); }} aria-label={autoplay ? "Pause automatic carousel" : "Resume automatic carousel"} title={autoplay ? "Pause automatic carousel" : "Resume automatic carousel"}>{autoplay ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}</button>}</div>
       </section>
     </>
   );
 }
 
 function TrainingPage() {
-  return <><PageTitle eyebrow="Learning and development" title="Learning & Recognition" subtitle="Education, training and professional recognition." /><section className="learning-group"><h2>Education & Training</h2><div className="credential-grid"><article className="credential-item"><GraduationCap aria-hidden="true" /><div><span>Certification</span><h2>Developing Generative AI Applications on AWS</h2><p>Amazon Web Services · December 2025</p></div></article><article className="credential-item"><GraduationCap aria-hidden="true" /><div><span>Education</span><h2>Bachelor of Technology in Information Technology</h2><p>Rajasthan Technical University, Kota · 2013</p></div></article></div></section><section className="learning-group"><h2>Recognition</h2><div className="credential-grid">{awards.map((award) => <article className="credential-item" key={award}><Award aria-hidden="true" /><div><h2>{award}</h2><p>Paytm</p></div></article>)}</div></section></>;
+  return <>
+    <PageTitle title="Learning & Recognition" subtitle="Education, training and professional recognition." />
+    <section className="learning-group"><h2>Education & Training</h2><div className="credential-grid">
+      <article className="credential-item credential-with-preview"><GraduationCap aria-hidden="true" /><div><span>Certificate of completion</span><h2>Developing Generative AI Applications on AWS</h2><p>Amazon Web Services · 17 December 2025</p></div><a className="credential-preview" href={`${import.meta.env.BASE_URL}aws-training-certificate.png`} target="_blank" rel="noopener noreferrer" aria-label="View AWS training certificate (opens in a new tab)"><img src={`${import.meta.env.BASE_URL}aws-training-certificate.png`} alt="" /><span>View certificate <ExternalLink size={12} aria-hidden="true" /></span></a></article>
+      <article className="credential-item"><GraduationCap aria-hidden="true" /><div><span>Education</span><h2>Bachelor of Technology in Information Technology</h2><p>Rajasthan Technical University, Kota · 2013</p></div></article>
+    </div></section>
+    <section className="learning-group"><h2>Recognition</h2><div className="credential-grid">{awards.map((award, index) => <article className={`credential-item${index === 0 ? " credential-with-preview" : ""}`} key={award}><Award aria-hidden="true" /><div><h2>{award}</h2><p>{index === 0 ? "Paytm · Certificate: July 2026" : "Paytm"}</p></div>{index === 0 && <a className="credential-preview" href={`${import.meta.env.BASE_URL}paytm-rockstar-certificate.png`} target="_blank" rel="noopener noreferrer" aria-label="View Paytm Rockstar award certificate (opens in a new tab)"><img src={`${import.meta.env.BASE_URL}paytm-rockstar-certificate.png`} alt="" /><span>View award <ExternalLink size={12} aria-hidden="true" /></span></a>}</article>)}</div></section>
+  </>;
 }
 
 function ResumePage() {
   const skillIcons = [Smartphone, Layers3, Zap, ShieldCheck, ScanLine, Rocket, Cpu, Code2];
   return (
     <>
-      <div className="profile-heading"><div><h1>Skills</h1><p>iOS engineering, architecture, delivery and AI workflows.</p></div><ResumeLink className="button button-primary" /></div>
+      <div className="profile-heading"><div><h1>Skills</h1><p>iOS engineering, architecture, delivery and AI workflows.</p></div></div>
       <section className="resume-skills"><h2>Key skills</h2><div className="resume-skill-grid">{skills.map((group, index) => { const Icon = skillIcons[index]; return <article className={`resume-skill-group skill-accent-${index}`} key={group.category}><div className="skill-category-heading"><span><Icon size={19} aria-hidden="true" /></span><h3>{group.category}</h3></div><div className="tag-row">{group.items.map((skill) => <span key={skill}>{skill}</span>)}</div></article>; })}</div></section>
     </>
   );
@@ -578,7 +634,6 @@ function ContactPage() {
   return (
     <>
       <PageTitle
-        eyebrow="Contact"
         title="Let’s connect"
         subtitle="Discuss opportunities, collaborate on ideas or ask about my work."
       />
@@ -596,7 +651,7 @@ function ContactPage() {
           <button className="button button-primary" type="submit">Open email draft <ArrowRight size={16} /></button>
           {sent && <p className="form-status" role="status">Your email app should open with this message. If it didn’t, email chandansingh.it13@gmail.com directly.</p>}
         </form>
-        <div className="contact-aside"><div className="contact-profile"><img src={`${import.meta.env.BASE_URL}portrait.png`} alt="Illustration of Chandan Kumar" /><h2>Chandan Kumar</h2><p>Senior Tech Lead · Noida, India</p></div><div className="contact-links"><a href="mailto:chandansingh.it13@gmail.com"><Mail size={20} /><span><small>Email</small><strong>chandansingh.it13@gmail.com</strong></span></a><a href="https://www.linkedin.com/in/chandankumarios/" target="_blank" rel="noopener noreferrer"><span className="contact-linkedin-icon" aria-hidden="true">in</span><span><small>LinkedIn</small><strong>chandankumarios</strong></span></a><a href="tel:+918210028921"><Smartphone size={20} /><span><small>Phone</small><strong>+91 8210028921</strong></span></a></div></div>
+        <div className="contact-aside"><div className="contact-profile"><img src={`${import.meta.env.BASE_URL}profile-studio.webp`} alt="Chandan Kumar" /><h2>Chandan Kumar</h2><p>Senior Tech Lead · Noida, India</p></div><div className="contact-links"><a href="mailto:chandansingh.it13@gmail.com"><Mail size={20} /><span><small>Email</small><strong>chandansingh.it13@gmail.com</strong></span></a><a href="https://www.linkedin.com/in/chandankumarios/" target="_blank" rel="noopener noreferrer"><span className="contact-linkedin-icon" aria-hidden="true">in</span><span><small>LinkedIn</small><strong>chandankumarios</strong></span></a><a href="https://github.com/chandansingh5?tab=repositories" target="_blank" rel="noopener noreferrer"><img className="github-mark" src={`${import.meta.env.BASE_URL}github-mark.svg`} alt="" /><span><small>GitHub</small><strong>chandansingh5</strong></span></a><a href="tel:+918210028921"><Smartphone size={20} /><span><small>Phone</small><strong>+91 8210028921</strong></span></a></div></div>
       </div>
     </>
   );
@@ -606,30 +661,105 @@ function App() {
   const [page, setPage] = useState<PageId>(() => getPageFromHash());
   const [theme, setTheme] = useState<Theme>("light");
   const [selectedAi, setSelectedAi] = useState(0);
+  const [aiSelectionRequest, setAiSelectionRequest] = useState(0);
+
+  useEffect(() => {
+    const media = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    const handlePointer = (event: PointerEvent) => {
+      if (!media.matches || !(event.target instanceof Element)) return;
+      const card = event.target.closest<HTMLElement>(".app-project-card, .innovation-work-item, .resume-skill-group");
+      if (!card) return;
+      const bounds = card.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+      const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+      card.style.setProperty("--glass-x", `${x * 100}%`);
+      card.style.setProperty("--glass-y", `${y * 100}%`);
+      card.style.setProperty("--tilt-x", `${(0.5 - y) * 3}deg`);
+      card.style.setProperty("--tilt-y", `${(x - 0.5) * 3}deg`);
+    };
+    document.addEventListener("pointermove", handlePointer, { passive: true });
+    return () => document.removeEventListener("pointermove", handlePointer);
+  }, []);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!("IntersectionObserver" in window) || motion.matches) return;
+
+    const targets = document.querySelectorAll<HTMLElement>(
+      ".home-hero > .glass-panel, .capability-section, .home-dashboard > .dashboard-panel, .page-title, .profile-heading, .app-project-card, .innovation-work-item, .ai-carousel, .resume-skill-group, .credential-item, .contact-window, .contact-profile",
+    );
+    const animations = new Set<Animation>();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        if (motion.matches || !(entry.target instanceof HTMLElement) || typeof entry.target.animate !== "function") return;
+        const revealTargets = entry.target.matches(".ai-carousel")
+          ? [".ai-window-active", ".ai-window-left-1", ".ai-window-right-1", ".ai-window-left-2", ".ai-window-right-2", ".ai-carousel-controls"]
+            .map((selector) => entry.target.querySelector<HTMLElement>(selector))
+            .filter((target): target is HTMLElement => target !== null)
+          : [entry.target];
+        revealTargets.forEach((target, index) => {
+          const animation = target.animate(
+            [{ opacity: 0.15, translate: "0 16px" }, { opacity: 1, translate: "0 0" }],
+            { duration: 600, delay: Math.min(index * 70, 280), easing: "cubic-bezier(.22, 1, .36, 1)" },
+          );
+          animations.add(animation);
+          animation.onfinish = () => animations.delete(animation);
+        });
+      });
+    }, { rootMargin: "0px 0px 80px 0px", threshold: 0 });
+    targets.forEach((target) => observer.observe(target));
+    const handleMotionChange = () => { if (motion.matches) animations.forEach((animation) => animation.cancel()); };
+    motion.addEventListener("change", handleMotionChange);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", handleMotionChange);
+      animations.forEach((animation) => animation.cancel());
+    };
+  }, []);
 
   useEffect(() => {
     let frame = 0;
+    let measureFrame = 0;
+    const sections = navigation.flatMap((item) => {
+      const element = document.getElementById(item.id);
+      return element ? [{ id: item.id, element }] : [];
+    });
+    let offsets: Array<{ id: PageId; top: number }> = [];
+    const measure = () => {
+      offsets = sections.map(({ id, element }) => ({ id, top: element.getBoundingClientRect().top + window.scrollY }));
+    };
     const syncPage = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        const threshold = Math.min(window.innerHeight * 0.35, 220);
+        const threshold = window.scrollY + Math.min(window.innerHeight * 0.35, 220);
         let current: PageId = "home";
-        for (const item of navigation) {
-          const section = document.getElementById(item.id);
-          if (section && section.getBoundingClientRect().top <= threshold) current = item.id;
-        }
+        for (const item of offsets) if (item.top <= threshold) current = item.id;
         setPage(current);
       });
     };
+    const scheduleMeasure = () => {
+      cancelAnimationFrame(measureFrame);
+      measureFrame = requestAnimationFrame(() => { measure(); syncPage(); });
+    };
+    const resizeObserver = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(scheduleMeasure);
+    sections.forEach(({ element }) => resizeObserver?.observe(element));
+    measure();
     window.addEventListener("scroll", syncPage, { passive: true });
     window.addEventListener("hashchange", syncPage);
+    window.addEventListener("resize", scheduleMeasure, { passive: true });
     const initial = getPageFromHash();
     if (initial !== "home") requestAnimationFrame(() => document.getElementById(initial)?.scrollIntoView({ behavior: "instant" }));
     syncPage();
     return () => {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(measureFrame);
+      resizeObserver?.disconnect();
       window.removeEventListener("scroll", syncPage);
       window.removeEventListener("hashchange", syncPage);
+      window.removeEventListener("resize", scheduleMeasure);
     };
   }, []);
 
@@ -640,11 +770,11 @@ function App() {
   }, [page]);
 
   const content: Record<PageId, ReactNode> = {
-    home: <HomePage onSelectAi={setSelectedAi} />,
+    home: <HomePage onSelectAi={(index) => { setSelectedAi(index); setAiSelectionRequest((request) => request + 1); }} theme={theme} />,
     experience: <ExperiencePage />,
     projects: <ProjectsPage />,
     innovation: <InnovationPage />,
-    "ai-lab": <AILabPage selected={selectedAi} setSelected={setSelectedAi} />,
+    "ai-lab": <AILabPage selected={selectedAi} setSelected={setSelectedAi} selectionRequest={aiSelectionRequest} />,
     training: <TrainingPage />,
     resume: <ResumePage />,
     contact: <ContactPage />,
@@ -656,7 +786,7 @@ function App() {
       <header className="desktop-menubar">
         <a className="menubar-brand" href="#home">CHANDAN.OS</a>
         <nav className="top-navigation" aria-label="Main navigation">{navigation.map((item) => <a href={`#${item.id}`} key={item.id} className={page === item.id ? "is-active" : ""} aria-current={page === item.id ? "location" : undefined} aria-label={item.label}>{item.id === "training" ? "Learning" : item.label}</a>)}</nav>
-        <div className="menubar-info"><span className="menubar-location">Noida, India</span><a className="menubar-linkedin" href="https://www.linkedin.com/in/chandankumarios/" target="_blank" rel="noopener noreferrer" aria-label="Chandan Kumar on LinkedIn" title="LinkedIn"><span aria-hidden="true">in</span></a><a className="menubar-action" href={`${import.meta.env.BASE_URL}resume.pdf`} download="Chandan_Kumar_ATS_Resume.pdf" aria-label="Download resume" title="Download resume"><Download size={18} /></a><button className="menubar-action" type="button" onClick={() => setTheme((value) => value === "dark" ? "light" : "dark")} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>{theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}</button></div>
+        <div className="menubar-info"><a className="menubar-linkedin" href="https://www.linkedin.com/in/chandankumarios/" target="_blank" rel="noopener noreferrer" aria-label="Chandan Kumar on LinkedIn" title="LinkedIn"><span aria-hidden="true">in</span></a><a className="menubar-action" href="https://github.com/chandansingh5?tab=repositories" target="_blank" rel="noopener noreferrer" aria-label="Chandan Kumar's GitHub repositories" title="GitHub repositories"><img className="github-mark" src={`${import.meta.env.BASE_URL}github-mark.svg`} alt="" /></a><a className="menubar-action" href={`${import.meta.env.BASE_URL}resume.pdf`} download="Chandan_Kumar_ATS_Resume.pdf" aria-label="Download resume" title="Download resume"><Download size={18} /></a><button className="menubar-action" type="button" onClick={() => setTheme((value) => value === "dark" ? "light" : "dark")} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>{theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}</button></div>
       </header>
       <main className="main-content" id="main-content" tabIndex={-1}>
         {navigation.map((item) => <section className="page-content portfolio-section" id={item.id} key={item.id} aria-label={item.label}>{content[item.id]}</section>)}
