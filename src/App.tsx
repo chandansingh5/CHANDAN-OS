@@ -527,8 +527,8 @@ function AILabPage({ selected, setSelected, selectionRequest }: { selected: numb
   useEffect(() => {
     if (!selectionRequest) return;
     hasAutoAdvanced.current = true;
-    manualSelectionPaused.current = true;
-    setAutoplay(false);
+    manualSelectionPaused.current = false;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setAutoplay(true);
   }, [selectionRequest]);
 
   useEffect(() => {
@@ -536,7 +536,7 @@ function AILabPage({ selected, setSelected, selectionRequest }: { selected: numb
     if (!carousel) return;
     if (!("IntersectionObserver" in window)) { setIsVisible(true); return; }
     const observer = new IntersectionObserver(([entry]) => {
-      const visible = entry.isIntersecting;
+      const visible = entry.isIntersecting && entry.intersectionRatio >= 0.2;
       if (!visible) {
         hasAutoAdvanced.current = false;
         if (manualSelectionPaused.current) {
@@ -545,7 +545,7 @@ function AILabPage({ selected, setSelected, selectionRequest }: { selected: numb
         }
       }
       setIsVisible(visible);
-    }, { rootMargin: "0px 0px 15% 0px", threshold: 0 });
+    }, { threshold: [0, 0.2] });
     observer.observe(carousel);
     return () => observer.disconnect();
   }, []);
