@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { Component, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useReducedMotion } from "framer-motion";
 import { ArrowRight, Bot, ChartNoAxesColumnIncreasing, Code2, Layers3, Pause, Play, ScanLine, Smartphone, Sparkles, Zap } from "lucide-react";
 import { capabilityCards } from "./data";
@@ -60,7 +60,7 @@ export function EngineeringEcosystem({ theme }: { theme: "light" | "dark" }) {
     return () => { observer.disconnect(); compact.removeEventListener("change", handleLayout); };
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = stageRef.current;
     const home = root?.closest<HTMLElement>("#home");
     if (!root || !home) return;

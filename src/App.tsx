@@ -8,7 +8,6 @@ import {
   homeMetrics,
   innovations,
   navigation,
-  projectContributions,
   products,
   skills,
   type PageId,
@@ -343,7 +342,7 @@ function HomePage({ onSelectAi, theme }: { onSelectAi: (index: number) => void; 
           <div className="featured-copy">
             <h2>Paytm</h2>
             <p>
-              Leading iOS architecture and delivery across Paytm Home and Search.
+              Leading iOS architecture and delivery across Paytm.
             </p>
             <div className="tag-row">
               <span>iOS</span><span>SwiftUI</span><span>Architecture</span><span>AI</span><span>KMP SDK</span>
@@ -474,7 +473,7 @@ function ProjectsPage() {
         {orderedProducts.map((product) => {
           const storeUrl = appStoreLinks[product.name];
           const rating = hasHighRating(product.name) ? appStoreRatings[product.name] : undefined;
-          const content = <><div className="app-card-heading"><ProductMark name={product.name} mark={product.mark} large /><div><strong>{productShortcutInfo[product.name]?.name ?? product.name}</strong><span>{product.category}</span></div>{storeUrl && <ArrowUpRight className="app-card-link-icon" size={17} aria-hidden="true" />}</div><p className="app-card-description">{product.description}</p>{projectContributions[product.name] && <p className="app-card-contribution"><strong>My contribution</strong>{projectContributions[product.name]}</p>}{rating && <div className="app-card-rating" aria-label={`App Store rating ${rating.score} out of 5, ${rating.count} ratings, ${rating.region}`}><span aria-hidden="true">★</span><strong>{rating.score}/5</strong><span>{rating.count} ratings · {rating.region}</span></div>}<div className="app-card-store">{storeUrl ? <img src={`${import.meta.env.BASE_URL}app-store-badge.svg`} alt="Download on the App Store" /> : <span>App Store link not verified</span>}</div></>;
+          const content = <><div className="app-card-heading"><ProductMark name={product.name} mark={product.mark} large /><div><strong>{productShortcutInfo[product.name]?.name ?? product.name}</strong><span>{product.category}</span></div>{storeUrl && <ArrowUpRight className="app-card-link-icon" size={17} aria-hidden="true" />}</div><p className="app-card-description">{product.description}</p>{rating && <div className="app-card-rating" aria-label={`App Store rating ${rating.score} out of 5, ${rating.count} ratings, ${rating.region}`}><span aria-hidden="true">★</span><strong>{rating.score}/5</strong><span>{rating.count} ratings · {rating.region}</span></div>}<div className="app-card-store">{storeUrl ? <img src={`${import.meta.env.BASE_URL}app-store-badge.svg`} alt="Download on the App Store" /> : <span>App Store link not verified</span>}</div></>;
           return storeUrl ? <a className="app-project-card" href={storeUrl} target="_blank" rel="noopener noreferrer" key={product.name}>{content}<span className="sr-only"> (opens in a new tab)</span></a> : <article className="app-project-card app-card-unlinked" key={product.name}>{content}</article>;
         })}
       </div>
